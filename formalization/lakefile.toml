@@ -1,0 +1,6 @@
+name = "humanBeliefsSystems"
+version = "0.1.0"
+defaultTargets = ["HumanBeliefsSystems"]
+
+[[lean_lib]]
+name = "HumanBeliefsSystems"

@@ -1,0 +1,303 @@
+import Lean
+
+/-!
+  A small, executable specification of selected definitions in the manuscript.
+  The finite score scale and discrete update operators are formal conveniences;
+  they are not fitted psychological laws or evidence for the empirical claims.
+-/
+
+namespace HumanBeliefsSystems
+
+abbrev Score := { n : Nat // n ≤ 100 }
+
+def scoreOf (n : Nat) : Score := ⟨min n 100, by omega⟩
+
+def decayScore (s : Score) (amount : Nat) : Score :=
+  scoreOf (s.val - amount)
+
+def reinforceScore (s : Score) (amount : Nat) : Score :=
+  scoreOf (s.val + amount)
+
+theorem decay_never_increases (s : Score) (amount : Nat) :
+    (decayScore s amount).val ≤ s.val := by
+  simp [decayScore, scoreOf]
+  omega
+
+theorem reinforcement_never_decreases (s : Score) (amount : Nat) :
+    s.val ≤ (reinforceScore s amount).val := by
+  simp [reinforceScore, scoreOf]
+  omega
+
+def passiveEndorsementStep (p : Score) (rate elapsed : Nat) : Score :=
+  scoreOf (p.val - rate * elapsed)
+
+theorem zero_passive_rate_is_stable (p : Score) (elapsed : Nat) :
+    passiveEndorsementStep p 0 elapsed = p := by
+  apply Subtype.ext
+  simp [passiveEndorsementStep, scoreOf]
+  omega
+
+inductive Stance where
+  | accept
+  | reject
+  deriving DecidableEq, BEq, Repr
+
+inductive RelationSign where
+  | support
+  | inhibit
+  deriving DecidableEq, BEq, Repr
+
+inductive NodeRef where
+  | belief (id : Nat)
+  | input (id : Nat)
+  deriving DecidableEq, Repr
+
+theorem belief_and_input_refs_are_disjoint (p q : Nat) :
+    NodeRef.belief p ≠ NodeRef.input q := by
+  simp
+
+structure Belief where
+  id : Nat
+  proposition : Nat
+  stance : Stance
+  credence : Score
+  reportConfidence : Score
+  accessibility : Score
+  activation : Score
+  deriving Repr
+
+structure Association where
+  source : NodeRef
+  target : NodeRef
+  sign : RelationSign
+  weight : Score
+  deriving Repr
+
+inductive InputKind where
+  | sensory
+  | interoceptive
+  | affective
+  deriving DecidableEq, Repr
+
+structure InputNode where
+  id : Nat
+  kind : InputKind
+  signal : Score
+  activation : Score
+  deriving Repr
+
+structure BeliefGraph where
+  beliefs : List Belief
+  inputNodes : List InputNode
+  associations : List Association
+  incompatibleContents : List (Nat × Nat)
+  deriving Repr
+
+/- The edge list and incompatibility relation are distinct parts of the graph. -/
+structure TemporalGraph where
+  associations : List Association
+  incompatibleContents : List (Nat × Nat)
+  beliefsAt : Nat → List Belief
+  inputNodesAt : Nat → List InputNode
+
+def graphAt (g : TemporalGraph) (t : Nat) : BeliefGraph :=
+  { beliefs := g.beliefsAt t
+    inputNodes := g.inputNodesAt t
+    associations := g.associations
+    incompatibleContents := g.incompatibleContents }
+
+theorem graphAt_associations_are_time_invariant
+    (g : TemporalGraph) (t₁ t₂ : Nat) :
+    (graphAt g t₁).associations = (graphAt g t₂).associations := by
+  rfl
+
+theorem graphAt_incompatibility_is_time_invariant
+    (g : TemporalGraph) (t₁ t₂ : Nat) :
+    (graphAt g t₁).incompatibleContents = (graphAt g t₂).incompatibleContents := by
+  rfl
+
+def incompatible (g : BeliefGraph) (x y : Belief) : Bool :=
+  (x.proposition == y.proposition && decide (x.stance ≠ y.stance)) ||
+    g.incompatibleContents.contains (x.proposition, y.proposition) ||
+    g.incompatibleContents.contains (y.proposition, x.proposition)
+
+def activeAt (threshold : Score) (b : Belief) : Bool :=
+  decide (threshold.val ≤ b.activation.val)
+
+def actionSetsDisjoint (left right : List Nat) : Bool :=
+  left.all (fun action => decide (action ∉ right))
+
+def actionSetsConflict (left right : List Nat) : Bool :=
+  !left.isEmpty && !right.isEmpty && actionSetsDisjoint left right
+
+theorem action_set_conflict_requires_nonempty_disjoint_lists
+    (left right : List Nat)
+    (h : actionSetsConflict left right = true) :
+    left ≠ [] ∧ right ≠ [] ∧
+      actionSetsDisjoint left right = true := by
+  simp [actionSetsConflict] at h
+  rcases h with ⟨⟨hLeft, hRight⟩, hDisjoint⟩
+  exact ⟨hLeft, hRight, hDisjoint⟩
+
+def conflictGate (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) (decisionRequired : Bool) : Bool :=
+  incompatible g x y &&
+    activeAt threshold x && activeAt threshold y &&
+    actionSetsConflict leftActions rightActions && decisionRequired
+
+theorem conflict_gate_true_requires_all_conditions
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) (decisionRequired : Bool)
+    (h : conflictGate g x y threshold leftActions rightActions decisionRequired = true) :
+    incompatible g x y = true ∧
+      activeAt threshold x = true ∧
+      activeAt threshold y = true ∧
+      actionSetsConflict leftActions rightActions = true ∧
+      decisionRequired = true := by
+  simp [conflictGate] at h
+  rcases h with ⟨⟨⟨⟨hIncompatible, hXActive⟩, hYActive⟩, hActions⟩, hRequired⟩
+  exact ⟨hIncompatible, hXActive, hYActive, hActions, hRequired⟩
+
+theorem no_conflict_without_required_choice
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) :
+    conflictGate g x y threshold leftActions rightActions false = false := by
+  simp [conflictGate]
+
+theorem no_conflict_when_action_sets_are_not_disjoint
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat)
+    (decisionRequired : Bool)
+    (hOverlap : actionSetsDisjoint leftActions rightActions = false) :
+    conflictGate g x y threshold leftActions rightActions decisionRequired = false := by
+  simp [conflictGate, actionSetsConflict, hOverlap]
+
+theorem no_conflict_when_left_action_set_is_empty
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (rightActions : List Nat) (decisionRequired : Bool) :
+    conflictGate g x y threshold [] rightActions decisionRequired = false := by
+  simp [conflictGate, actionSetsConflict]
+
+theorem no_conflict_when_right_action_set_is_empty
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions : List Nat) (decisionRequired : Bool) :
+    conflictGate g x y threshold leftActions [] decisionRequired = false := by
+  simp [conflictGate, actionSetsConflict]
+
+theorem common_action_implies_not_disjoint
+    (left right : List Nat) (action : Nat)
+    (hLeft : action ∈ left) (hRight : action ∈ right) :
+    actionSetsDisjoint left right = false := by
+  induction left with
+  | nil => simp at hLeft
+  | cons head tail ih =>
+      simp only [List.mem_cons] at hLeft
+      rcases hLeft with hHead | hTail
+      · subst head
+        change (decide (action ∉ right) && actionSetsDisjoint tail right) = false
+        simp [hRight]
+      · have hTailNotDisjoint := ih hTail
+        change (decide (head ∉ right) && actionSetsDisjoint tail right) = false
+        rw [hTailNotDisjoint]
+        simp
+
+theorem overlapping_action_lists_are_not_disjoint :
+    actionSetsDisjoint [1, 2] [2, 3] = false := by
+  decide
+
+theorem disjoint_action_sets_must_both_be_nonempty :
+    actionSetsConflict [1] [2] = true ∧
+      actionSetsConflict [] [2] = false ∧
+      actionSetsConflict [1] [] = false := by
+  decide
+
+def hasOppositePositions (beliefs : List Belief) (p : Nat) : Bool :=
+  beliefs.any (fun b => b.proposition == p && decide (b.stance = Stance.accept)) &&
+    beliefs.any (fun b => b.proposition == p && decide (b.stance = Stance.reject))
+
+def exampleBelief (id p : Nat) (stance : Stance) : Belief :=
+  { id := id
+    proposition := p
+    stance := stance
+    credence := scoreOf 50
+    reportConfidence := scoreOf 50
+    accessibility := scoreOf 50
+    activation := scoreOf 50 }
+
+def emptyBeliefGraph : BeliefGraph :=
+  { beliefs := [], inputNodes := [], associations := [], incompatibleContents := [] }
+
+theorem opposite_stances_on_same_proposition_are_incompatible (p : Nat) :
+    incompatible emptyBeliefGraph
+      (exampleBelief 0 p .accept) (exampleBelief 1 p .reject) = true := by
+  simp [incompatible, emptyBeliefGraph, exampleBelief, scoreOf]
+
+theorem same_content_opposite_stances_fire_gate_when_choice_is_required (p : Nat) :
+    conflictGate emptyBeliefGraph
+      (exampleBelief 0 p .accept) (exampleBelief 1 p .reject)
+      (scoreOf 50) [10] [20] true = true := by
+  simp [conflictGate, incompatible, emptyBeliefGraph, exampleBelief,
+    scoreOf, activeAt, actionSetsConflict, actionSetsDisjoint]
+
+def exampleConflictGraph : BeliefGraph :=
+  { beliefs := [exampleBelief 0 1 .accept, exampleBelief 1 2 .accept]
+    inputNodes := [],
+    associations := [],
+    incompatibleContents := [(1, 2)] }
+
+theorem example_conflict_gate_fires_when_choice_is_required :
+    conflictGate exampleConflictGraph
+      (exampleBelief 0 1 .accept) (exampleBelief 1 2 .accept)
+      (scoreOf 50) [10] [20] true = true := by
+  decide
+
+theorem opposite_positions_can_be_represented (p : Nat) :
+    hasOppositePositions
+    [exampleBelief 0 p .accept, exampleBelief 1 p .reject] p = true := by
+  simp [hasOppositePositions, exampleBelief, scoreOf]
+
+inductive EvidenceEffect where
+  | supports (amount : Nat)
+  | challenges (amount : Nat)
+  deriving Repr
+
+structure NodeInput where
+  elapsed : Nat
+  endorsementRate : Nat
+  evidence : Option EvidenceEffect
+  accessibilityLoss : Nat
+  exposure : Nat
+  retrieval : Nat
+  deriving Repr
+
+def updateCredence (p : Score) : Option EvidenceEffect → Score
+  | none => p
+  | some (.supports amount) => reinforceScore p amount
+  | some (.challenges amount) => decayScore p amount
+
+def updateAccessibility (m : Score) (loss exposure retrieval : Nat) : Score :=
+  reinforceScore (decayScore m loss) (exposure + retrieval)
+
+def updateBelief (b : Belief) (input : NodeInput) : Belief :=
+  { b with
+    credence := updateCredence
+      (passiveEndorsementStep b.credence input.endorsementRate input.elapsed)
+      input.evidence
+    accessibility := updateAccessibility b.accessibility input.accessibilityLoss
+      input.exposure input.retrieval }
+
+theorem credence_stable_without_evidence_at_zero_rate
+    (b : Belief) (input : NodeInput)
+    (hRate : input.endorsementRate = 0)
+    (hEvidence : input.evidence = none) :
+    (updateBelief b input).credence = b.credence := by
+  simp [updateBelief, updateCredence, hRate, hEvidence,
+    zero_passive_rate_is_stable]
+
+theorem accessibility_nonincreasing_without_reinforcement
+    (m : Score) (loss : Nat) :
+    (updateAccessibility m loss 0 0).val ≤ m.val := by
+  simp [updateAccessibility, reinforceScore, decayScore, scoreOf]
+  omega
+
+end HumanBeliefsSystems
