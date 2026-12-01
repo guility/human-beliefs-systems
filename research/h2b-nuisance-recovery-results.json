@@ -1,0 +1,5430 @@
+{
+  "seed": 20261203,
+  "replications": 120,
+  "parameterLevels": {
+    "threshold": [
+      0.55,
+      0.65,
+      0.75
+    ],
+    "noise": [
+      0.25,
+      0.35,
+      0.45
+    ],
+    "leak": [
+      0.35,
+      0.5,
+      0.65
+    ],
+    "inhibition": [
+      0.1,
+      0.25,
+      0.4
+    ],
+    "start": [
+      0,
+      0.1
+    ],
+    "nondecision": [
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "parameterGridSize": 486,
+  "inputCells": 27,
+  "mcPerCell": 600,
+  "randomEffectSd": 0.14422205101855956,
+  "measurementReliability": [
+    {
+      "sd": 0,
+      "reliability": {
+        "p": 1,
+        "a": 1,
+        "q": 1,
+        "m": 1,
+        "chi": 1,
+        "bias": 1
+      }
+    },
+    {
+      "sd": 0.05,
+      "reliability": {
+        "p": 0.7542394489147335,
+        "a": 0.9481083699195093,
+        "q": 0.919550856157419,
+        "m": 0.9552820386458034,
+        "chi": 0.8934485583058434,
+        "bias": 0.4110418658139537
+      }
+    },
+    {
+      "sd": 0.1,
+      "reliability": {
+        "p": 0.4276296747038229,
+        "a": 0.8236566992806271,
+        "q": 0.7604032602842923,
+        "m": 0.8450481719579752,
+        "chi": 0.6803267155617683,
+        "bias": 0.1319593553995786
+      }
+    }
+  ],
+  "summary": {
+    "rtOnly": {
+      "replications": 120,
+      "jointExactRate": 0.2916666666666667,
+      "jointExactWilson": [
+        0.21781442705981954,
+        0.3784440192134845
+      ],
+      "meanNearBest": 1.15,
+      "fractionNearBestNonUnique": 0.15,
+      "meanSecondBestDelta": 13.633385803111954,
+      "parameters": {
+        "threshold": {
+          "exactRate": 0.8666666666666667,
+          "exactWilson": [
+            0.7943505063345165,
+            0.9162346282244686
+          ],
+          "mae": 0.013333333333333334,
+          "correlation": 0.9029565201914115
+        },
+        "noise": {
+          "exactRate": 0.9416666666666667,
+          "exactWilson": [
+            0.8844727405319686,
+            0.9714593533686271
+          ],
+          "mae": 0.005833333333333337,
+          "correlation": 0.9579315622581723
+        },
+        "leak": {
+          "exactRate": 0.6416666666666667,
+          "exactWilson": [
+            0.5527036937000394,
+            0.721840562834114
+          ],
+          "mae": 0.05750000000000003,
+          "correlation": 0.6796168565164042
+        },
+        "inhibition": {
+          "exactRate": 0.5333333333333333,
+          "exactWilson": [
+            0.4444262910579696,
+            0.6201723575383017
+          ],
+          "mae": 0.08375000000000009,
+          "correlation": 0.4592819477729089
+        },
+        "start": {
+          "exactRate": 0.7083333333333334,
+          "exactWilson": [
+            0.6215559807865156,
+            0.7821855729401805
+          ],
+          "mae": 0.02916666666666668,
+          "correlation": 0.4167245490961557
+        },
+        "nondecision": {
+          "exactRate": 0.7666666666666667,
+          "exactWilson": [
+            0.6834438839010675,
+            0.8333453048691035
+          ],
+          "mae": 0.02333333333333334,
+          "correlation": 0.8277638268371805
+        }
+      },
+      "largestErrorCorrelations": [
+        {
+          "a": "start",
+          "b": "nondecision",
+          "errorCorrelation": 0.6795329666068946
+        },
+        {
+          "a": "threshold",
+          "b": "noise",
+          "errorCorrelation": 0.6536935508637803
+        },
+        {
+          "a": "leak",
+          "b": "inhibition",
+          "errorCorrelation": -0.5727237130185154
+        },
+        {
+          "a": "threshold",
+          "b": "leak",
+          "errorCorrelation": -0.3924858711749133
+        },
+        {
+          "a": "threshold",
+          "b": "start",
+          "errorCorrelation": 0.253854475927246
+        }
+      ],
+      "meanHeldoutLogScore": -2.9768127355895855,
+      "meanChoiceBrier": 0.1998622918463982
+    },
+    "jointTraining": {
+      "replications": 120,
+      "jointExactRate": 0.2833333333333333,
+      "jointExactWilson": [
+        0.2104050919824472,
+        0.369703692141789
+      ],
+      "meanNearBest": 1.0666666666666667,
+      "fractionNearBestNonUnique": 0.058333333333333334,
+      "meanSecondBestDelta": 19.284495439276817,
+      "parameters": {
+        "threshold": {
+          "exactRate": 0.875,
+          "exactWilson": [
+            0.8039690855177497,
+            0.9227657111903032
+          ],
+          "mae": 0.0125,
+          "correlation": 0.9081748755491813
+        },
+        "noise": {
+          "exactRate": 0.975,
+          "exactWilson": [
+            0.9290687625956524,
+            0.9914619799012145
+          ],
+          "mae": 0.002500000000000001,
+          "correlation": 0.9815489870809561
+        },
+        "leak": {
+          "exactRate": 0.6166666666666667,
+          "exactWilson": [
+            0.5273391477284313,
+            0.6987561223585186
+          ],
+          "mae": 0.07000000000000003,
+          "correlation": 0.5200299466676368
+        },
+        "inhibition": {
+          "exactRate": 0.49166666666666664,
+          "exactWilson": [
+            0.4038741586989492,
+            0.5799761791519831
+          ],
+          "mae": 0.1000000000000001,
+          "correlation": 0.2627190238178293
+        },
+        "start": {
+          "exactRate": 0.7,
+          "exactWilson": [
+            0.6128469049643513,
+            0.7747449866132768
+          ],
+          "mae": 0.030000000000000016,
+          "correlation": 0.40360367639778777
+        },
+        "nondecision": {
+          "exactRate": 0.75,
+          "exactWilson": [
+            0.6655869783172575,
+            0.8189028861547777
+          ],
+          "mae": 0.025000000000000012,
+          "correlation": 0.8190493813666204
+        }
+      },
+      "largestErrorCorrelations": [
+        {
+          "a": "start",
+          "b": "nondecision",
+          "errorCorrelation": 0.7565680894004402
+        },
+        {
+          "a": "threshold",
+          "b": "leak",
+          "errorCorrelation": -0.5951706117791158
+        },
+        {
+          "a": "leak",
+          "b": "inhibition",
+          "errorCorrelation": -0.4891009822385689
+        },
+        {
+          "a": "threshold",
+          "b": "noise",
+          "errorCorrelation": 0.44926136903952
+        },
+        {
+          "a": "threshold",
+          "b": "start",
+          "errorCorrelation": 0.30646399661321216
+        }
+      ],
+      "meanHeldoutLogScore": -2.977221617470159,
+      "meanChoiceBrier": 0.19975853502743882
+    }
+  },
+  "raw": [
+    {
+      "rep": 0,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20189.518742899156,
+        "nearBest": 2,
+        "secondBestDelta": 0.24156385822789161,
+        "heldoutLogScore": -2.8612085121465003,
+        "choiceBrier": 0.19018654628323176
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -24143.1041350421,
+        "nearBest": 1,
+        "secondBestDelta": 8.521772423784569,
+        "heldoutLogScore": -2.863440173515262,
+        "choiceBrier": 0.18992868883364153
+      },
+      "nTrain": 7008,
+      "nTest": 3895
+    },
+    {
+      "rep": 1,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20307.376628188136,
+        "nearBest": 1,
+        "secondBestDelta": 41.956477021434694,
+        "heldoutLogScore": -2.8904971664261128,
+        "choiceBrier": 0.19050153111098522
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -24369.23421773612,
+        "nearBest": 1,
+        "secondBestDelta": 10.098981504692347,
+        "heldoutLogScore": -2.89415134612116,
+        "choiceBrier": 0.19107768376356066
+      },
+      "nTrain": 7020,
+      "nTest": 3937
+    },
+    {
+      "rep": 2,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20313.285543296977,
+        "nearBest": 1,
+        "secondBestDelta": 27.231395185495785,
+        "heldoutLogScore": -2.8703490955497797,
+        "choiceBrier": 0.19205809637825164
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -24377.679356980294,
+        "nearBest": 1,
+        "secondBestDelta": 5.413316556696373,
+        "heldoutLogScore": -2.8703490955497797,
+        "choiceBrier": 0.19205809637825164
+      },
+      "nTrain": 7079,
+      "nTest": 3870
+    },
+    {
+      "rep": 3,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -19768.05506822023,
+        "nearBest": 1,
+        "secondBestDelta": 10.753347367462993,
+        "heldoutLogScore": -2.824366167189636,
+        "choiceBrier": 0.18402156629809638
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -23748.43162423221,
+        "nearBest": 1,
+        "secondBestDelta": 36.93311230817562,
+        "heldoutLogScore": -2.824366167189636,
+        "choiceBrier": 0.18402156629809638
+      },
+      "nTrain": 7029,
+      "nTest": 3889
+    },
+    {
+      "rep": 4,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20703.264507601816,
+        "nearBest": 1,
+        "secondBestDelta": 5.6865920675045345,
+        "heldoutLogScore": -2.9675004293292964,
+        "choiceBrier": 0.18373076964097193
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -24567.180876744296,
+        "nearBest": 1,
+        "secondBestDelta": 10.1871154723558,
+        "heldoutLogScore": -2.9626156308395126,
+        "choiceBrier": 0.18311329640123772
+      },
+      "nTrain": 6999,
+      "nTest": 3947
+    },
+    {
+      "rep": 5,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -19970.455360282653,
+        "nearBest": 1,
+        "secondBestDelta": 36.11051028674774,
+        "heldoutLogScore": -2.875966792978132,
+        "choiceBrier": 0.18138887374224497
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -23813.754720563134,
+        "nearBest": 1,
+        "secondBestDelta": 13.560408428784285,
+        "heldoutLogScore": -2.875966792978132,
+        "choiceBrier": 0.18138887374224497
+      },
+      "nTrain": 6955,
+      "nTest": 3950
+    },
+    {
+      "rep": 6,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20679.578680369614,
+        "nearBest": 1,
+        "secondBestDelta": 2.0747760183330684,
+        "heldoutLogScore": -2.92534406418434,
+        "choiceBrier": 0.216931844001102
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25198.945321833155,
+        "nearBest": 1,
+        "secondBestDelta": 8.390798377069586,
+        "heldoutLogScore": -2.92534406418434,
+        "choiceBrier": 0.216931844001102
+      },
+      "nTrain": 7076,
+      "nTest": 3880
+    },
+    {
+      "rep": 7,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21845.724249514922,
+        "nearBest": 1,
+        "secondBestDelta": 20.06154042860362,
+        "heldoutLogScore": -3.1393104757511106,
+        "choiceBrier": 0.22202945708436056
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26347.086739672704,
+        "nearBest": 1,
+        "secondBestDelta": 38.90709391394557,
+        "heldoutLogScore": -3.1393104757511106,
+        "choiceBrier": 0.22202945708436056
+      },
+      "nTrain": 6953,
+      "nTest": 3946
+    },
+    {
+      "rep": 8,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21534.350327469932,
+        "nearBest": 1,
+        "secondBestDelta": 10.645419429765752,
+        "heldoutLogScore": -3.116898290867891,
+        "choiceBrier": 0.2168116145942277
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -25927.514779711313,
+        "nearBest": 1,
+        "secondBestDelta": 27.435593982325372,
+        "heldoutLogScore": -3.1132656524936464,
+        "choiceBrier": 0.21652525105405396
+      },
+      "nTrain": 6907,
+      "nTest": 4034
+    },
+    {
+      "rep": 9,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -21321.097396987054,
+        "nearBest": 1,
+        "secondBestDelta": 8.398995026771445,
+        "heldoutLogScore": -3.021453568585765,
+        "choiceBrier": 0.21180686748516397
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25801.026008523713,
+        "nearBest": 1,
+        "secondBestDelta": 5.877244757819426,
+        "heldoutLogScore": -3.0240009100649416,
+        "choiceBrier": 0.21138824192411118
+      },
+      "nTrain": 7006,
+      "nTest": 3966
+    },
+    {
+      "rep": 10,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20681.554104620736,
+        "nearBest": 1,
+        "secondBestDelta": 10.656132553453062,
+        "heldoutLogScore": -2.959646409790125,
+        "choiceBrier": 0.214555642621315
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25127.052052664294,
+        "nearBest": 1,
+        "secondBestDelta": 27.596585390903783,
+        "heldoutLogScore": -2.959646409790125,
+        "choiceBrier": 0.214555642621315
+      },
+      "nTrain": 6966,
+      "nTest": 3984
+    },
+    {
+      "rep": 11,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -19959.882565573414,
+        "nearBest": 1,
+        "secondBestDelta": 8.410027159396122,
+        "heldoutLogScore": -2.8487861044418,
+        "choiceBrier": 0.21636986261501806
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -24514.30989303291,
+        "nearBest": 1,
+        "secondBestDelta": 2.168177974966966,
+        "heldoutLogScore": -2.8533657527837173,
+        "choiceBrier": 0.21604077864339474
+      },
+      "nTrain": 6975,
+      "nTest": 3968
+    },
+    {
+      "rep": 12,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20062.47850779405,
+        "nearBest": 1,
+        "secondBestDelta": 24.937862828039215,
+        "heldoutLogScore": -2.8506891371231555,
+        "choiceBrier": 0.23957706223890238
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -24864.628360136085,
+        "nearBest": 1,
+        "secondBestDelta": 26.13925028153244,
+        "heldoutLogScore": -2.8506891371231555,
+        "choiceBrier": 0.23957706223890238
+      },
+      "nTrain": 7015,
+      "nTest": 3948
+    },
+    {
+      "rep": 13,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21844.951864054427,
+        "nearBest": 1,
+        "secondBestDelta": 34.29524980629867,
+        "heldoutLogScore": -3.1086366246482324,
+        "choiceBrier": 0.2351137029499985
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26664.98586825265,
+        "nearBest": 1,
+        "secondBestDelta": 68.65129410412192,
+        "heldoutLogScore": -3.1086366246482324,
+        "choiceBrier": 0.2351137029499985
+      },
+      "nTrain": 7045,
+      "nTest": 3907
+    },
+    {
+      "rep": 14,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21648.123212480787,
+        "nearBest": 1,
+        "secondBestDelta": 7.871545815931313,
+        "heldoutLogScore": -3.1127914652736597,
+        "choiceBrier": 0.2327009898397861
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26440.46635988192,
+        "nearBest": 1,
+        "secondBestDelta": 15.876699188069324,
+        "heldoutLogScore": -3.1034483612911092,
+        "choiceBrier": 0.23254258981079487
+      },
+      "nTrain": 6972,
+      "nTest": 3951
+    },
+    {
+      "rep": 15,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20621.583043948056,
+        "nearBest": 1,
+        "secondBestDelta": 8.976054733382625,
+        "heldoutLogScore": -2.986298980565504,
+        "choiceBrier": 0.23179647216620614
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -25357.77590428215,
+        "nearBest": 1,
+        "secondBestDelta": 9.170997889330465,
+        "heldoutLogScore": -2.986298980565504,
+        "choiceBrier": 0.23179647216620614
+      },
+      "nTrain": 6985,
+      "nTest": 3933
+    },
+    {
+      "rep": 16,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20875.381637481976,
+        "nearBest": 2,
+        "secondBestDelta": 0.42560970695558353,
+        "heldoutLogScore": -2.973926502439711,
+        "choiceBrier": 0.2336173386816001
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -25578.220956050704,
+        "nearBest": 1,
+        "secondBestDelta": 29.834080206590443,
+        "heldoutLogScore": -2.976651245377527,
+        "choiceBrier": 0.23310302161187593
+      },
+      "nTrain": 7009,
+      "nTest": 3965
+    },
+    {
+      "rep": 17,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20071.223501229757,
+        "nearBest": 1,
+        "secondBestDelta": 18.17729684666847,
+        "heldoutLogScore": -2.9016539924744893,
+        "choiceBrier": 0.235790156693222
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24795.44509506328,
+        "nearBest": 1,
+        "secondBestDelta": 21.612386372908077,
+        "heldoutLogScore": -2.9016539924744893,
+        "choiceBrier": 0.235790156693222
+      },
+      "nTrain": 6971,
+      "nTest": 3937
+    },
+    {
+      "rep": 18,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20297.427985737406,
+        "nearBest": 1,
+        "secondBestDelta": 3.701647937970847,
+        "heldoutLogScore": -2.8981005024503452,
+        "choiceBrier": 0.18170903092146243
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -23982.68483786166,
+        "nearBest": 1,
+        "secondBestDelta": 10.814285488682799,
+        "heldoutLogScore": -2.8981005024503452,
+        "choiceBrier": 0.18170903092146243
+      },
+      "nTrain": 6997,
+      "nTest": 3950
+    },
+    {
+      "rep": 19,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21179.37656304269,
+        "nearBest": 1,
+        "secondBestDelta": 7.4057862114896125,
+        "heldoutLogScore": -3.0334852928865597,
+        "choiceBrier": 0.17936527714407552
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -25045.09008492697,
+        "nearBest": 1,
+        "secondBestDelta": 2.0695851128111826,
+        "heldoutLogScore": -3.039380918258757,
+        "choiceBrier": 0.17922155775044393
+      },
+      "nTrain": 6983,
+      "nTest": 3925
+    },
+    {
+      "rep": 20,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21412.64599871659,
+        "nearBest": 1,
+        "secondBestDelta": 15.986465660691465,
+        "heldoutLogScore": -3.0295011948742925,
+        "choiceBrier": 0.17657614838048086
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -25317.151671065254,
+        "nearBest": 1,
+        "secondBestDelta": 25.287856616672798,
+        "heldoutLogScore": -3.0295011948742925,
+        "choiceBrier": 0.17657614838048086
+      },
+      "nTrain": 7017,
+      "nTest": 3934
+    },
+    {
+      "rep": 21,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -21503.81638465859,
+        "nearBest": 1,
+        "secondBestDelta": 13.539644080497965,
+        "heldoutLogScore": -3.102572299677086,
+        "choiceBrier": 0.18064666926274137
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -25360.164897819355,
+        "nearBest": 1,
+        "secondBestDelta": 5.611181284584745,
+        "heldoutLogScore": -3.102572299677086,
+        "choiceBrier": 0.18064666926274137
+      },
+      "nTrain": 7089,
+      "nTest": 3832
+    },
+    {
+      "rep": 22,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -19896.79128291283,
+        "nearBest": 1,
+        "secondBestDelta": 25.335173592826322,
+        "heldoutLogScore": -2.853823006848055,
+        "choiceBrier": 0.17803266761515302
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -23835.889902431925,
+        "nearBest": 1,
+        "secondBestDelta": 46.21038406459047,
+        "heldoutLogScore": -2.853823006848055,
+        "choiceBrier": 0.17803266761515302
+      },
+      "nTrain": 7000,
+      "nTest": 3952
+    },
+    {
+      "rep": 23,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20445.003667434004,
+        "nearBest": 1,
+        "secondBestDelta": 32.14633722938379,
+        "heldoutLogScore": -2.921014379703153,
+        "choiceBrier": 0.2191720212362684
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -24945.55166016583,
+        "nearBest": 1,
+        "secondBestDelta": 2.00126006993014,
+        "heldoutLogScore": -2.9255983232288845,
+        "choiceBrier": 0.2194507340113729
+      },
+      "nTrain": 7001,
+      "nTest": 3948
+    },
+    {
+      "rep": 24,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -19777.703221570482,
+        "nearBest": 1,
+        "secondBestDelta": 22.930843447225925,
+        "heldoutLogScore": -2.8526402161439814,
+        "choiceBrier": 0.2186653816883189
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24284.501722939658,
+        "nearBest": 1,
+        "secondBestDelta": 7.044547929741384,
+        "heldoutLogScore": -2.8526402161439814,
+        "choiceBrier": 0.2186653816883189
+      },
+      "nTrain": 6972,
+      "nTest": 3944
+    },
+    {
+      "rep": 25,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20167.757807479364,
+        "nearBest": 1,
+        "secondBestDelta": 14.496592831066664,
+        "heldoutLogScore": -2.911113615096561,
+        "choiceBrier": 0.21688972417723706
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -24650.528957871444,
+        "nearBest": 1,
+        "secondBestDelta": 15.110184519737231,
+        "heldoutLogScore": -2.911113615096561,
+        "choiceBrier": 0.21688972417723706
+      },
+      "nTrain": 6960,
+      "nTest": 4014
+    },
+    {
+      "rep": 26,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21869.011841816413,
+        "nearBest": 1,
+        "secondBestDelta": 11.839570525724412,
+        "heldoutLogScore": -3.158537063174188,
+        "choiceBrier": 0.21796013036655698
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26398.421623866176,
+        "nearBest": 1,
+        "secondBestDelta": 5.861098346311337,
+        "heldoutLogScore": -3.1637378753183896,
+        "choiceBrier": 0.2175600344778048
+      },
+      "nTrain": 6946,
+      "nTest": 3962
+    },
+    {
+      "rep": 27,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21998.27334342471,
+        "nearBest": 2,
+        "secondBestDelta": 1.6680660057718342,
+        "heldoutLogScore": -3.163199397194863,
+        "choiceBrier": 0.21717461786227896
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26490.97353416259,
+        "nearBest": 2,
+        "secondBestDelta": 1.0724183733364043,
+        "heldoutLogScore": -3.166962590754124,
+        "choiceBrier": 0.2165416366299948
+      },
+      "nTrain": 6976,
+      "nTest": 3963
+    },
+    {
+      "rep": 28,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20978.65726954756,
+        "nearBest": 1,
+        "secondBestDelta": 23.130334147212125,
+        "heldoutLogScore": -3.017824670493384,
+        "choiceBrier": 0.2165344867678351
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25517.137304787913,
+        "nearBest": 1,
+        "secondBestDelta": 3.1438334254562506,
+        "heldoutLogScore": -3.013768998961249,
+        "choiceBrier": 0.2167593131075506
+      },
+      "nTrain": 6972,
+      "nTest": 4012
+    },
+    {
+      "rep": 29,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20719.903965153208,
+        "nearBest": 1,
+        "secondBestDelta": 3.9056208325346233,
+        "heldoutLogScore": -2.9366100529848698,
+        "choiceBrier": 0.23296877110830977
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -25481.418392212006,
+        "nearBest": 1,
+        "secondBestDelta": 9.656240041837009,
+        "heldoutLogScore": -2.9329419568427837,
+        "choiceBrier": 0.2330546281337175
+      },
+      "nTrain": 7047,
+      "nTest": 3884
+    },
+    {
+      "rep": 30,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -19934.701261309932,
+        "nearBest": 1,
+        "secondBestDelta": 24.322354557003564,
+        "heldoutLogScore": -2.8803822521521147,
+        "choiceBrier": 0.23760106610894377
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24618.36548922631,
+        "nearBest": 1,
+        "secondBestDelta": 28.904861619648727,
+        "heldoutLogScore": -2.8803822521521147,
+        "choiceBrier": 0.23760106610894377
+      },
+      "nTrain": 6940,
+      "nTest": 3999
+    },
+    {
+      "rep": 31,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20111.211932989645,
+        "nearBest": 1,
+        "secondBestDelta": 6.291730548451596,
+        "heldoutLogScore": -2.8964895908763317,
+        "choiceBrier": 0.2351911135392418
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24812.141212091574,
+        "nearBest": 1,
+        "secondBestDelta": 9.050928254553583,
+        "heldoutLogScore": -2.8964895908763317,
+        "choiceBrier": 0.2351911135392418
+      },
+      "nTrain": 7006,
+      "nTest": 3893
+    },
+    {
+      "rep": 32,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -22116.08324897488,
+        "nearBest": 1,
+        "secondBestDelta": 11.208725699540082,
+        "heldoutLogScore": -3.1666084725153896,
+        "choiceBrier": 0.23310458300567297
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26882.17334345096,
+        "nearBest": 1,
+        "secondBestDelta": 6.056868654864957,
+        "heldoutLogScore": -3.1661084779418225,
+        "choiceBrier": 0.2336989196635902
+      },
+      "nTrain": 6973,
+      "nTest": 3944
+    },
+    {
+      "rep": 33,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21796.369976631526,
+        "nearBest": 1,
+        "secondBestDelta": 18.666223353062378,
+        "heldoutLogScore": -3.106107909304775,
+        "choiceBrier": 0.2363440840724441
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26586.96595520493,
+        "nearBest": 1,
+        "secondBestDelta": 4.074512477993267,
+        "heldoutLogScore": -3.1014294766343724,
+        "choiceBrier": 0.23603182974540526
+      },
+      "nTrain": 7019,
+      "nTest": 3933
+    },
+    {
+      "rep": 34,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20948.95096410084,
+        "nearBest": 2,
+        "secondBestDelta": 0.8859179164137458,
+        "heldoutLogScore": -2.993332184027126,
+        "choiceBrier": 0.23439185943372973
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25722.87554988527,
+        "nearBest": 1,
+        "secondBestDelta": 13.340886786911142,
+        "heldoutLogScore": -2.993332184027126,
+        "choiceBrier": 0.23439185943372973
+      },
+      "nTrain": 6996,
+      "nTest": 3940
+    },
+    {
+      "rep": 35,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20853.85738579821,
+        "nearBest": 1,
+        "secondBestDelta": 13.081367497292376,
+        "heldoutLogScore": -2.9479328011584185,
+        "choiceBrier": 0.18039472145183982
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -24706.460117223924,
+        "nearBest": 1,
+        "secondBestDelta": 34.05668347307437,
+        "heldoutLogScore": -2.9479328011584185,
+        "choiceBrier": 0.18039472145183982
+      },
+      "nTrain": 7072,
+      "nTest": 3863
+    },
+    {
+      "rep": 36,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -19811.509628154727,
+        "nearBest": 1,
+        "secondBestDelta": 7.453127706863597,
+        "heldoutLogScore": -2.8242229982291827,
+        "choiceBrier": 0.17822711784190123
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -23696.465526560074,
+        "nearBest": 1,
+        "secondBestDelta": 6.808330109324743,
+        "heldoutLogScore": -2.8242229982291827,
+        "choiceBrier": 0.17822711784190123
+      },
+      "nTrain": 7053,
+      "nTest": 3892
+    },
+    {
+      "rep": 37,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -19399.814897131437,
+        "nearBest": 1,
+        "secondBestDelta": 35.308309192238085,
+        "heldoutLogScore": -2.789073791302305,
+        "choiceBrier": 0.18248497797059945
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -23260.26198835103,
+        "nearBest": 1,
+        "secondBestDelta": 70.49150058891246,
+        "heldoutLogScore": -2.789073791302305,
+        "choiceBrier": 0.18248497797059945
+      },
+      "nTrain": 6945,
+      "nTest": 3982
+    },
+    {
+      "rep": 38,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20504.378477125352,
+        "nearBest": 1,
+        "secondBestDelta": 13.051500541776477,
+        "heldoutLogScore": -2.926962090537001,
+        "choiceBrier": 0.17941688935649272
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -24416.243509332926,
+        "nearBest": 1,
+        "secondBestDelta": 15.819296737139666,
+        "heldoutLogScore": -2.926962090537001,
+        "choiceBrier": 0.17941688935649272
+      },
+      "nTrain": 6996,
+      "nTest": 3935
+    },
+    {
+      "rep": 39,
+      "trueParams": {
+        "threshold": 0.55,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -20916.841160773925,
+        "nearBest": 1,
+        "secondBestDelta": 2.7652049212774727,
+        "heldoutLogScore": -2.9993639933479566,
+        "choiceBrier": 0.18178364490722226
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -24812.53187480765,
+        "nearBest": 1,
+        "secondBestDelta": 5.846957614896382,
+        "heldoutLogScore": -2.9993639933479566,
+        "choiceBrier": 0.18178364490722226
+      },
+      "nTrain": 6985,
+      "nTest": 3944
+    },
+    {
+      "rep": 40,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21777.929183846438,
+        "nearBest": 2,
+        "secondBestDelta": 1.7733872288226848,
+        "heldoutLogScore": -3.110125022749889,
+        "choiceBrier": 0.2073784008094831
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -26044.155164405136,
+        "nearBest": 1,
+        "secondBestDelta": 16.649559183253587,
+        "heldoutLogScore": -3.110125022749889,
+        "choiceBrier": 0.2073784008094831
+      },
+      "nTrain": 7024,
+      "nTest": 3921
+    },
+    {
+      "rep": 41,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -21811.984453961333,
+        "nearBest": 1,
+        "secondBestDelta": 14.069734094831801,
+        "heldoutLogScore": -3.1096773776810673,
+        "choiceBrier": 0.20335689199101625
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -26069.747272794622,
+        "nearBest": 1,
+        "secondBestDelta": 11.837257694718573,
+        "heldoutLogScore": -3.1096773776810673,
+        "choiceBrier": 0.20335689199101625
+      },
+      "nTrain": 6995,
+      "nTest": 3975
+    },
+    {
+      "rep": 42,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21523.895141585468,
+        "nearBest": 2,
+        "secondBestDelta": 1.8950850188193726,
+        "heldoutLogScore": -3.1052920413819836,
+        "choiceBrier": 0.20638499589632514
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25686.584733974214,
+        "nearBest": 1,
+        "secondBestDelta": 8.196415043963498,
+        "heldoutLogScore": -3.1078135505812208,
+        "choiceBrier": 0.20614713964737127
+      },
+      "nTrain": 6950,
+      "nTest": 3973
+    },
+    {
+      "rep": 43,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -21061.09593112817,
+        "nearBest": 2,
+        "secondBestDelta": 0.44452158948479337,
+        "heldoutLogScore": -2.9954085949240765,
+        "choiceBrier": 0.210798154452141
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -25269.19220488692,
+        "nearBest": 1,
+        "secondBestDelta": 26.27062444627154,
+        "heldoutLogScore": -2.9879310756599287,
+        "choiceBrier": 0.21176135001125546
+      },
+      "nTrain": 7038,
+      "nTest": 3929
+    },
+    {
+      "rep": 44,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20382.700402400616,
+        "nearBest": 2,
+        "secondBestDelta": 0.021297491974110017,
+        "heldoutLogScore": -2.899662613203537,
+        "choiceBrier": 0.21007178525562606
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24592.956661745004,
+        "nearBest": 1,
+        "secondBestDelta": 4.847445248105942,
+        "heldoutLogScore": -2.9069655925775253,
+        "choiceBrier": 0.2096096057837688
+      },
+      "nTrain": 6978,
+      "nTest": 3960
+    },
+    {
+      "rep": 45,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21397.646219714283,
+        "nearBest": 1,
+        "secondBestDelta": 13.858629129637848,
+        "heldoutLogScore": -3.078662449354975,
+        "choiceBrier": 0.20966427801361542
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25766.710170447295,
+        "nearBest": 1,
+        "secondBestDelta": 30.8356617170175,
+        "heldoutLogScore": -3.078662449354975,
+        "choiceBrier": 0.20966427801361542
+      },
+      "nTrain": 6972,
+      "nTest": 3951
+    },
+    {
+      "rep": 46,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -22185.287163415087,
+        "nearBest": 1,
+        "secondBestDelta": 4.340573100489564,
+        "heldoutLogScore": -3.1772454090504523,
+        "choiceBrier": 0.23268658214777196
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26885.054634266868,
+        "nearBest": 2,
+        "secondBestDelta": 0.09790319659441593,
+        "heldoutLogScore": -3.174310736546253,
+        "choiceBrier": 0.23114366897508415
+      },
+      "nTrain": 6992,
+      "nTest": 3952
+    },
+    {
+      "rep": 47,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20923.5553849986,
+        "nearBest": 1,
+        "secondBestDelta": 8.346039544423547,
+        "heldoutLogScore": -2.9928524651886477,
+        "choiceBrier": 0.2309605004896568
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -25656.237240440398,
+        "nearBest": 1,
+        "secondBestDelta": 14.07603894199201,
+        "heldoutLogScore": -2.9922210597632617,
+        "choiceBrier": 0.2311154625397066
+      },
+      "nTrain": 6968,
+      "nTest": 3943
+    },
+    {
+      "rep": 48,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21414.646403490406,
+        "nearBest": 1,
+        "secondBestDelta": 10.90721129065787,
+        "heldoutLogScore": -3.0525872331956765,
+        "choiceBrier": 0.23477607082678115
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -26160.301148028637,
+        "nearBest": 1,
+        "secondBestDelta": 11.882567053864477,
+        "heldoutLogScore": -3.0525872331956765,
+        "choiceBrier": 0.23477607082678115
+      },
+      "nTrain": 7044,
+      "nTest": 3879
+    },
+    {
+      "rep": 49,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20776.517851731875,
+        "nearBest": 1,
+        "secondBestDelta": 17.479334839168587,
+        "heldoutLogScore": -2.9441650460961157,
+        "choiceBrier": 0.23506248446922243
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25538.33639248194,
+        "nearBest": 1,
+        "secondBestDelta": 4.202465051381296,
+        "heldoutLogScore": -2.9441650460961157,
+        "choiceBrier": 0.23506248446922243
+      },
+      "nTrain": 7022,
+      "nTest": 3903
+    },
+    {
+      "rep": 50,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20560.15065143923,
+        "nearBest": 1,
+        "secondBestDelta": 9.9659093677692,
+        "heldoutLogScore": -2.9564427385591254,
+        "choiceBrier": 0.22908658823376796
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -25235.223064623715,
+        "nearBest": 1,
+        "secondBestDelta": 4.886969824874541,
+        "heldoutLogScore": -2.9561897416608764,
+        "choiceBrier": 0.2284255404325586
+      },
+      "nTrain": 6994,
+      "nTest": 3944
+    },
+    {
+      "rep": 51,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -21958.210819566062,
+        "nearBest": 1,
+        "secondBestDelta": 2.7422362657962367,
+        "heldoutLogScore": -3.148877988554738,
+        "choiceBrier": 0.22702795677270052
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -26591.03393099825,
+        "nearBest": 1,
+        "secondBestDelta": 18.705636773302103,
+        "heldoutLogScore": -3.148877988554738,
+        "choiceBrier": 0.22702795677270052
+      },
+      "nTrain": 6949,
+      "nTest": 3958
+    },
+    {
+      "rep": 52,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20227.197576061008,
+        "nearBest": 1,
+        "secondBestDelta": 10.660695660306374,
+        "heldoutLogScore": -2.9142661247877593,
+        "choiceBrier": 0.15209742520822098
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -23222.363138157605,
+        "nearBest": 2,
+        "secondBestDelta": 1.9971869754554064,
+        "heldoutLogScore": -2.930934119974551,
+        "choiceBrier": 0.15231825206880684
+      },
+      "nTrain": 6976,
+      "nTest": 3959
+    },
+    {
+      "rep": 53,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20343.587681271576,
+        "nearBest": 1,
+        "secondBestDelta": 14.482481817416556,
+        "heldoutLogScore": -2.9120802778187405,
+        "choiceBrier": 0.1447477395566317
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -23147.51084254753,
+        "nearBest": 1,
+        "secondBestDelta": 7.1877812318525685,
+        "heldoutLogScore": -2.9120802778187405,
+        "choiceBrier": 0.1447477395566317
+      },
+      "nTrain": 7073,
+      "nTest": 3874
+    },
+    {
+      "rep": 54,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20112.916163072834,
+        "nearBest": 1,
+        "secondBestDelta": 4.587317029192491,
+        "heldoutLogScore": -2.9109150470629936,
+        "choiceBrier": 0.1361299113785215
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -22952.82937045392,
+        "nearBest": 1,
+        "secondBestDelta": 35.290160997577914,
+        "heldoutLogScore": -2.9109150470629936,
+        "choiceBrier": 0.1361299113785215
+      },
+      "nTrain": 6883,
+      "nTest": 4019
+    },
+    {
+      "rep": 55,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20294.235526494922,
+        "nearBest": 1,
+        "secondBestDelta": 3.0775351531810884,
+        "heldoutLogScore": -2.8938429046502,
+        "choiceBrier": 0.16994297739833825
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -23758.415458863725,
+        "nearBest": 1,
+        "secondBestDelta": 16.458277915800863,
+        "heldoutLogScore": -2.8919817686814238,
+        "choiceBrier": 0.16873212580548555
+      },
+      "nTrain": 7037,
+      "nTest": 3925
+    },
+    {
+      "rep": 56,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -19704.38742028287,
+        "nearBest": 2,
+        "secondBestDelta": 0.515148082475207,
+        "heldoutLogScore": -2.807623570840058,
+        "choiceBrier": 0.17733711828095663
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -23442.307260764595,
+        "nearBest": 1,
+        "secondBestDelta": 19.03192477925768,
+        "heldoutLogScore": -2.807623570840058,
+        "choiceBrier": 0.17733711828095663
+      },
+      "nTrain": 7025,
+      "nTest": 3906
+    },
+    {
+      "rep": 57,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20224.14514235044,
+        "nearBest": 1,
+        "secondBestDelta": 18.48582354116661,
+        "heldoutLogScore": -2.8736739862438876,
+        "choiceBrier": 0.17130635062984165
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -23959.343492886066,
+        "nearBest": 1,
+        "secondBestDelta": 26.764396598657186,
+        "heldoutLogScore": -2.8736739862438876,
+        "choiceBrier": 0.17130635062984165
+      },
+      "nTrain": 7013,
+      "nTest": 3939
+    },
+    {
+      "rep": 58,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20848.122359360394,
+        "nearBest": 1,
+        "secondBestDelta": 14.517665890398348,
+        "heldoutLogScore": -2.988264921762646,
+        "choiceBrier": 0.21372648980862977
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25268.85282660581,
+        "nearBest": 1,
+        "secondBestDelta": 18.22594014146307,
+        "heldoutLogScore": -2.9866183653652305,
+        "choiceBrier": 0.21334118943390523
+      },
+      "nTrain": 6946,
+      "nTest": 3983
+    },
+    {
+      "rep": 59,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -21036.591027269184,
+        "nearBest": 1,
+        "secondBestDelta": 50.520318061891885,
+        "heldoutLogScore": -3.0218867581124416,
+        "choiceBrier": 0.20609344668344637
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -25375.75280074929,
+        "nearBest": 1,
+        "secondBestDelta": 58.38026541367799,
+        "heldoutLogScore": -3.0218867581124416,
+        "choiceBrier": 0.20609344668344637
+      },
+      "nTrain": 7012,
+      "nTest": 3930
+    },
+    {
+      "rep": 60,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -21554.940523768913,
+        "nearBest": 2,
+        "secondBestDelta": 1.0076988726832496,
+        "heldoutLogScore": -3.0569427568663565,
+        "choiceBrier": 0.2087525055826375
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25902.630614550468,
+        "nearBest": 1,
+        "secondBestDelta": 6.300150058141298,
+        "heldoutLogScore": -3.0508472128066924,
+        "choiceBrier": 0.20880272155765434
+      },
+      "nTrain": 7048,
+      "nTest": 3897
+    },
+    {
+      "rep": 61,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21535.987737138497,
+        "nearBest": 2,
+        "secondBestDelta": 1.1644393361384573,
+        "heldoutLogScore": -3.066441852921058,
+        "choiceBrier": 0.2108547566436621
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25878.7220322139,
+        "nearBest": 1,
+        "secondBestDelta": 26.472116696950252,
+        "heldoutLogScore": -3.066441852921058,
+        "choiceBrier": 0.2108547566436621
+      },
+      "nTrain": 7038,
+      "nTest": 3898
+    },
+    {
+      "rep": 62,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -21317.746313976724,
+        "nearBest": 1,
+        "secondBestDelta": 4.166802196443314,
+        "heldoutLogScore": -3.053130550820556,
+        "choiceBrier": 0.20179560605925853
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25459.488114175772,
+        "nearBest": 2,
+        "secondBestDelta": 0.11248441285715671,
+        "heldoutLogScore": -3.053130550820556,
+        "choiceBrier": 0.20179560605925853
+      },
+      "nTrain": 6978,
+      "nTest": 3955
+    },
+    {
+      "rep": 63,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -21625.73340757831,
+        "nearBest": 1,
+        "secondBestDelta": 2.296671053289174,
+        "heldoutLogScore": -3.0425502675213254,
+        "choiceBrier": 0.2290739019807448
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -26302.96865878417,
+        "nearBest": 1,
+        "secondBestDelta": 9.719026405640761,
+        "heldoutLogScore": -3.0524875575565944,
+        "choiceBrier": 0.2304766465594975
+      },
+      "nTrain": 7053,
+      "nTest": 3911
+    },
+    {
+      "rep": 64,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -22031.108886646314,
+        "nearBest": 1,
+        "secondBestDelta": 12.471760278793226,
+        "heldoutLogScore": -3.190940165862421,
+        "choiceBrier": 0.22834035202848593
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -26627.59190935302,
+        "nearBest": 1,
+        "secondBestDelta": 24.980025699383987,
+        "heldoutLogScore": -3.190940165862421,
+        "choiceBrier": 0.22834035202848593
+      },
+      "nTrain": 6931,
+      "nTest": 3999
+    },
+    {
+      "rep": 65,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21948.85957824001,
+        "nearBest": 1,
+        "secondBestDelta": 19.948894207507692,
+        "heldoutLogScore": -3.1032312518612764,
+        "choiceBrier": 0.23117506043415112
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -26678.41832252758,
+        "nearBest": 1,
+        "secondBestDelta": 5.307590260195866,
+        "heldoutLogScore": -3.1032312518612764,
+        "choiceBrier": 0.23117506043415112
+      },
+      "nTrain": 7021,
+      "nTest": 3910
+    },
+    {
+      "rep": 66,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20688.47151577837,
+        "nearBest": 1,
+        "secondBestDelta": 4.327508829472208,
+        "heldoutLogScore": -2.9703278518483365,
+        "choiceBrier": 0.2356955823940786
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -25476.637505789797,
+        "nearBest": 1,
+        "secondBestDelta": 6.7492156413791236,
+        "heldoutLogScore": -2.966843682038102,
+        "choiceBrier": 0.23433818617547247
+      },
+      "nTrain": 7036,
+      "nTest": 3923
+    },
+    {
+      "rep": 67,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20938.249152004726,
+        "nearBest": 1,
+        "secondBestDelta": 12.80570910049937,
+        "heldoutLogScore": -2.9680592285735887,
+        "choiceBrier": 0.22936674030004148
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.55,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25698.040283510563,
+        "nearBest": 1,
+        "secondBestDelta": 4.358883551445615,
+        "heldoutLogScore": -2.976418667239551,
+        "choiceBrier": 0.22958827957992706
+      },
+      "nTrain": 7077,
+      "nTest": 3888
+    },
+    {
+      "rep": 68,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20401.408869284624,
+        "nearBest": 1,
+        "secondBestDelta": 2.8571561330936674,
+        "heldoutLogScore": -2.9362907198576846,
+        "choiceBrier": 0.23188908003643935
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25067.794953241133,
+        "nearBest": 1,
+        "secondBestDelta": 44.50117664855861,
+        "heldoutLogScore": -2.9362907198576846,
+        "choiceBrier": 0.23188908003643935
+      },
+      "nTrain": 6982,
+      "nTest": 3991
+    },
+    {
+      "rep": 69,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20074.990257668498,
+        "nearBest": 1,
+        "secondBestDelta": 19.621275856581633,
+        "heldoutLogScore": -2.834213993927127,
+        "choiceBrier": 0.1717501796429021
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -23692.786084463984,
+        "nearBest": 1,
+        "secondBestDelta": 5.36967782256761,
+        "heldoutLogScore": -2.834213993927127,
+        "choiceBrier": 0.1717501796429021
+      },
+      "nTrain": 7056,
+      "nTest": 3908
+    },
+    {
+      "rep": 70,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21105.721796774375,
+        "nearBest": 2,
+        "secondBestDelta": 1.7894973225775175,
+        "heldoutLogScore": -2.9844614991016964,
+        "choiceBrier": 0.15936276178957354
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -24503.250685554678,
+        "nearBest": 1,
+        "secondBestDelta": 17.068897072625987,
+        "heldoutLogScore": -2.9860839922109483,
+        "choiceBrier": 0.15912995784006032
+      },
+      "nTrain": 7090,
+      "nTest": 3842
+    },
+    {
+      "rep": 71,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20760.63542005031,
+        "nearBest": 1,
+        "secondBestDelta": 4.420419373935147,
+        "heldoutLogScore": -2.946254209606365,
+        "choiceBrier": 0.15140945378308376
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -23958.447828925397,
+        "nearBest": 1,
+        "secondBestDelta": 5.991387133537501,
+        "heldoutLogScore": -2.946254209606365,
+        "choiceBrier": 0.15140945378308376
+      },
+      "nTrain": 7051,
+      "nTest": 3915
+    },
+    {
+      "rep": 72,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20177.875630459792,
+        "nearBest": 1,
+        "secondBestDelta": 10.691149954571301,
+        "heldoutLogScore": -2.9111742503191333,
+        "choiceBrier": 0.15764241332849896
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -23370.21625495428,
+        "nearBest": 1,
+        "secondBestDelta": 14.70084522121033,
+        "heldoutLogScore": -2.913105539212558,
+        "choiceBrier": 0.1573192249469607
+      },
+      "nTrain": 6984,
+      "nTest": 3924
+    },
+    {
+      "rep": 73,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -19919.667542233427,
+        "nearBest": 1,
+        "secondBestDelta": 6.12548032754421,
+        "heldoutLogScore": -2.8658832706947623,
+        "choiceBrier": 0.14564625718057492
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -22708.498416135764,
+        "nearBest": 1,
+        "secondBestDelta": 37.82606810524521,
+        "heldoutLogScore": -2.8658832706947623,
+        "choiceBrier": 0.14564625718057492
+      },
+      "nTrain": 7053,
+      "nTest": 3910
+    },
+    {
+      "rep": 74,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -19715.57844907601,
+        "nearBest": 1,
+        "secondBestDelta": 10.070598954749585,
+        "heldoutLogScore": -2.8108142353698407,
+        "choiceBrier": 0.16489363811445534
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -22954.00061084475,
+        "nearBest": 1,
+        "secondBestDelta": 26.885794062174682,
+        "heldoutLogScore": -2.8108142353698407,
+        "choiceBrier": 0.16489363811445534
+      },
+      "nTrain": 7036,
+      "nTest": 3918
+    },
+    {
+      "rep": 75,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -21172.90332189934,
+        "nearBest": 2,
+        "secondBestDelta": 0.8943218310341763,
+        "heldoutLogScore": -2.999109058393275,
+        "choiceBrier": 0.20016134273103403
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25504.601327037282,
+        "nearBest": 1,
+        "secondBestDelta": 10.935819329326478,
+        "heldoutLogScore": -2.999109058393275,
+        "choiceBrier": 0.20016134273103403
+      },
+      "nTrain": 7042,
+      "nTest": 3896
+    },
+    {
+      "rep": 76,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -22112.248938293404,
+        "nearBest": 1,
+        "secondBestDelta": 14.071527484058606,
+        "heldoutLogScore": -3.1336888691099736,
+        "choiceBrier": 0.2062906458007726
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26511.56489300493,
+        "nearBest": 2,
+        "secondBestDelta": 0.716103428403585,
+        "heldoutLogScore": -3.1392426980917363,
+        "choiceBrier": 0.20650382317653815
+      },
+      "nTrain": 7012,
+      "nTest": 3944
+    },
+    {
+      "rep": 77,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21790.53077285292,
+        "nearBest": 1,
+        "secondBestDelta": 6.495983958819124,
+        "heldoutLogScore": -3.1036268885594174,
+        "choiceBrier": 0.2104801740098301
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26211.471569812307,
+        "nearBest": 1,
+        "secondBestDelta": 16.729736287488777,
+        "heldoutLogScore": -3.1036268885594174,
+        "choiceBrier": 0.2104801740098301
+      },
+      "nTrain": 7029,
+      "nTest": 3895
+    },
+    {
+      "rep": 78,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20461.49730677064,
+        "nearBest": 1,
+        "secondBestDelta": 11.193195675215975,
+        "heldoutLogScore": -2.947043533858919,
+        "choiceBrier": 0.21691828598829785
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -24788.118288052803,
+        "nearBest": 1,
+        "secondBestDelta": 30.04910757189282,
+        "heldoutLogScore": -2.9566535225443413,
+        "choiceBrier": 0.2171665086503118
+      },
+      "nTrain": 6935,
+      "nTest": 3975
+    },
+    {
+      "rep": 79,
+      "trueParams": {
+        "threshold": 0.65,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -20755.535449320407,
+        "nearBest": 1,
+        "secondBestDelta": 4.229454515781981,
+        "heldoutLogScore": -2.9369998751592763,
+        "choiceBrier": 0.20845216780777406
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25145.584842161017,
+        "nearBest": 1,
+        "secondBestDelta": 15.551873633292416,
+        "heldoutLogScore": -2.9369998751592763,
+        "choiceBrier": 0.20845216780777406
+      },
+      "nTrain": 7033,
+      "nTest": 3872
+    },
+    {
+      "rep": 80,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -21238.35139285629,
+        "nearBest": 1,
+        "secondBestDelta": 23.69520445733724,
+        "heldoutLogScore": -3.0372282368110395,
+        "choiceBrier": 0.22033470242153264
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -25754.624396530056,
+        "nearBest": 1,
+        "secondBestDelta": 35.64114572838662,
+        "heldoutLogScore": -3.0372282368110395,
+        "choiceBrier": 0.22033470242153264
+      },
+      "nTrain": 7004,
+      "nTest": 3945
+    },
+    {
+      "rep": 81,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -21147.895201290426,
+        "nearBest": 1,
+        "secondBestDelta": 3.7960970754138543,
+        "heldoutLogScore": -3.044971164503887,
+        "choiceBrier": 0.2234154960939421
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -25677.968658735816,
+        "nearBest": 1,
+        "secondBestDelta": 10.142808557320677,
+        "heldoutLogScore": -3.044971164503887,
+        "choiceBrier": 0.2234154960939421
+      },
+      "nTrain": 6997,
+      "nTest": 3956
+    },
+    {
+      "rep": 82,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -21359.71351923358,
+        "nearBest": 2,
+        "secondBestDelta": 1.5020455195008253,
+        "heldoutLogScore": -3.075990308206402,
+        "choiceBrier": 0.23125918005320398
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25872.315905839725,
+        "nearBest": 1,
+        "secondBestDelta": 9.259528890037473,
+        "heldoutLogScore": -3.0811729179613256,
+        "choiceBrier": 0.22724502402418964
+      },
+      "nTrain": 6956,
+      "nTest": 4003
+    },
+    {
+      "rep": 83,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -22635.58138034278,
+        "nearBest": 1,
+        "secondBestDelta": 15.573488725025527,
+        "heldoutLogScore": -3.202854516381272,
+        "choiceBrier": 0.2177820045886133
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -27191.903999578746,
+        "nearBest": 1,
+        "secondBestDelta": 41.22920065836661,
+        "heldoutLogScore": -3.202854516381272,
+        "choiceBrier": 0.2177820045886133
+      },
+      "nTrain": 7027,
+      "nTest": 3923
+    },
+    {
+      "rep": 84,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -22293.281579956532,
+        "nearBest": 1,
+        "secondBestDelta": 13.351281197061326,
+        "heldoutLogScore": -3.2005128576580377,
+        "choiceBrier": 0.22526295146107242
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -26876.009120638817,
+        "nearBest": 1,
+        "secondBestDelta": 21.571185758271895,
+        "heldoutLogScore": -3.19166867047633,
+        "choiceBrier": 0.22586160358496404
+      },
+      "nTrain": 6955,
+      "nTest": 4042
+    },
+    {
+      "rep": 85,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -21783.453977177684,
+        "nearBest": 1,
+        "secondBestDelta": 2.9251465258712415,
+        "heldoutLogScore": -3.1069038656542927,
+        "choiceBrier": 0.22554142570016336
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -26327.22229734472,
+        "nearBest": 1,
+        "secondBestDelta": 7.727866462559177,
+        "heldoutLogScore": -3.0928010835724975,
+        "choiceBrier": 0.22541174709606027
+      },
+      "nTrain": 7046,
+      "nTest": 3921
+    },
+    {
+      "rep": 86,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -19083.01893972426,
+        "nearBest": 2,
+        "secondBestDelta": 1.0851720862156071,
+        "heldoutLogScore": -2.6948692478592084,
+        "choiceBrier": 0.13823091607821092
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -21790.25973660183,
+        "nearBest": 2,
+        "secondBestDelta": 1.6857741774983879,
+        "heldoutLogScore": -2.6944788940233377,
+        "choiceBrier": 0.1378155824544066
+      },
+      "nTrain": 7010,
+      "nTest": 3951
+    },
+    {
+      "rep": 87,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -18501.000109497225,
+        "nearBest": 1,
+        "secondBestDelta": 88.38213658248787,
+        "heldoutLogScore": -2.6269166049928536,
+        "choiceBrier": 0.12501334240563092
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20930.2175290723,
+        "nearBest": 1,
+        "secondBestDelta": 67.20280096500574,
+        "heldoutLogScore": -2.6269166049928536,
+        "choiceBrier": 0.12501334240563092
+      },
+      "nTrain": 7032,
+      "nTest": 3920
+    },
+    {
+      "rep": 88,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -19465.143985676954,
+        "nearBest": 1,
+        "secondBestDelta": 94.42620724364679,
+        "heldoutLogScore": -2.7390014734235,
+        "choiceBrier": 0.15031212671561217
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -22697.95041604585,
+        "nearBest": 1,
+        "secondBestDelta": 65.17357124179034,
+        "heldoutLogScore": -2.7390014734235,
+        "choiceBrier": 0.15031212671561217
+      },
+      "nTrain": 7067,
+      "nTest": 3879
+    },
+    {
+      "rep": 89,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20406.84826758139,
+        "nearBest": 1,
+        "secondBestDelta": 8.106333908563101,
+        "heldoutLogScore": -2.8923906755015936,
+        "choiceBrier": 0.1503158399731023
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -23663.659608426704,
+        "nearBest": 1,
+        "secondBestDelta": 8.318389009291423,
+        "heldoutLogScore": -2.8923906755015936,
+        "choiceBrier": 0.1503158399731023
+      },
+      "nTrain": 7011,
+      "nTest": 3955
+    },
+    {
+      "rep": 90,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20547.151206541424,
+        "nearBest": 1,
+        "secondBestDelta": 10.866724817213253,
+        "heldoutLogScore": -2.9328217258493527,
+        "choiceBrier": 0.14830757976037837
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -23576.919734863626,
+        "nearBest": 1,
+        "secondBestDelta": 30.904043236965663,
+        "heldoutLogScore": -2.930316523954711,
+        "choiceBrier": 0.14850384309141051
+      },
+      "nTrain": 6993,
+      "nTest": 3948
+    },
+    {
+      "rep": 91,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -19683.906774113224,
+        "nearBest": 1,
+        "secondBestDelta": 24.593972635444516,
+        "heldoutLogScore": -2.7758264687834493,
+        "choiceBrier": 0.13330559169556405
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -22304.599407660226,
+        "nearBest": 1,
+        "secondBestDelta": 37.15423411527445,
+        "heldoutLogScore": -2.7758264687834493,
+        "choiceBrier": 0.13330559169556405
+      },
+      "nTrain": 7039,
+      "nTest": 3912
+    },
+    {
+      "rep": 92,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -21455.602323682226,
+        "nearBest": 1,
+        "secondBestDelta": 8.798287228994013,
+        "heldoutLogScore": -3.0307784802872626,
+        "choiceBrier": 0.19102014810904916
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25435.82355429976,
+        "nearBest": 1,
+        "secondBestDelta": 10.578354514527746,
+        "heldoutLogScore": -3.0307784802872626,
+        "choiceBrier": 0.19102014810904916
+      },
+      "nTrain": 7057,
+      "nTest": 3921
+    },
+    {
+      "rep": 93,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20432.748934563024,
+        "nearBest": 1,
+        "secondBestDelta": 16.774781514759525,
+        "heldoutLogScore": -2.9240773815809056,
+        "choiceBrier": 0.20289202838669188
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24562.62835748044,
+        "nearBest": 1,
+        "secondBestDelta": 17.955584193543473,
+        "heldoutLogScore": -2.9240773815809056,
+        "choiceBrier": 0.20289202838669188
+      },
+      "nTrain": 6948,
+      "nTest": 3967
+    },
+    {
+      "rep": 94,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20562.71016683292,
+        "nearBest": 1,
+        "secondBestDelta": 9.381672427225567,
+        "heldoutLogScore": -2.939365769043366,
+        "choiceBrier": 0.20189593843039425
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24708.462519728397,
+        "nearBest": 1,
+        "secondBestDelta": 8.733153124365344,
+        "heldoutLogScore": -2.939193973712894,
+        "choiceBrier": 0.20166681450786725
+      },
+      "nTrain": 7000,
+      "nTest": 3947
+    },
+    {
+      "rep": 95,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21570.749086498596,
+        "nearBest": 1,
+        "secondBestDelta": 24.724088696308172,
+        "heldoutLogScore": -3.0560342505571976,
+        "choiceBrier": 0.1934641347167372
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25545.75741417954,
+        "nearBest": 1,
+        "secondBestDelta": 57.61536636909295,
+        "heldoutLogScore": -3.0560342505571976,
+        "choiceBrier": 0.1934641347167372
+      },
+      "nTrain": 7070,
+      "nTest": 3881
+    },
+    {
+      "rep": 96,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -21921.606668045428,
+        "nearBest": 1,
+        "secondBestDelta": 20.094873599427956,
+        "heldoutLogScore": -3.1328216187430686,
+        "choiceBrier": 0.18917093680694086
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -25796.322652885778,
+        "nearBest": 1,
+        "secondBestDelta": 21.253208778522094,
+        "heldoutLogScore": -3.1328216187430686,
+        "choiceBrier": 0.18917093680694086
+      },
+      "nTrain": 6990,
+      "nTest": 3942
+    },
+    {
+      "rep": 97,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21606.220713101793,
+        "nearBest": 1,
+        "secondBestDelta": 24.635658696686733,
+        "heldoutLogScore": -3.0534087426655416,
+        "choiceBrier": 0.19015177680420303
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25555.045631043846,
+        "nearBest": 1,
+        "secondBestDelta": 23.4215428728603,
+        "heldoutLogScore": -3.0534087426655416,
+        "choiceBrier": 0.19015177680420303
+      },
+      "nTrain": 7082,
+      "nTest": 3857
+    },
+    {
+      "rep": 98,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -22066.428914419263,
+        "nearBest": 1,
+        "secondBestDelta": 5.7228507673899,
+        "heldoutLogScore": -3.142579391236204,
+        "choiceBrier": 0.2183101658607466
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -26567.50758817821,
+        "nearBest": 1,
+        "secondBestDelta": 5.216585740232404,
+        "heldoutLogScore": -3.1451266093875403,
+        "choiceBrier": 0.21817873652981018
+      },
+      "nTrain": 7005,
+      "nTest": 3963
+    },
+    {
+      "rep": 99,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20831.96483432709,
+        "nearBest": 2,
+        "secondBestDelta": 1.730641627091245,
+        "heldoutLogScore": -2.9613866040199968,
+        "choiceBrier": 0.22227963525061398
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -25351.62664104307,
+        "nearBest": 1,
+        "secondBestDelta": 34.05182785450597,
+        "heldoutLogScore": -2.9726491030055264,
+        "choiceBrier": 0.22198595693231393
+      },
+      "nTrain": 6989,
+      "nTest": 3955
+    },
+    {
+      "rep": 100,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20810.06554553674,
+        "nearBest": 1,
+        "secondBestDelta": 3.3994689617902623,
+        "heldoutLogScore": -2.991053305013101,
+        "choiceBrier": 0.22806403588515134
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -25357.885742514223,
+        "nearBest": 1,
+        "secondBestDelta": 38.15317781535123,
+        "heldoutLogScore": -2.995879371500089,
+        "choiceBrier": 0.22810117275153904
+      },
+      "nTrain": 6990,
+      "nTest": 3996
+    },
+    {
+      "rep": 101,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20842.99718485208,
+        "nearBest": 1,
+        "secondBestDelta": 10.191734124524373,
+        "heldoutLogScore": -2.9710107652235287,
+        "choiceBrier": 0.22297532142981202
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -25415.226333168986,
+        "nearBest": 1,
+        "secondBestDelta": 5.939193332953437,
+        "heldoutLogScore": -2.9710107652235287,
+        "choiceBrier": 0.22297532142981202
+      },
+      "nTrain": 6981,
+      "nTest": 4008
+    },
+    {
+      "rep": 102,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21897.92384636089,
+        "nearBest": 2,
+        "secondBestDelta": 1.4785382147092605,
+        "heldoutLogScore": -3.1132798029633113,
+        "choiceBrier": 0.22692363319495787
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -26560.97655142748,
+        "nearBest": 1,
+        "secondBestDelta": 12.639859977698507,
+        "heldoutLogScore": -3.127473283067033,
+        "choiceBrier": 0.22682086641995644
+      },
+      "nTrain": 7007,
+      "nTest": 3949
+    },
+    {
+      "rep": 103,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -20222.569960928653,
+        "nearBest": 1,
+        "secondBestDelta": 16.726949825009797,
+        "heldoutLogScore": -2.853160381607348,
+        "choiceBrier": 0.15705681114942824
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.1
+        },
+        "trainScore": -23426.680159595577,
+        "nearBest": 3,
+        "secondBestDelta": 0.6964348423680349,
+        "heldoutLogScore": -2.855628191236685,
+        "choiceBrier": 0.15760714471783896
+      },
+      "nTrain": 7025,
+      "nTest": 3900
+    },
+    {
+      "rep": 104,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20044.812099990657,
+        "nearBest": 1,
+        "secondBestDelta": 6.134570682694175,
+        "heldoutLogScore": -2.8247077883754343,
+        "choiceBrier": 0.15715292385934979
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -23238.921549677405,
+        "nearBest": 1,
+        "secondBestDelta": 11.800486168776843,
+        "heldoutLogScore": -2.8247077883754343,
+        "choiceBrier": 0.15715292385934979
+      },
+      "nTrain": 7090,
+      "nTest": 3869
+    },
+    {
+      "rep": 105,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -19624.755726682266,
+        "nearBest": 1,
+        "secondBestDelta": 19.004452091510757,
+        "heldoutLogScore": -2.819164398099468,
+        "choiceBrier": 0.13701035154088176
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -22402.32661914401,
+        "nearBest": 1,
+        "secondBestDelta": 19.780433008181717,
+        "heldoutLogScore": -2.819164398099468,
+        "choiceBrier": 0.13701035154088176
+      },
+      "nTrain": 6997,
+      "nTest": 3958
+    },
+    {
+      "rep": 106,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -18491.768212691695,
+        "nearBest": 1,
+        "secondBestDelta": 32.03294990939321,
+        "heldoutLogScore": -2.640497421609188,
+        "choiceBrier": 0.12763921013158255
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20855.747508395216,
+        "nearBest": 1,
+        "secondBestDelta": 26.840846048435196,
+        "heldoutLogScore": -2.642728163101105,
+        "choiceBrier": 0.12813022239162908
+      },
+      "nTrain": 7006,
+      "nTest": 3931
+    },
+    {
+      "rep": 107,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -18426.2415167205,
+        "nearBest": 1,
+        "secondBestDelta": 48.769190013797925,
+        "heldoutLogScore": -2.6596241070408633,
+        "choiceBrier": 0.12948638785976718
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20819.529694016594,
+        "nearBest": 1,
+        "secondBestDelta": 7.306504041283915,
+        "heldoutLogScore": -2.6596241070408633,
+        "choiceBrier": 0.12948638785976718
+      },
+      "nTrain": 7036,
+      "nTest": 3896
+    },
+    {
+      "rep": 108,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.25,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -18480.13114724077,
+        "nearBest": 1,
+        "secondBestDelta": 23.4470580918387,
+        "heldoutLogScore": -2.6754516083596993,
+        "choiceBrier": 0.1196582534608013
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.25,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20498.118513364723,
+        "nearBest": 1,
+        "secondBestDelta": 50.38703756461837,
+        "heldoutLogScore": -2.6754516083596993,
+        "choiceBrier": 0.1196582534608013
+      },
+      "nTrain": 6934,
+      "nTest": 4019
+    },
+    {
+      "rep": 109,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -21588.763750364258,
+        "nearBest": 1,
+        "secondBestDelta": 2.5246809354393918,
+        "heldoutLogScore": -3.0958869306007006,
+        "choiceBrier": 0.1871949394393379
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -25289.20943917678,
+        "nearBest": 1,
+        "secondBestDelta": 18.428010891038866,
+        "heldoutLogScore": -3.1075865844438817,
+        "choiceBrier": 0.18679708895040906
+      },
+      "nTrain": 7006,
+      "nTest": 3953
+    },
+    {
+      "rep": 110,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -21180.03986002279,
+        "nearBest": 1,
+        "secondBestDelta": 50.91443931636968,
+        "heldoutLogScore": -3.043359782731718,
+        "choiceBrier": 0.20014399633110705
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -25300.144194776356,
+        "nearBest": 1,
+        "secondBestDelta": 40.111753650056926,
+        "heldoutLogScore": -3.043359782731718,
+        "choiceBrier": 0.20014399633110705
+      },
+      "nTrain": 6971,
+      "nTest": 3947
+    },
+    {
+      "rep": 111,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -20955.407034407595,
+        "nearBest": 2,
+        "secondBestDelta": 0.19255544228872168,
+        "heldoutLogScore": -3.0065002264689387,
+        "choiceBrier": 0.20605355955425128
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25218.341928556616,
+        "nearBest": 1,
+        "secondBestDelta": 34.82631240461342,
+        "heldoutLogScore": -3.0065002264689387,
+        "choiceBrier": 0.20605355955425128
+      },
+      "nTrain": 6993,
+      "nTest": 3963
+    },
+    {
+      "rep": 112,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.35,
+        "inhibition": 0.1,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -20475.427817971846,
+        "nearBest": 1,
+        "secondBestDelta": 9.426723388627579,
+        "heldoutLogScore": -2.9088832727022504,
+        "choiceBrier": 0.20661197289214764
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -24746.72681732996,
+        "nearBest": 1,
+        "secondBestDelta": 23.802489783040073,
+        "heldoutLogScore": -2.9088832727022504,
+        "choiceBrier": 0.20661197289214764
+      },
+      "nTrain": 7019,
+      "nTest": 3906
+    },
+    {
+      "rep": 113,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.1,
+        "start": 0,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -20522.679793369603,
+        "nearBest": 1,
+        "secondBestDelta": 5.332109474802564,
+        "heldoutLogScore": -2.9224036377654206,
+        "choiceBrier": 0.20320965312771574
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -24655.96761127668,
+        "nearBest": 1,
+        "secondBestDelta": 14.07242464958108,
+        "heldoutLogScore": -2.9224036377654206,
+        "choiceBrier": 0.20320965312771574
+      },
+      "nTrain": 6991,
+      "nTest": 3964
+    },
+    {
+      "rep": 114,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.35,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -21534.292789639516,
+        "nearBest": 1,
+        "secondBestDelta": 29.38809057139224,
+        "heldoutLogScore": -3.0749681973055507,
+        "choiceBrier": 0.20261668256855267
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.35,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -25616.08190519313,
+        "nearBest": 1,
+        "secondBestDelta": 44.26936352245684,
+        "heldoutLogScore": -3.0749681973055507,
+        "choiceBrier": 0.20261668256855267
+      },
+      "nTrain": 7019,
+      "nTest": 3897
+    },
+    {
+      "rep": 115,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.1
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.1,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -21951.04699715675,
+        "nearBest": 1,
+        "secondBestDelta": 9.531314923791797,
+        "heldoutLogScore": -3.1537719182329425,
+        "choiceBrier": 0.22259102637657147
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.1
+        },
+        "trainScore": -26537.622610269962,
+        "nearBest": 1,
+        "secondBestDelta": 9.145838660282607,
+        "heldoutLogScore": -3.1552086166185878,
+        "choiceBrier": 0.22386264455856808
+      },
+      "nTrain": 6997,
+      "nTest": 3929
+    },
+    {
+      "rep": 116,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.5,
+        "inhibition": 0.25,
+        "start": 0,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.35,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.2
+        },
+        "trainScore": -21611.976437210644,
+        "nearBest": 1,
+        "secondBestDelta": 7.645933743973728,
+        "heldoutLogScore": -3.096600684121394,
+        "choiceBrier": 0.22953122319583577
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.5,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -26181.49138533711,
+        "nearBest": 1,
+        "secondBestDelta": 34.86107753698889,
+        "heldoutLogScore": -3.0735121945097474,
+        "choiceBrier": 0.22679666372809199
+      },
+      "nTrain": 7063,
+      "nTest": 3919
+    },
+    {
+      "rep": 117,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.2
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -22150.626222646955,
+        "nearBest": 1,
+        "secondBestDelta": 3.2395496915560216,
+        "heldoutLogScore": -3.1904086280815136,
+        "choiceBrier": 0.2226037428025676
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0.1,
+          "nondecision": 0.2
+        },
+        "trainScore": -26649.15389792927,
+        "nearBest": 1,
+        "secondBestDelta": 5.019932371757022,
+        "heldoutLogScore": -3.1904086280815136,
+        "choiceBrier": 0.2226037428025676
+      },
+      "nTrain": 6986,
+      "nTest": 3984
+    },
+    {
+      "rep": 118,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.65,
+          "noise": 0.35,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -21871.42176639524,
+        "nearBest": 1,
+        "secondBestDelta": 8.793413790564955,
+        "heldoutLogScore": -3.111717124143832,
+        "choiceBrier": 0.22474808592659112
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.25,
+          "start": 0.1,
+          "nondecision": 0.3
+        },
+        "trainScore": -26401.042741675275,
+        "nearBest": 1,
+        "secondBestDelta": 16.511911708454136,
+        "heldoutLogScore": -3.1104977584536475,
+        "choiceBrier": 0.22285076700268927
+      },
+      "nTrain": 7038,
+      "nTest": 3932
+    },
+    {
+      "rep": 119,
+      "trueParams": {
+        "threshold": 0.75,
+        "noise": 0.45,
+        "leak": 0.65,
+        "inhibition": 0.4,
+        "start": 0.1,
+        "nondecision": 0.3
+      },
+      "rtOnly": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -21809.195450764353,
+        "nearBest": 1,
+        "secondBestDelta": 8.29447781021372,
+        "heldoutLogScore": -3.095380450350947,
+        "choiceBrier": 0.22172685694648642
+      },
+      "jointTraining": {
+        "estimate": {
+          "threshold": 0.75,
+          "noise": 0.45,
+          "leak": 0.65,
+          "inhibition": 0.4,
+          "start": 0,
+          "nondecision": 0.3
+        },
+        "trainScore": -26298.803546460593,
+        "nearBest": 1,
+        "secondBestDelta": 43.851124490378425,
+        "heldoutLogScore": -3.095380450350947,
+        "choiceBrier": 0.22172685694648642
+      },
+      "nTrain": 7084,
+      "nTest": 3896
+    }
+  ]
+}
