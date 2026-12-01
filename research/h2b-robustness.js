@@ -581,8 +581,8 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "",
     "## Матрица ошибок по сценариям",
     "",
-    "| Сценарий | Генератор | N | Пар | Повторы/ячейку | Err gate | SD измерения | Holdout | Выбран gated | Выбран no-gate | Выбрана LCA | δ смещение | Joint LCA exact | Brier LCA/logit | Censor |",
-    "|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|"
+    "| Сценарий | Генератор | N | Пар | Повторы/ячейку | Err gate | SD измерения | Holdout | Выбран gated | Выбран no-gate | Выбрана LCA | RT log score G/N/L | δ смещение | Joint LCA exact | Brier LCA/logit | Censor |",
+    "|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|"
   ];
   for (const r of summary) {
     const d = designByName.get(r.design);
@@ -591,6 +591,7 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
       + " | " + rateWithCI(r.winnerRate.gated, r.winnerCI.gated)
       + " | " + rateWithCI(r.winnerRate.noGate, r.winnerCI.noGate)
       + " | " + rateWithCI(r.winnerRate.lca, r.winnerCI.lca)
+      + " | " + r.heldoutLogScore.gated.toFixed(3) + "/" + r.heldoutLogScore.noGate.toFixed(3) + "/" + r.heldoutLogScore.lca.toFixed(3)
       + " | " + r.meanGateBias.toFixed(3)
       + " | " + (r.lcaJointExactRate === null ? "—" : percent(r.lcaJointExactRate))
       + " | " + r.lcaChoiceBrier.toFixed(3) + "/" + r.logisticChoiceBrier.toFixed(3)
