@@ -453,6 +453,7 @@ function generateDataset(design, generator, rep, gateEffect, trueLca) {
             const trialPosition = random() - 0.5;
             const row = {
               participant, item, conflict, conflictTrue, q1, q2, q1True, q2True,
+              participantEffect: partEffects[participant], itemEffect: itemEffects[item],
               p1, p2, p1True, p2True, a1, a2, a1True, a2True,
               m1, m2, m1True, m2True, chi1, chi2, chi1True, chi2True,
               bias, biasTrue, trialPosition, deadline: design.timeout,
@@ -806,7 +807,212 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
   );
   return lines.join("\n") + "\n";
 }
+function trueLogRtMean(row, generator, gateEffect) {
+  const gate = generator === "gated" ? gateEffect * row.conflictTrue : 0;
+  return 0.2 + gate
+    + 0.05 * row.p1True - 0.05 * row.p2True + 0.03 * row.a1True - 0.03 * row.a2True
+    + 0.025 * row.m1True + 0.025 * row.m2True + 0.02 * row.chi1True + 0.02 * row.chi2True
+    - 0.1 * row.q1True - 0.1 * row.q2True + 0.04 * row.biasTrue;
+}
+function expectedCensoredNormalScore(muTrue, sdTrue, deadline, pred) {
+  const cutoff = Math.log(deadline);
+  const z = (cutoff - muTrue) / sdTrue;
+  const pUncensored = normalCdf(z);
+  const phi = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  const delta = muTrue - pred.mean;
+  const truncatedSquaredError = pUncensored * (delta * delta + sdTrue * sdTrue)
+    - sdTrue * phi * (2 * delta + sdTrue * z);
+  const uncensoredPart = pUncensored * (-Math.log(pred.sd) - 0.9189385332046727)
+    - 0.5 * truncatedSquaredError / (pred.sd * pred.sd);
+  const censoredPart = (1 - pUncensored) * logNormalSurvival(cutoff, pred.mean, pred.sd);
+  return uncensoredPart + censoredPart;
+}
+function twoWayClusterSe(rows, differences) {
+  const n = differences.length;
+  const mean = differences.reduce((sum, value) => sum + value, 0) / Math.max(1, n);
+  const participantSums = new Map();
+  const itemSums = new Map();
+  const intersectionSums = new Map();
+  for (let i = 0; i < n; i++) {
+    const residual = differences[i] - mean;
+    const row = rows[i];
+    participantSums.set(row.participant, (participantSums.get(row.participant) || 0) + residual);
+    itemSums.set(row.item, (itemSums.get(row.item) || 0) + residual);
+    const key = row.participant + ":" + row.item;
+    intersectionSums.set(key, (intersectionSums.get(key) || 0) + residual);
+  }
+  function componentVariance(sums) {
+    const clusters = sums.size;
+    if (clusters < 2) return NaN;
+    let squared = 0;
+    for (const value of sums.values()) squared += value * value;
+    return clusters / (clusters - 1) * squared;
+  }
+  const g = participantSums.size, h = itemSums.size;
+  const participant = componentVariance(participantSums);
+  const item = componentVariance(itemSums);
+  const intersection = componentVariance(intersectionSums);
+  const variance = (participant + item - intersection) / (n * n);
+  return {
+    mean, se: variance > 0 && Number.isFinite(variance) ? Math.sqrt(variance) : null,
+    variance, participants: g, items: h, intersections: intersectionSums.size,
+    df: Math.max(1, Math.min(g, h) - 1)
+  };
+}
+function tCritical975(df) {
+  const table = [null, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262,
+    2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093,
+    2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];
+  return df < table.length ? table[df] : 1.96;
+}
+function scoreDifference(predA, predB, y, deadline) {
+  if (y >= Math.log(deadline)) {
+    return logNormalSurvival(Math.log(deadline), predA.mean, predA.sd)
+      - logNormalSurvival(Math.log(deadline), predB.mean, predB.sd);
+  }
+  return logNormalDensity(y, predA.mean, predA.sd) - logNormalDensity(y, predB.mean, predB.sd);
+}
+function runGateScoreCoverage() {
+  const fitReps = Math.max(2, Number(process.env.HBS_COVERAGE_FIT_REPS || 12));
+  const outcomeReps = Math.max(100, Number(process.argv[3] || process.env.HBS_COVERAGE_OUTCOME_REPS || 500));
+  const split = String(process.env.HBS_COVERAGE_SPLIT || "union");
+  const itemPairs = Math.max(5, Number(process.env.HBS_COVERAGE_ITEM_PAIRS || 20));
+  const design = { n: 160, trials: 4, missing: 0.05, timeout: 6, itemPairs, gateError: 0, measurementSd: 0, split };
+  const generators = ["gated", "noGate"];
+  const rowsOut = [];
+  for (let genIndex = 0; genIndex < generators.length; genIndex++) {
+    const generator = generators[genIndex];
+    console.log("Coverage generator " + generator);
+    const aggregate = { generator, draws: 0, normalValid: 0, tValid: 0, normalCovered: 0, tCovered: 0,
+      normalRejectGate: 0, tRejectGate: 0, negativeVariance: 0, widthsNormal: [], widthsT: [],
+      trueDifference: [], observedDifference: [], fitSummaries: [], testRows: 0, participants: 0, items: 0 };
+    for (let fitRep = 0; fitRep < fitReps; fitRep++) {
+      const gateEffect = generator === "gated" ? GATE_EFFECTS[fitRep % GATE_EFFECTS.length] : 0;
+      const dataset = generateDataset(design, generator, fitRep, gateEffect, LCA_BASE);
+      const { train, test } = splitRows(dataset, design.split);
+      const full = fitOls(train, true), noGate = fitOls(train, false);
+      const testRows = test.filter(row => !row.missing);
+      const trainParticipantIds = new Set(train.map(row => row.participant));
+      const trainItemIds = new Set(train.map(row => row.item));
+      const prepared = testRows.map(row => {
+        const participantSeenInTrain = trainParticipantIds.has(row.participant);
+        const itemSeenInTrain = trainItemIds.has(row.item);
+        return { row, participantSeenInTrain, itemSeenInTrain,
+        trueMean: trueLogRtMean(row, generator, gateEffect)
+          + (participantSeenInTrain ? row.participantEffect : 0)
+          + (itemSeenInTrain ? row.itemEffect : 0),
+        trueSd: Math.sqrt(0.22 ** 2 + (participantSeenInTrain ? 0 : 0.12 ** 2) + (itemSeenInTrain ? 0 : 0.08 ** 2)),
+        predGate: predictOls(row, full, true), predNoGate: predictOls(row, noGate, false) };
+      });
+      const theta = prepared.reduce((sum, x) => sum
+        + expectedCensoredNormalScore(x.trueMean, x.trueSd, x.row.deadline, x.predGate)
+        - expectedCensoredNormalScore(x.trueMean, x.trueSd, x.row.deadline, x.predNoGate), 0) / prepared.length;
+      const partIds = [...new Set(testRows.map(row => row.participant))];
+      const itemIds = [...new Set(testRows.map(row => row.item))];
+      aggregate.trueDifference.push(theta);
+      aggregate.testRows = testRows.length;
+      aggregate.participants = partIds.length;
+      aggregate.items = itemIds.length;
+      aggregate.newParticipants = partIds.filter(id => !trainParticipantIds.has(id)).length;
+      aggregate.newItems = itemIds.filter(id => !trainItemIds.has(id)).length;
+      const rng = mulberry32(20261210 + genIndex * 1000000 + fitRep * 1000);
+      const drawNormal = normalGenerator(rng);
+      let fitValid = 0, fitCoveredNormal = 0, fitCoveredT = 0, fitNegative = 0;
+      let fitMeanSum = 0, fitMeanSquaredSum = 0, fitSeSum = 0;
+      for (let draw = 0; draw < outcomeReps; draw++) {
+        const partEffects = new Map(partIds.filter(id => !trainParticipantIds.has(id)).map(id => [id, 0.12 * drawNormal()]));
+        const itemEffects = new Map(itemIds.filter(id => !trainItemIds.has(id)).map(id => [id, 0.08 * drawNormal()]));
+        const diffs = new Array(prepared.length), rows = new Array(prepared.length);
+        for (let i = 0; i < prepared.length; i++) {
+          const x = prepared[i];
+          const participantEffect = x.participantSeenInTrain ? x.row.participantEffect : partEffects.get(x.row.participant);
+          const itemEffect = x.itemSeenInTrain ? x.row.itemEffect : itemEffects.get(x.row.item);
+          const y = trueLogRtMean(x.row, generator, gateEffect) + participantEffect + itemEffect + 0.22 * drawNormal();
+          diffs[i] = scoreDifference(x.predGate, x.predNoGate, y, x.row.deadline);
+          rows[i] = x.row;
+        }
+        const estimate = twoWayClusterSe(rows, diffs);
+        aggregate.draws++;
+        if (estimate.se === null) { aggregate.negativeVariance++; fitNegative++; continue; }
+        const zWidth = 1.96 * estimate.se, tWidth = tCritical975(estimate.df) * estimate.se;
+        aggregate.normalValid++; aggregate.tValid++;
+        fitValid++;
+        fitMeanSum += estimate.mean; fitMeanSquaredSum += estimate.mean * estimate.mean; fitSeSum += estimate.se;
+        if (estimate.mean - zWidth <= theta && theta <= estimate.mean + zWidth) { aggregate.normalCovered++; fitCoveredNormal++; }
+        if (estimate.mean - tWidth <= theta && theta <= estimate.mean + tWidth) { aggregate.tCovered++; fitCoveredT++; }
+        if (generator === "noGate" && estimate.mean - zWidth > 0) aggregate.normalRejectGate++;
+        if (generator === "noGate" && estimate.mean - tWidth > 0) aggregate.tRejectGate++;
+        aggregate.widthsNormal.push(2 * zWidth); aggregate.widthsT.push(2 * tWidth);
+      }
+      const empiricalSd = fitValid > 1
+        ? Math.sqrt(Math.max(0, (fitMeanSquaredSum - fitMeanSum * fitMeanSum / fitValid) / (fitValid - 1)))
+        : null;
+      aggregate.fitSummaries.push({ fitRep, trueDifference: theta, valid: fitValid, negativeVariance: fitNegative,
+        coverageNormal: fitValid ? fitCoveredNormal / fitValid : null,
+        coverageT: fitValid ? fitCoveredT / fitValid : null,
+        meanClusterSe: fitValid ? fitSeSum / fitValid : null,
+        empiricalSdOfEstimate: empiricalSd,
+        seToEmpiricalSd: empiricalSd > 0 ? (fitSeSum / fitValid) / empiricalSd : null });
+      aggregate.observedDifference.push(prepared.reduce((sum, x) => sum
+        + scoreDifference(x.predGate, x.predNoGate, x.row.y, x.row.deadline), 0) / prepared.length);
+      console.log("  fit " + (fitRep + 1) + "/" + fitReps + ", held-out rows=" + testRows.length + ", θ=" + theta.toFixed(4));
+    }
+    const avg = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
+    aggregate.coverageNormal = aggregate.normalValid ? aggregate.normalCovered / aggregate.normalValid : null;
+    aggregate.coverageT = aggregate.tValid ? aggregate.tCovered / aggregate.tValid : null;
+    aggregate.falsePositiveNormal = generator === "noGate" && aggregate.normalValid ? aggregate.normalRejectGate / aggregate.normalValid : null;
+    aggregate.falsePositiveT = generator === "noGate" && aggregate.tValid ? aggregate.tRejectGate / aggregate.tValid : null;
+    aggregate.meanTrueDifference = avg(aggregate.trueDifference);
+    aggregate.meanObservedDifference = avg(aggregate.observedDifference);
+    aggregate.meanWidthNormal = avg(aggregate.widthsNormal);
+    aggregate.meanWidthT = avg(aggregate.widthsT);
+    aggregate.meanSeRatio = avg(aggregate.fitSummaries.map(x => x.seToEmpiricalSd).filter(x => x !== null));
+    function meanTInterval(values) {
+      const use = values.filter(value => value !== null && Number.isFinite(value));
+      if (use.length < 2) return null;
+      const mean = avg(use);
+      const sd = Math.sqrt(use.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (use.length - 1));
+      const half = tCritical975(use.length - 1) * sd / Math.sqrt(use.length);
+      return { mean, low: mean - half, high: mean + half, n: use.length };
+    }
+    aggregate.coverageNormalAcrossFits = meanTInterval(aggregate.fitSummaries.map(x => x.coverageNormal));
+    aggregate.coverageTAcrossFits = meanTInterval(aggregate.fitSummaries.map(x => x.coverageT));
+    delete aggregate.widthsNormal;
+    delete aggregate.widthsT;
+    delete aggregate.trueDifference;
+    delete aggregate.observedDifference;
+    rowsOut.push(aggregate);
+  }
+  const payload = { design, fitReps, outcomeReps, contrast: "gated minus noGate held-out log score",
+    intervalTarget: "expected score difference conditional on fitted training sample, fixed random effects for participant/item clusters represented in training, and the held-out covariate schedule; random effects are redrawn only for held-out clusters absent from training",
+    standardErrors: "two-way participant/item inclusion-exclusion CR1; compare normal 1.96 and t critical with df=min(cluster counts)-1",
+    results: rowsOut };
+  const tag = String(process.env.HBS_COVERAGE_TAG || (split + "-items" + itemPairs)).replace(/[^a-zA-Z0-9-]/g, "");
+  const jsonPath = path.join(__dirname, "h2b-gate-score-coverage-" + tag + "-results.json");
+  const reportPath = path.join(__dirname, "h2b-gate-score-coverage-" + tag + "-report.md");
+  fs.writeFileSync(jsonPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
+  const lines = ["# Калибровка интервальной оценки H2b: gated против no-gate", "",
+    "Для каждого синтетического train/test разделения модели один раз подгонялись на train. В каждом тестовом прогоне сохраняются эффекты кластеров, уже представленных в train; эффекты кластеров, отсутствующих в train, заново генерируются из заданных распределений. Остаток пробы симулируется с SD=0.22. Истинная ожидаемая разность θ вычислена аналитически для нормального генератора с правым цензурированием, условно на fit и на истинные эффекты кластеров, присутствующих в train. Это калибровка неопределённости held-out исходов, а не полного pipeline: неопределённость параметров, кодировки шлюза, LCA lookup и структуры генератора не включена.", "",
+    "Кластерная дисперсия — двухсторонняя CR1 inclusion-exclusion оценка по participant и item pair. Сравниваются нормальный множитель 1.96 и t-множитель с `df=min(G,H)-1`. Это кандидаты, а не универсально валидные методы при малом числе кластеров.", "",
+    "| Генератор | Условные fit-ы | Outcomes на fit | Test rows | Все test P / пары | Новые P / пары | Mean θ | Mean observed Δ | Coverage z | Coverage t | Coverage t: mean [95% CI по fit-ам] | Mean width z / t | Mean(SE / empirical SD) | False positive z / t при no-gate | Negative variance |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"];
+  for (const r of rowsOut) {
+    const f = v => v === null ? "—" : (typeof v === "number" ? v.toFixed(3) : String(v));
+    const coverageTByFit = r.coverageTAcrossFits
+      ? f(r.coverageTAcrossFits.mean) + " [" + f(r.coverageTAcrossFits.low) + ", " + f(r.coverageTAcrossFits.high) + "]" : "—";
+    lines.push("| " + r.generator + " | " + fitReps + " | " + outcomeReps + " | " + r.testRows + " | " + r.participants + " / " + r.items
+      + " | " + r.newParticipants + " / " + r.newItems + " | " + f(r.meanTrueDifference) + " | " + f(r.meanObservedDifference) + " | " + f(r.coverageNormal) + " | " + f(r.coverageT)
+      + " | " + coverageTByFit + " | " + f(r.meanWidthNormal) + " / " + f(r.meanWidthT) + " | " + f(r.meanSeRatio) + " | " + f(r.falsePositiveNormal) + " / " + f(r.falsePositiveT)
+      + " | " + r.negativeVariance + "/" + r.draws + " |");
+  }
+  lines.push("", "При малом числе item-кластеров оценку покрытия следует интерпретировать как диагностическую калибровку данного генератора и holdout-схемы. Для полного pipeline нужны повторные подгонки, пилотные распределения измерений и проверка при альтернативных случайных структурах. Синтетический результат не устанавливает психологическую валидность.", "");
+  fs.writeFileSync(reportPath, lines.join("\n"), "utf8");
+  console.log("Wrote " + path.basename(reportPath) + " and " + path.basename(jsonPath));
+}
 function main() {
+  if (process.argv[2] === "--gate-score-coverage") {
+    runGateScoreCoverage();
+    return;
+  }
   const suffix = OUTPUT_SUFFIX ? "-" + OUTPUT_SUFFIX : "";
   const resultPath = path.join(__dirname, "h2b-full-recovery" + suffix + "-results.json");
   const reportPath = path.join(__dirname, "h2b-full-recovery" + suffix + "-report.md");
