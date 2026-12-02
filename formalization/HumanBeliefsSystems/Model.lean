@@ -50,7 +50,7 @@ inductive RelationSign where
 inductive NodeRef where
   | belief (id : Nat)
   | input (id : Nat)
-  deriving DecidableEq, Repr
+  deriving DecidableEq, BEq, Repr
 
 theorem belief_and_input_refs_are_disjoint (p q : Nat) :
     NodeRef.belief p ≠ NodeRef.input q := by
@@ -92,6 +92,72 @@ structure BeliefGraph where
   associations : List Association
   incompatibleContents : List (Nat × Nat)
   deriving Repr
+
+/-
+  This finite update keeps the sign semantics of the manuscript's weighted
+  activation equation. The baseline is supplied by the non-graph terms
+  (belief state, context, and/or exogenous sensory input); incoming edges add
+  weighted source activity. Clipping is a proof-friendly approximation, not
+  the manuscript's calibrated logistic transition.
+-/
+def weightedActivationMagnitude (weight sourceActivation : Score) : Nat :=
+  weight.val * sourceActivation.val / 100
+
+def edgeInfluence (sign : RelationSign) (weight sourceActivation : Score) : Int :=
+  match sign with
+  | .support => Int.ofNat (weightedActivationMagnitude weight sourceActivation)
+  | .inhibit => -(Int.ofNat (weightedActivationMagnitude weight sourceActivation))
+
+def activationOf (g : BeliefGraph) : NodeRef → Score
+  | .belief id =>
+      match g.beliefs.find? (fun b => b.id == id) with
+      | some b => b.activation
+      | none => scoreOf 0
+  | .input id =>
+      match g.inputNodes.find? (fun n => n.id == id) with
+      | some n => n.activation
+      | none => scoreOf 0
+
+def incomingInfluence (g : BeliefGraph) (target : NodeRef) : Int :=
+  g.associations.foldl
+    (fun total edge =>
+      if edge.target == target then
+        total + edgeInfluence edge.sign edge.weight (activationOf g edge.source)
+      else total)
+    0
+
+def graphAdjustedActivation (g : BeliefGraph) (target : NodeRef)
+    (baseline : Score) : Score :=
+  scoreOf (Int.toNat (Int.ofNat baseline.val + incomingInfluence g target))
+
+/-
+  All targets read source activity from the old graph state. Belief baselines
+  are supplied by the rest of the activation equation; raw sensory/interoceptive/
+  affective signal initializes each corresponding input-node baseline.
+-/
+def graphActivationStep (g : BeliefGraph) (beliefBaseline : Belief → Score) : BeliefGraph :=
+  { g with
+    beliefs := g.beliefs.map (fun b =>
+      { b with activation :=
+          graphAdjustedActivation g (.belief b.id) (beliefBaseline b) })
+    inputNodes := g.inputNodes.map (fun node =>
+      { node with activation :=
+          graphAdjustedActivation g (.input node.id) node.signal }) }
+
+theorem support_influence_nonnegative
+    (weight sourceActivation : Score) :
+    0 ≤ edgeInfluence .support weight sourceActivation := by
+  exact Int.natCast_nonneg _
+
+theorem inhibit_influence_nonpositive
+    (weight sourceActivation : Score) :
+    edgeInfluence .inhibit weight sourceActivation ≤ 0 := by
+  simp [edgeInfluence]
+
+theorem graph_adjusted_activation_is_bounded
+    (g : BeliefGraph) (target : NodeRef) (baseline : Score) :
+    (graphAdjustedActivation g target baseline).val ≤ 100 := by
+  exact (graphAdjustedActivation g target baseline).property
 
 /- The edge list and incompatibility relation are distinct parts of the graph. -/
 structure TemporalGraph where
