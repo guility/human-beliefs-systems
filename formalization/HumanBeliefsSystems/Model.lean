@@ -490,4 +490,38 @@ theorem accessibility_nonincreasing_without_reinforcement
   simp [updateAccessibility, reinforceScore, decayScore, scoreOf]
   omega
 
+/-! Repeated passive updates have an exact closed form in this finite
+quantized specification. This is a discrete linear decrement, not the
+continuous exponential accessibility equation in the manuscript. -/
+def passiveAccessibilityTrajectory (m : Score) (loss : Nat) : Nat → Score
+  | 0 => m
+  | steps + 1 =>
+      updateAccessibility (passiveAccessibilityTrajectory m loss steps) loss 0 0
+
+theorem passive_accessibility_trajectory_closed_form
+    (m : Score) (loss steps : Nat) :
+    (passiveAccessibilityTrajectory m loss steps).val = m.val - loss * steps := by
+  induction steps with
+  | zero => simp [passiveAccessibilityTrajectory]
+  | succ steps ih =>
+      simp [passiveAccessibilityTrajectory, updateAccessibility,
+        decayScore, reinforceScore, scoreOf, ih, Nat.mul_succ]
+      omega
+
+theorem passive_accessibility_trajectory_nonincreasing
+    (m : Score) (loss steps : Nat) :
+    (passiveAccessibilityTrajectory m loss (steps + 1)).val ≤
+      (passiveAccessibilityTrajectory m loss steps).val := by
+  rw [passive_accessibility_trajectory_closed_form,
+    passive_accessibility_trajectory_closed_form]
+  rw [Nat.mul_succ]
+  omega
+
+theorem positive_passive_loss_reaches_floor_by_100_steps
+    (m : Score) (loss : Nat) (hLoss : 1 ≤ loss) :
+    (passiveAccessibilityTrajectory m loss 100).val = 0 := by
+  rw [passive_accessibility_trajectory_closed_form]
+  have hBound := m.property
+  omega
+
 end HumanBeliefsSystems
