@@ -1,0 +1,15 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, sans-serif", "fontSize": "18px", "primaryColor": "#eef2ff", "primaryBorderColor": "#4f46e5", "lineColor": "#475569", "tertiaryColor": "#f8fafc"}, "flowchart": {"curve": "linear", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16}}}%%
+flowchart LR
+  STATE["Состояние участника k<br/>G_t^(k): p, χ, m, a<br/>сенсорные и аффективные узлы"]
+  SOCIAL["Социальный канал и переход<br/>H_t, Π_j, M_j→k,t, Q_jk, M̃_j→k,t<br/>F_k: ν, x, r, u_corr, q<br/>Φ_Δ: (s_t, v_t) → s_(t+Δ)"]
+  DECISION["Шлюз, ответ и агрегат<br/>C_ij = K_ij ∧ A_ij ∧ D_ij ∧ R(c)<br/>𝒪 → Y_(t+Δ)^k<br/>взвешенные доли ответов<br/>и прогноз для когорты"]
+
+  STATE --> SOCIAL --> DECISION
+  SOCIAL -. "следующий шаг времени" .-> STATE
+
+  classDef state fill:#eef2ff,stroke:#4f46e5,color:#111827,stroke-width:1.5px
+  classDef social fill:#fef3c7,stroke:#d97706,color:#111827,stroke-width:1.5px
+  classDef outcome fill:#f1f5f9,stroke:#475569,color:#111827,stroke-width:1.5px
+  class STATE state
+  class SOCIAL social
+  class DECISION outcome
