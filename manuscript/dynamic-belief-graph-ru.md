@@ -811,7 +811,7 @@ Stanovich, K. E. (1993). Dysrationalia: A New Specific Learning Disability. *Jou
 
 Stanovich, K. E., & West, R. F. (2000). Individual Differences in Reasoning: Implications for the Rationality Debate? *Behavioral and Brain Sciences, 23*(5), 645–665. [https://doi.org/10.1017/S0140525X00003435](https://doi.org/10.1017/S0140525X00003435)
 
-Stan Development Team. *Stan User’s Guide: Survival Models*. [Официальное руководство](https://mc-stan.org/docs/stan-users-guide/survival.html).
+Stan Development Team. (n.d.). *Stan User’s Guide: Survival Models*. [Официальное руководство](https://mc-stan.org/docs/stan-users-guide/survival.html).
 
 Swire-Thompson, B., Dobbs, M., Thomas, A., & DeGutis, J. (2023). Memory Failure Predicts Belief Regression after the Correction of Misinformation. *Cognition, 230*, 105276. [https://doi.org/10.1016/j.cognition.2022.105276](https://doi.org/10.1016/j.cognition.2022.105276)
 
