@@ -420,6 +420,8 @@ function generateDataset(design, generator, rep, gateEffect, trueLca) {
   const gateError = design.gateError || 0;
   const partEffects = Array.from({ length: design.n }, () => normal() * 0.12);
   const itemEffects = Array.from({ length: itemPairs }, () => normal() * 0.08);
+  // This recovery treats conflictTrue as a precomputed binary gate surrogate.
+  // It does not generate K, coactivation, action-set disjointness, or R separately.
   const rows = [];
   for (let participant = 0; participant < design.n; participant++) {
     const biasTrue = BIAS_LEVELS[participant % BIAS_LEVELS.length];
@@ -707,9 +709,10 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     ? "точечная оценка достигает предлагаемого порога 80%"
     : "точечная оценка ниже предлагаемого порога 80%";
   const lines = [
-    "# H2b: nuisance-aware восстановление и стресс-тест различимости моделей",
+    "# H2b: nuisance-aware восстановление бинарного индикатора шлюза",
     "",
     "Все результаты синтетические. Они проверяют вычислительную идентифицируемость при заданных генераторах, но не подтверждают психологическую гипотезу.",
+    "Ограничение конструкта: conflictTrue задаётся генератором как готовая бинарная метка и независимо от неё добавляется к log-RT как gateEffect × conflictTrue. Метка не вычисляется из логической несовместимости, коактивации, множеств действий или требования выбора; ошибки gate-label моделируются отдельным переворотом этой метки. Recovery относится к упрощённому бинарному индикатору, а не к восстановлению полной четырёхусловной конъюнкции.",
     "",
     "## План и вариации",
     "",
@@ -803,7 +806,7 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "",
     "## Вывод для проекта",
     "",
-    "Вложенное сравнение MC=400 и MC=4000 на одинаковых данных приведено в [отдельном отчёте](h2b-nested-mc-comparison.md); поля данных и regression scores совпали, а MC=400 использует первые 400 draws каждой MC=4000 lookup-ячейки. В матрице выше pooled forced-winner результаты составили: gated при gated-генераторе " + pooledRateText("gated", "gated") + ", gated при no-gate " + pooledRateText("noGate", "gated") + ", LCA при LCA " + pooledRateText("lca", "lca") + ". Все шесть LCA-параметров одновременно восстановлены точно в " + lcaJointText + ". Даже если высокая lookup-точность улучшает восстановление LCA, ложный выбор gated-модели при no-gate превышает предложенный 5%-й предел; процессную классификацию пока нельзя заявлять как подтверждающий тест. Требуются пилотная калибровка, оценка score-неопределённости на уровне отдельных наборов и предзарегистрированные критерии. Все результаты синтетические и не подтверждают психологическую гипотезу."
+    "Вложенное сравнение MC=400 и MC=4000 на одинаковых данных приведено в [отдельном отчёте](h2b-nested-mc-comparison.md); поля данных и regression scores совпали, а MC=400 использует первые 400 draws каждой MC=4000 lookup-ячейки. В матрице выше pooled forced-winner результаты составили для бинарного gate-indicator: gated при gated-генераторе " + pooledRateText("gated", "gated") + ", gated при no-gate " + pooledRateText("noGate", "gated") + ", LCA при LCA " + pooledRateText("lca", "lca") + ". Все шесть LCA-параметров одновременно восстановлены точно в " + lcaJointText + ". Даже если высокая lookup-точность улучшает восстановление LCA, ложный выбор gated-модели при no-gate превышает предложенный 5%-й предел; процессную классификацию пока нельзя заявлять как подтверждающий тест. Требуются пилотная калибровка, оценка score-неопределённости на уровне отдельных наборов и предзарегистрированные критерии. Эти результаты не проверяют восстановление бинарного индикатора из четырёх условий шлюза и не подтверждают психологическую гипотезу."
   );
   return lines.join("\n") + "\n";
 }
