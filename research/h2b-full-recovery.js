@@ -8,6 +8,7 @@ const SEED = 20261204;
 const DATA_SEED = SEED + 1;
 const LOOKUP_SEED = SEED + 2;
 const SENSITIVITY_SEED = SEED + 3;
+const OUTPUT_SUFFIX = String(process.env.HBS_OUTPUT_SUFFIX || "").replace(/[^a-zA-Z0-9-]/g, "");
 const ITEMS = 20;
 const Q_LEVELS = [0.2, 0.4, 0.6];
 const LCA_Q_GRID = [0.2, 0.3, 0.4, 0.5, 0.6];
@@ -51,7 +52,6 @@ function mulberry32(seed) {
   };
 }
 const random = mulberry32(DATA_SEED);
-const lookupRandom = mulberry32(LOOKUP_SEED);
 const sensitivityRandom = mulberry32(SENSITIVITY_SEED);
 function normalGenerator(rng) {
   let spare = null;
@@ -71,7 +71,6 @@ function normalGenerator(rng) {
   };
 }
 const normal = normalGenerator(random);
-const lookupNormal = normalGenerator(lookupRandom);
 const sensitivityNormal = normalGenerator(sensitivityRandom);
 function logistic(x) {
   if (x >= 0) return 1 / (1 + Math.exp(-x));
@@ -277,6 +276,11 @@ function buildLcaCache() {
       for (const bias of LCA_BIAS_GRID) {
         const fake = { q1, q2, bias };
         for (const params of LCA_PARAMETER_GRID) {
+          // A stable cell-specific stream makes every smaller-MC run a prefix
+          // of the corresponding larger-MC cell, independent of other cells.
+          const cellSeed = (LOOKUP_SEED + done) >>> 0;
+          const lookupRandom = mulberry32(cellSeed);
+          const lookupNormal = normalGenerator(lookupRandom);
           const counts = [Array(RT_BINS).fill(0), Array(RT_BINS).fill(0)];
           let wins = 0, responded = 0, noResponse = 0, censoredAt4 = 0, censoredAt6 = 0;
           for (let j = 0; j < MC_PER_CELL; j++) {
@@ -698,6 +702,9 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
   const lcaJointCount = lcaRows.reduce((sum, row) => sum + row.lcaJointExactRate * row.replications, 0);
   const lcaJointText = rateWithCI(lcaJointCount / lcaN, wilsonInterval(lcaJointCount, lcaN));
   const largeLca = summary.find(row => row.design === "large_N320_T8" && row.generator === "lca");
+  const largeLcaTargetText = largeLca.winnerRate.lca >= 0.8
+    ? "точечная оценка достигает предлагаемого порога 80%"
+    : "точечная оценка ниже предлагаемого порога 80%";
   const lines = [
     "# H2b: nuisance-aware восстановление и стресс-тест различимости моделей",
     "",
@@ -711,7 +718,7 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "- Для регрессий генератор использует латентные значения; модели получают зашумлённые p, a, m, χ, bias, произведение p×a и возможный ошибочный gate label. Исправление измерений — plug-in posterior mean при известных SD и заданных генеративных priors, а не совместная оценка latent-variable модели. LCA использует 75 input cells: q1/q2 = 0.20–0.60 с шагом 0.10 и bias = −0.05, 0, 0.05.",
     "- Сравниваются gated-регрессия, вложенная no-gate абляция с теми же остальными covariates и двухальтернативная LCA. LCA оценивается по marginal log-RT, как и регрессии; holdout log-RT — единственный первичный критерий выбора модели. Вероятности выбора оцениваются отдельно как вторичная проверка (Brier score). 95% интервалы долей выбора — Wilson intervals.",
     "- Lookup: " + cacheEntries + " input/parameter cells, " + MC_PER_CELL + " симуляций на ячейку (" + (cacheEntries * MC_PER_CELL).toLocaleString("en-US") + " траекторий), histogram width " + RT_LOG_BIN_WIDTH + ".",
-    "- Раздельные воспроизводимые seed-потоки: datasets " + DATA_SEED + ", lookup " + LOOKUP_SEED + ", sensitivity diagnostic " + SENSITIVITY_SEED + ". Изменение MC_PER_CELL не меняет синтетические наборы данных.",
+    "- Раздельные воспроизводимые seed-потоки: datasets " + DATA_SEED + ", master lookup seed " + LOOKUP_SEED + " (отдельный детерминированный поток на каждую ячейку в фиксированном порядке сетки), sensitivity diagnostic " + SENSITIVITY_SEED + ". MC=400 использует префикс траекторий MC=4000 внутри каждой ячейки; изменение MC_PER_CELL не меняет синтетические наборы данных.",
     "",
     "## Матрица ошибок по сценариям",
     "",
@@ -791,17 +798,18 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "",
     "## Рекомендация для следующего этапа",
     "",
-    "Не использовать текущую трёхмодельную классификацию как подтверждающий критерий H2b: pooled forced-winner частота выбора gated-модели при no-gate составляет " + pooledRateText("noGate", "gated") + ", а распознавание LCA при LCA-генераторе — " + pooledRateText("lca", "lca") + ". В сценарии N=320/T=8 последнее составляет " + rateWithCI(largeLca.winnerRate.lca, largeLca.winnerCI.lca) + "; точечная оценка ниже предлагаемого порога 80%, хотя Wilson interval его пересекает. Сначала провести пилот независимых измерений p, a, m, χ и предвыборного bias, оценить согласие слепого кодирования шлюза/action sets, затем повторить recovery с эмпирически калиброванными SD, раздельными seed для каждой lookup-ячейки и интервалами разности held-out scores. Для будущего go/no-go анализа заранее зафиксировать, например, верхнюю допустимую частоту ложного выбора gated-модели при no-gate в 5% и правильную классификацию каждого генератора не ниже 80%; это предлагаемые проектные пороги, а не вывод из текущих данных. Если они не выполняются после упрощения nuisance-структуры, H2b следует переформулировать как прямой тест заранее заданного эффекта шлюза, а процессную классификацию оставить исследовательской.",
+    "Не использовать текущую трёхмодельную классификацию как подтверждающий критерий H2b: pooled forced-winner частота выбора gated-модели при no-gate составляет " + pooledRateText("noGate", "gated") + ", а распознавание LCA при LCA-генераторе — " + pooledRateText("lca", "lca") + ". В сценарии N=320/T=8 последнее составляет " + rateWithCI(largeLca.winnerRate.lca, largeLca.winnerCI.lca) + "; " + largeLcaTargetText + ". Сначала провести пилот независимых измерений p, a, m, χ и предвыборного bias, оценить согласие слепого кодирования шлюза/action sets и интервалы разности held-out scores. Для будущего go/no-go анализа заранее зафиксировать, например, верхнюю допустимую частоту ложного выбора gated-модели при no-gate в 5% и правильную классификацию каждого генератора не ниже 80%; это предлагаемые проектные пороги, а не вывод из текущих данных. Если они не выполняются после упрощения nuisance-структуры, H2b следует переформулировать как прямой тест заранее заданного эффекта шлюза, а процессную классификацию оставить исследовательской.",
     "",
     "## Вывод для проекта",
     "",
-    "Парное сравнение MC=400 и MC=4000 на одинаковых данных приведено в [отдельном отчёте](h2b-paired-mc-comparison.md); все заранее выбранные поля и regression scores совпали. В матрице выше pooled forced-winner результаты составили: gated при gated-генераторе " + pooledRateText("gated", "gated") + ", gated при no-gate " + pooledRateText("noGate", "gated") + ", LCA при LCA " + pooledRateText("lca", "lca") + ". Все шесть LCA-параметров одновременно восстановлены точно в " + lcaJointText + ". Вместе с чувствительностью к Monte Carlo lookup и благоприятной plug-in коррекцией измерений это означает, что H2b пока не готова к подтверждающему выбору модели; нужны пилотная калибровка, повторная проверка likelihood и заранее заданный учёт неопределённости score. Все результаты синтетические и не подтверждают психологическую гипотезу."
+    "Вложенное сравнение MC=400 и MC=4000 на одинаковых данных приведено в [отдельном отчёте](h2b-nested-mc-comparison.md); поля данных и regression scores совпали, а MC=400 использует первые 400 draws каждой MC=4000 lookup-ячейки. В матрице выше pooled forced-winner результаты составили: gated при gated-генераторе " + pooledRateText("gated", "gated") + ", gated при no-gate " + pooledRateText("noGate", "gated") + ", LCA при LCA " + pooledRateText("lca", "lca") + ". Все шесть LCA-параметров одновременно восстановлены точно в " + lcaJointText + ". Даже если высокая lookup-точность улучшает восстановление LCA, ложный выбор gated-модели при no-gate превышает предложенный 5%-й предел; процессную классификацию пока нельзя заявлять как подтверждающий тест. Требуются пилотная калибровка, оценка score-неопределённости на уровне отдельных наборов и предзарегистрированные критерии. Все результаты синтетические и не подтверждают психологическую гипотезу."
   );
   return lines.join("\n") + "\n";
 }
 function main() {
-  const resultPath = path.join(__dirname, "h2b-full-recovery-results.json");
-  const reportPath = path.join(__dirname, "h2b-full-recovery-report.md");
+  const suffix = OUTPUT_SUFFIX ? "-" + OUTPUT_SUFFIX : "";
+  const resultPath = path.join(__dirname, "h2b-full-recovery" + suffix + "-results.json");
+  const reportPath = path.join(__dirname, "h2b-full-recovery" + suffix + "-report.md");
   if (process.argv[2] === "--sensitivity-only") {
     const payload = JSON.parse(fs.readFileSync(resultPath, "utf8"));
     payload.likelihoodSensitivity = simulateLikelihoodSensitivity();
@@ -836,6 +844,7 @@ function main() {
   const summary = summarize(results);
   const payload = {
     seed: SEED, dataSeed: DATA_SEED, lookupSeed: LOOKUP_SEED,
+    lookupSeedScheme: "per-cache-cell; cell seed = (master seed + stable cell ordinal) mod 2^32; draws are nested prefixes across MC budgets",
     sensitivitySeed: SENSITIVITY_SEED,
     replicationsPerGeneratorDesign: REPS, cacheEntries: cache.size,
     lcaBaseline: LCA_BASE, lcaParameterGrid: LCA_PARAMETER_GRID,
@@ -844,6 +853,6 @@ function main() {
   };
   fs.writeFileSync(resultPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
   fs.writeFileSync(reportPath, renderReport(summary, designs, cache.size, likelihoodSensitivity, REPS), "utf8");
-  console.log("Wrote research/h2b-full-recovery-report.md and research/h2b-full-recovery-results.json");
+  console.log("Wrote " + path.basename(reportPath) + " and " + path.basename(resultPath));
 }
 main();
