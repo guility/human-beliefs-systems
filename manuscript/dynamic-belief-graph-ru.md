@@ -95,9 +95,16 @@ Kahan и коллеги обнаружили в конкретной экспе�
 | Сети установок ACS/CAN/NoB [Monroe & Read, 2008; Dalege et al., 2016, 2025] | Сетевые модели объединяют убеждения/когниции, чувства и поведение; ACS задаёт краткосрочные паттерны активации и долгосрочные изменения связей, CAN — сеть оценочных реакций, NoB — индивидуальные и социальные убеждения, диссонанс и их динамику. | Графовая интеграция когнитивных и эмоциональных состояний и временная динамика уже имеют предшественников. Публикуемые ими исходы и формализации не задают тот же переход от отдельного логического условия \(K\) через порог совместной активации \(A\) к непересекающимся множествам действий \(D\); NoB — близкий кандидат для H5, но не прямой временной baseline H2b без сопоставимого расширения. |
 | MAID / AC/DC [van Harreveld et al., 2009b; Buttlar et al., 2025] | MAID связывает доступность конфликтующих оценочных компонентов и необходимость выбора с переживаемой амбивалентностью и совладанием; AC/DC описывает связь предрешенческого конфликта, выбора и послерешенческого диссонанса. Отсрочка рассматривается как стратегия совладания. | Необходимость выбора, доступность конфликтующих оценок и возможность отсрочки уже имеют психологические предшественники. Оценочная амбивалентность не тождественна логической несовместимости пропозициональных содержаний; в рассмотренных моделях не задана та же явная разметка \(K\), независимо измеряемой совместной активации \(A\) и множеств действий \(D\). |
 | LCA / DFT [Usher & McClelland, 2001; Busemeyer & Townsend, 1993] | Динамика предпочтений или накопителей внутри эпизода выбора, распределения выборов и времени ответа. | Нужна явная связь между долговременной сетью семантически заданных убеждений и входами внутриэпизодного процесса; сами по себе эти модели не задают предложенную структуру убеждений и шлюз. |
+| Bayesian cognition / predictive processing / active inference [Tenenbaum et al., 2006; Rao & Ballard, 1999; Feldman & Friston, 2010; Friston et al., 2017; Joffily & Coricelli, 2013; Seth & Critchley, 2013] | Байесовские модели задают вероятностное обновление структурированных гипотез; predictive processing — иерархические сенсорные предсказания и ошибки; модели внимания — оценку точности сигналов; active inference — выбор политик/действий; отдельные модели связывают свободную энергию с аффективной валентностью и описывают эмоцию как интероцептивное предсказание. | В рукописи \(p\) — операциональная степень поддержки, \(m\) — доступность, \(a\) — контекстная активация, а \(f_\ell\) — сенсорно-аффективные входы; они не отождествляются автоматически с апостериорной вероятностью, единицами ошибки предсказания или точностью сигнала. Точная композиция \(K\), совместной активации, \(D\) и условия выбора \(R\) остаётся кандидатом для прямого сравнения, а не заявлением, что соседние теории не моделируют эти процессы. |
 | Предлагаемая схема | Разделяет (p,m,a,\chi), ассоциативные связи, несовместимость (K), множества действий и требование выбора (R); H2b проверяет логарифм латентности. | Это пока кандидатный формальный компонент: его психологическая валидность, историческая уникальность и добавочная прогностическая ценность не установлены; требуются пилот, recovery и прямые сравнения. |
 
-Таблица описывает только сопоставленные спецификации и не является исчерпывающим обзором. Узкая гипотеза о возможном вкладе — явное операциональное соединение логической несовместимости (K) с независимо измеряемой совместной активацией (A) и заранее заданными непустыми непересекающимися множествами предметных действий (D); (R) задаёт условие задачи. Роль требования выбора и возможность отсрочки имеют близкие предшественники в MAID и AC/DC и здесь не заявляются как новые. Даже эта комбинация остаётся кандидатом: её историческая уникальность, психологическая валидность и добавочная прогностическая ценность не установлены.
+Таблица описывает только сопоставленные спецификации и не является исчерпывающим обзором. Байесовские и predictive-processing подходы задают дополнительные границы интерпретации. Для бинарной гипотезы стандартное байесовское обновление записывается как
+
+\[
+\operatorname{logit}P(H\mid e)=\operatorname{logit}P(H)+\log\frac{P(e\mid H)}{P(e\mid\neg H)}.
+\]
+
+Уравнение для \(z_i\) в этой статье не является автоматически таким обновлением: для байесовской интерпретации требуется, например, явно отобразить \(q_i\) в логарифм отношения правдоподобия и задать остальные компоненты перехода. Аналогично, \(a_i\) — операциональная контекстная переменная, а не нейронная активность или точность сигнала; \(m_i\) не приравнивается к вниманию. Active inference уже включает выбор действий и политик, вычислительные модели связывают аффективную валентность с оценкой ошибок предсказания, а predictive-processing трактовка включает эмоцию как интероцептивный вывод [Feldman & Friston, 2010; Friston et al., 2017; Joffily & Coricelli, 2013; Seth & Critchley, 2013]. Поэтому предполагаемый вклад ограничен task-level композицией логической несовместимости \(K\), независимо измеряемой коактивации \(A\), непустых непересекающихся множеств предметных действий \(D\) и требования выбора \(R\). Эта композиция остаётся кандидатом: её историческая уникальность, психологическая валидность и добавочная прогностическая ценность не установлены; требуется прямое сравнение на общих задачах и исходах.
 
 Модели двойных установок дают близкий пример того, как расходящиеся оценки могут сосуществовать: Wilson, Lindsey и Schooler описали отдельные имплицитные и эксплицитные установки к одному объекту [Wilson et al., 2000](https://doi.org/10.1037/0033-295X.107.1.101). В пяти экспериментах Rydell и McConnell обнаружили, что эксплицитные и имплицитные установки к одному объекту по-разному менялись после контраттитюдной информации [Rydell & McConnell, 2006](https://doi.org/10.1037/0022-3514.91.6.995). Это поддерживает возможность различающихся оценочных представлений, но не доказывает, что любые логически несовместимые убеждения могут сосуществовать без переживаемого напряжения.
 
@@ -737,6 +744,8 @@ Evans, N. J., Holmes, W. R., & Trueblood, J. S. (2019). Response-Time Data Provi
 
 Fazio, L. K., Brashier, N. M., Payne, B. K., & Marsh, E. J. (2015). Knowledge Does Not Protect Against Illusory Truth. *Journal of Experimental Psychology: General, 144*(5), 993–1002. [https://doi.org/10.1037/xge0000098](https://doi.org/10.1037/xge0000098)
 
+Feldman, H., & Friston, K. J. (2010). Attention, Uncertainty, and Free-Energy. *Frontiers in Human Neuroscience, 4*, 215. [https://doi.org/10.3389/fnhum.2010.00215](https://doi.org/10.3389/fnhum.2010.00215)
+
 Festinger, L. (1957). *A Theory of Cognitive Dissonance*. Stanford University Press. [https://doi.org/10.1515/9781503620766](https://doi.org/10.1515/9781503620766)
 
 Festinger, L., & Carlsmith, J. M. (1959). Cognitive Consequences of Forced Compliance. *Journal of Abnormal and Social Psychology, 58*(2), 203–210. [https://doi.org/10.1037/h0041593](https://doi.org/10.1037/h0041593)
@@ -746,6 +755,8 @@ Galesic, M., Olsson, H., Dalege, J., van der Does, T., & Stein, D. L. (2021). In
 Gawronski, B., & Strack, F. (2004). On the Propositional Nature of Cognitive Consistency: Dissonance Changes Explicit, but Not Implicit Attitudes. *Journal of Experimental Social Psychology, 40*(4), 535–542. [https://doi.org/10.1016/j.jesp.2003.10.005](https://doi.org/10.1016/j.jesp.2003.10.005)
 
 Fitzgerald, J., Gottschalk, P., & Moffitt, R. (1998). An Analysis of Sample Attrition in Panel Data: The Michigan Panel Study of Income Dynamics. *NBER Technical Working Paper 0220*. [https://doi.org/10.3386/t0220](https://doi.org/10.3386/t0220)
+
+Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., & Pezzulo, G. (2017). Active Inference: A Process Theory. *Neural Computation, 29*(1), 1–49. [https://doi.org/10.1162/NECO_a_00912](https://doi.org/10.1162/NECO_a_00912)
 
 Gneiting, T., Balabdaoui, F., & Raftery, A. E. (2007). Probabilistic Forecasts, Calibration and Sharpness. *Journal of the Royal Statistical Society: Series B, 69*(2), 243–268. [https://doi.org/10.1111/j.1467-9868.2007.00587.x](https://doi.org/10.1111/j.1467-9868.2007.00587.x)
 
@@ -762,6 +773,8 @@ Hickman, L., Seyedsalehi, A., Cook, J. L., Bird, G., & Murphy, J. (2020). The Re
 Holyoak, K. J., & Simon, D. (1999). Bidirectional Reasoning in Decision Making by Constraint Satisfaction. *Journal of Experimental Psychology: General, 128*(1), 3–31. [https://doi.org/10.1037/0096-3445.128.1.3](https://doi.org/10.1037/0096-3445.128.1.3)
 
 Homer-Dixon, T., Milkoreit, M., Mock, S. J., Schröder, T., & Thagard, P. (2014). The Conceptual Structure of Social Disputes: Cognitive-Affective Maps as a Tool for Conflict Analysis and Resolution. *SAGE Open, 4*(1). [https://doi.org/10.1177/2158244014526210](https://doi.org/10.1177/2158244014526210)
+
+Joffily, M., & Coricelli, G. (2013). Emotional Valence and the Free-Energy Principle. *PLOS Computational Biology, 9*(6), e1003094. [https://doi.org/10.1371/journal.pcbi.1003094](https://doi.org/10.1371/journal.pcbi.1003094)
 
 Judd, C. M., Westfall, J., & Kenny, D. A. (2012). Treating Stimuli as a Random Factor in Social Psychology. *Journal of Personality and Social Psychology, 103*(1), 54–69. [https://doi.org/10.1037/a0028347](https://doi.org/10.1037/a0028347)
 
@@ -791,6 +804,8 @@ Persson, E., Andersson, D., Koppel, L., Västfjäll, D., & Tinghög, G. (2021). 
 
 Roe, R. M., Busemeyer, J. R., & Townsend, J. T. (2001). Multialternative Decision Field Theory: A Dynamic Connectionist Model of Decision Making. *Psychological Review, 108*(2), 370–392. [https://doi.org/10.1037/0033-295X.108.2.370](https://doi.org/10.1037/0033-295X.108.2.370)
 
+Rao, R. P. N., & Ballard, D. H. (1999). Predictive Coding in the Visual Cortex: A Functional Interpretation of Some Extra-Classical Receptive-Field Effects. *Nature Neuroscience, 2*, 79–87. [https://doi.org/10.1038/4580](https://doi.org/10.1038/4580)
+
 Rydell, R. J., & McConnell, A. R. (2006). Understanding Implicit and Explicit Attitude Change: A Systems of Reasoning Analysis. *Journal of Personality and Social Psychology, 91*(6), 995–1008. [https://doi.org/10.1037/0022-3514.91.6.995](https://doi.org/10.1037/0022-3514.91.6.995)
 
 Scheuerer, M., & Hamill, T. M. (2015). Variogram-Based Proper Scoring Rules for Probabilistic Forecasts of Multivariate Quantities. *Monthly Weather Review, 143*(4), 1321–1334. [https://doi.org/10.1175/MWR-D-14-00269.1](https://doi.org/10.1175/MWR-D-14-00269.1)
@@ -798,6 +813,8 @@ Scheuerer, M., & Hamill, T. M. (2015). Variogram-Based Proper Scoring Rules for 
 Scopelliti, I., Morewedge, C. K., McCormick, E., Min, H. L., Lebrecht, S., & Kassam, K. S. (2015). Bias Blind Spot: Structure, Measurement, and Consequences. *Management Science, 61*(10), 2468–2486. [https://doi.org/10.1287/mnsc.2014.2096](https://doi.org/10.1287/mnsc.2014.2096)
 
 Sears, D. O., & Funk, C. L. (1999). Evidence of the Long-Term Persistence of Adults’ Political Predispositions. *The Journal of Politics, 61*(1), 1–28. [https://doi.org/10.2307/2647773](https://doi.org/10.2307/2647773)
+
+Seth, A. K., & Critchley, H. D. (2013). Extending Predictive Processing to the Body: Emotion as Interoceptive Inference. *Behavioral and Brain Sciences, 36*(3), 227–228. [https://doi.org/10.1017/S0140525X12002270](https://doi.org/10.1017/S0140525X12002270)
 
 Shultz, T. R., & Lepper, M. R. (1996). Cognitive Dissonance Reduction as Constraint Satisfaction. *Psychological Review, 103*(2), 219–240. [https://doi.org/10.1037/0033-295X.103.2.219](https://doi.org/10.1037/0033-295X.103.2.219)
 
@@ -820,6 +837,8 @@ Thagard, P. (1989). Explanatory Coherence. *Behavioral and Brain Sciences, 12*(3
 Thagard, P., & Millgram, E. (1995). Inference to the Best Plan: A Coherence Theory of Decision. In A. Ram & D. B. Leake (Eds.), *Goal-Driven Learning* (pp. 439–454). MIT Press. [https://doi.org/10.7551/mitpress/3314.003.0025](https://doi.org/10.7551/mitpress/3314.003.0025)
 
 The mathlib Community. (2020). The Lean Mathematical Library. In *Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP '20)*. ACM. [https://doi.org/10.1145/3372885.3373824](https://doi.org/10.1145/3372885.3373824)
+
+Tenenbaum, J. B., Griffiths, T. L., & Kemp, C. (2006). Theory-Based Bayesian Models of Inductive Learning and Reasoning. *Trends in Cognitive Sciences, 10*(7), 309–318. [https://doi.org/10.1016/j.tics.2006.05.009](https://doi.org/10.1016/j.tics.2006.05.009)
 
 Tversky, A., & Kahneman, D. (1974). Judgment under Uncertainty: Heuristics and Biases. *Science, 185*(4157), 1124–1131. [https://doi.org/10.1126/science.185.4157.1124](https://doi.org/10.1126/science.185.4157.1124)
 
