@@ -1,0 +1,301 @@
+{
+  "title": "Exploratory multiway bootstrap calibration for the H2b censored-AFT influence array",
+  "sourceMethod": "Menzel (2021), adapted to the scalar influence array of the censored-normal AFT contrast; this adaptation is exploratory and has no inherited validity guarantee.",
+  "design": {
+    "nParticipants": 160,
+    "nItems": 32,
+    "mix": "balanced",
+    "codingError": 0,
+    "tauLevels": [
+      0,
+      0.1
+    ],
+    "allR1": true,
+    "deadlineSeconds": 4
+  },
+  "algorithm": {
+    "influence": "For each participant-item observation, compute n * c' H^{-1} score, where c is the K×A×D contrast and H is the observed information of the 8 cell means plus common log-scale.",
+    "decomposition": "Project the scalar influence array onto participant and item means; take the remaining cell residual.",
+    "resampling": "Resample row and column projections independently, and draw residual cells at resampled row/column indices multiplied by independent Mammen two-point wild weights; apply a finite-sample kappa selector to estimated row/column variance components.",
+    "interval": "Both a basic percentile interval and a pivotal interval using the bootstrap score-array variance estimator are reported.",
+    "kappas": [
+      0,
+      3.4657359027997265,
+      8
+    ],
+    "caveats": [
+      "Menzel's published regression result concerns linear-regression score arrays, not this censored nonlinear AFT score or the present factorial assignment.",
+      "The scalar influence reduction may lose design-stratum information; this version does not stratify resampling by K×D item class.",
+      "Finite kappa values are exploratory choices, not the asymptotic sequences in the source paper.",
+      "Only one participant/item size and balanced item mix are included; this is a method prototype, not a preregistration-ready procedure."
+    ]
+  },
+  "raw": [
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "outerReplications": 150,
+      "bootstrapReplications": 199,
+      "kappaValues": [
+        0,
+        3.4657359027997265,
+        8
+      ],
+      "valid": 146,
+      "failed": 4,
+      "methods": [
+        {
+          "name": "sandwich-t",
+          "rejectionRate": 0.07534246575342465,
+          "rejectionWilson95": [
+            0.04258831995307833,
+            0.12987035085856252
+          ],
+          "coverage": 0.9246575342465754,
+          "coverageWilson95": [
+            0.8701296491414375,
+            0.9574116800469218
+          ]
+        },
+        {
+          "name": "Menzel-score-basic-kappa-0.000",
+          "validIntervals": 146,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0,
+          "rejectionWilson95": [
+            0,
+            0.025636822084673896
+          ],
+          "coverage": 1,
+          "coverageWilson95": [
+            0.9743631779153262,
+            1.0000000000000002
+          ],
+          "meanIntervalWidth": 0.2596331785350148
+        },
+        {
+          "name": "Menzel-score-basic-kappa-3.466",
+          "validIntervals": 146,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0.00684931506849315,
+          "rejectionWilson95": [
+            0.0012100972425709428,
+            0.03777416563546358
+          ],
+          "coverage": 0.9931506849315068,
+          "coverageWilson95": [
+            0.9622258343645365,
+            0.9987899027574292
+          ],
+          "meanIntervalWidth": 0.2586040073415735
+        },
+        {
+          "name": "Menzel-score-basic-kappa-8.000",
+          "validIntervals": 146,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0.00684931506849315,
+          "rejectionWilson95": [
+            0.0012100972425709428,
+            0.03777416563546358
+          ],
+          "coverage": 0.9931506849315068,
+          "coverageWilson95": [
+            0.9622258343645365,
+            0.9987899027574292
+          ],
+          "meanIntervalWidth": 0.25555237675193604
+        },
+        {
+          "name": "Menzel-score-pivotal-kappa-0.000",
+          "validIntervals": 146,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0.00684931506849315,
+          "rejectionWilson95": [
+            0.0012100972425709428,
+            0.03777416563546358
+          ],
+          "coverage": 0.9931506849315068,
+          "coverageWilson95": [
+            0.9622258343645365,
+            0.9987899027574292
+          ],
+          "meanIntervalWidth": 0.22374956181568914
+        },
+        {
+          "name": "Menzel-score-pivotal-kappa-3.466",
+          "validIntervals": 27,
+          "undefinedIntervals": 119,
+          "rejectionRate": 0,
+          "rejectionWilson95": [
+            0,
+            0.12455502974186705
+          ],
+          "coverage": 1,
+          "coverageWilson95": [
+            0.8754449702581328,
+            0.9999999999999998
+          ],
+          "meanIntervalWidth": 0.5453474934105494
+        },
+        {
+          "name": "Menzel-score-pivotal-kappa-8.000",
+          "validIntervals": 8,
+          "undefinedIntervals": 138,
+          "rejectionRate": 0,
+          "rejectionWilson95": [
+            0,
+            0.32440756488388023
+          ],
+          "coverage": 1,
+          "coverageWilson95": [
+            0.6755924351161198,
+            1
+          ],
+          "meanIntervalWidth": 0.5289458709844308
+        }
+      ],
+      "meanCensorRate": 0.047824807363013686,
+      "meanEstimatedScoreComponents": {
+        "participantVariance": 0.044680052315108916,
+        "itemVariance": 0.01032497146170448,
+        "interactionVariance": 20.604589839304023
+      }
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "outerReplications": 150,
+      "bootstrapReplications": 199,
+      "kappaValues": [
+        0,
+        3.4657359027997265,
+        8
+      ],
+      "valid": 150,
+      "failed": 0,
+      "methods": [
+        {
+          "name": "sandwich-t",
+          "rejectionRate": 0.4533333333333333,
+          "rejectionWilson95": [
+            0.375824986079277,
+            0.5331722367284102
+          ],
+          "coverage": 0.8533333333333334,
+          "coverageWilson95": [
+            0.7879153994391072,
+            0.9011056278741189
+          ]
+        },
+        {
+          "name": "Menzel-score-basic-kappa-0.000",
+          "validIntervals": 150,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0.22,
+          "rejectionWilson95": [
+            0.16116023701753923,
+            0.29282309982858373
+          ],
+          "coverage": 0.9666666666666667,
+          "coverageWilson95": [
+            0.9243482038212211,
+            0.9856795681019074
+          ],
+          "meanIntervalWidth": 0.25890535053099195
+        },
+        {
+          "name": "Menzel-score-basic-kappa-3.466",
+          "validIntervals": 150,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0.22666666666666666,
+          "rejectionWilson95": [
+            0.1669817942684841,
+            0.3000019393193978
+          ],
+          "coverage": 0.9666666666666667,
+          "coverageWilson95": [
+            0.9243482038212211,
+            0.9856795681019074
+          ],
+          "meanIntervalWidth": 0.2576504972040967
+        },
+        {
+          "name": "Menzel-score-basic-kappa-8.000",
+          "validIntervals": 150,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0.22666666666666666,
+          "rejectionWilson95": [
+            0.1669817942684841,
+            0.3000019393193978
+          ],
+          "coverage": 0.9666666666666667,
+          "coverageWilson95": [
+            0.9243482038212211,
+            0.9856795681019074
+          ],
+          "meanIntervalWidth": 0.25499497652700026
+        },
+        {
+          "name": "Menzel-score-pivotal-kappa-0.000",
+          "validIntervals": 150,
+          "undefinedIntervals": 0,
+          "rejectionRate": 0.36,
+          "rejectionWilson95": [
+            0.28756583250443635,
+            0.43942583591862505
+          ],
+          "coverage": 0.94,
+          "coverageWilson95": [
+            0.8899102291652979,
+            0.9681159557907947
+          ],
+          "meanIntervalWidth": 0.22382450613471738
+        },
+        {
+          "name": "Menzel-score-pivotal-kappa-3.466",
+          "validIntervals": 25,
+          "undefinedIntervals": 125,
+          "rejectionRate": 0,
+          "rejectionWilson95": [
+            1.3877787807814457e-17,
+            0.13319225093904846
+          ],
+          "coverage": 1,
+          "coverageWilson95": [
+            0.8668077490609515,
+            0.9999999999999999
+          ],
+          "meanIntervalWidth": 0.5201519279383952
+        },
+        {
+          "name": "Menzel-score-pivotal-kappa-8.000",
+          "validIntervals": 10,
+          "undefinedIntervals": 140,
+          "rejectionRate": 0,
+          "rejectionWilson95": [
+            0,
+            0.2775327998628892
+          ],
+          "coverage": 1,
+          "coverageWilson95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "meanIntervalWidth": 0.501366748142105
+        }
+      ],
+      "meanCensorRate": 0.050472656250000004,
+      "meanEstimatedScoreComponents": {
+        "participantVariance": 0.03128302942044194,
+        "itemVariance": 0.012990332274443052,
+        "interactionVariance": 20.708082706294643
+      }
+    }
+  ]
+}

@@ -284,7 +284,7 @@ function trueMean(k, a, d, tau) {
   return 0.40 + 0.06 * k - 0.04 * a + 0.03 * d + 0.04 * k * a - 0.03 * k * d + 0.02 * a * d + tau * k * a * d;
 }
 
-function simulateOne({ nParticipants, nItems, mix, codingError, tau, seed }) {
+function simulateOne({ nParticipants, nItems, mix, codingError, tau, seed, retain = false }) {
   const rng = mulberry32(seed);
   const normal = normalGenerator(rng);
   const items = makeItems(mix, nItems, rng);
@@ -311,7 +311,7 @@ function simulateOne({ nParticipants, nItems, mix, codingError, tau, seed }) {
     }
   }
   const fitted = fitCensoredAft(rows);
-  if (!fitted) return { failed: true, censoredRate: censored / rows.length };
+  if (!fitted) return { failed: true, censoredRate: censored / rows.length, ...(retain ? { rows } : {}) };
   const covariance = twoWayClusterCovariance(rows, fitted, nParticipants, nItems);
   const weights = Array.from({ length: 8 }, (_, cell) => {
     const k = cell >> 2, a = (cell >> 1) & 1, d = cell & 1;
@@ -320,7 +320,7 @@ function simulateOne({ nParticipants, nItems, mix, codingError, tau, seed }) {
   const estimate = weights.reduce((sum, weight, cell) => sum + weight * fitted.theta[cell], 0);
   let variance = 0;
   for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) variance += weights[i] * covariance[i][j] * weights[j];
-  if (!Number.isFinite(variance) || variance <= 0) return { failed: true, censoredRate: censored / rows.length };
+  if (!Number.isFinite(variance) || variance <= 0) return { failed: true, censoredRate: censored / rows.length, ...(retain ? { rows, fitted } : {}) };
   const se = Math.sqrt(variance);
   const z = estimate / se;
   const degreesOfFreedom = Math.min(nParticipants - 1, nItems - 1);
@@ -328,7 +328,7 @@ function simulateOne({ nParticipants, nItems, mix, codingError, tau, seed }) {
   const t975 = z975 + (z975 ** 3 + z975) / (4 * degreesOfFreedom)
     + (5 * z975 ** 5 + 16 * z975 ** 3 + 3 * z975) / (96 * degreesOfFreedom ** 2)
     + (3 * z975 ** 7 + 19 * z975 ** 5 + 17 * z975 ** 3 - 15 * z975) / (384 * degreesOfFreedom ** 3);
-  return {
+  const output = {
     failed: false,
     estimate,
     se,
@@ -340,6 +340,7 @@ function simulateOne({ nParticipants, nItems, mix, codingError, tau, seed }) {
     censoredRate: censored / rows.length,
     sigmaHat: Math.exp(fitted.theta[8])
   };
+  return retain ? { ...output, rows, fitted, weights, covariance } : output;
 }
 
 function mean(xs) { return xs.reduce((s, x) => s + x, 0) / Math.max(1, xs.length); }
@@ -351,6 +352,7 @@ function wilson(k, n) {
   return [center - half, center + half];
 }
 
+if (require.main === module) {
 const raw = [];
 let counter = 0;
 const scenarioCount = N_LEVELS.length * ITEM_COUNT_LEVELS.length * ITEM_MIXES.length * CODING_ERROR_LEVELS.length * TAU_LEVELS.length;
@@ -417,3 +419,18 @@ const result = {
 };
 fs.writeFileSync(OUTPUT, JSON.stringify(result, null, 2) + "\n");
 console.log(`Wrote ${OUTPUT}`);
+}
+
+module.exports = {
+  ALPHA_Z,
+  CUTOFF,
+  MARGINAL_SD,
+  fitCensoredAft,
+  inverseMills,
+  makeItemCounts,
+  mean,
+  mulberry32,
+  normalGenerator,
+  simulateOne,
+  wilson
+};
