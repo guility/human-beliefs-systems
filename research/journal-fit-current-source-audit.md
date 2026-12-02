@@ -4,7 +4,7 @@ Checked 2 December 2026. SJR figures below are SCImago Journal & Country Rank **
 
 ## Manuscript baseline
 
-The current file is `manuscript/dynamic-belief-graph-ru.md` (front matter: Russian; “conceptual working draft”). A PowerShell whitespace-token count of the current file gives 20,628 whitespace-delimited tokens after front matter (refreshed 2026-12-03; includes headings, equations, and references, so it is not a publisher word count). It presents a mathematical model, selected Lean 4 definitions/properties and synthetic recovery, and explicitly says the model is not validated and that the literature does not confirm it. There are no human behavioral data in this draft. These facts set the fit assessment; Lean checking and recovery on simulated data are not psychological validation.
+The current file is `manuscript/dynamic-belief-graph-ru.md` (front matter: Russian; “conceptual working draft”). A PowerShell whitespace-token count of the current file gives 20,682 whitespace-delimited tokens after front matter (refreshed 2026-12-03; includes headings, equations, and references, so it is not a publisher word count). It presents a mathematical model, selected Lean 4 definitions/properties and synthetic recovery, and explicitly says the model is not validated and that the literature does not confirm it. There are no human behavioral data in this draft. These facts set the fit assessment; Lean checking and recovery on simulated data are not psychological validation.
 
 ## Verified journal facts
 

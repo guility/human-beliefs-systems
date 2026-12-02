@@ -96,3 +96,7 @@ Lean-пакет с зависимостью Mathlib v4.36.0 собран ком�
 ## Аудит локальных Markdown-ссылок — 2026-12-02
 
 Проверены относительные Markdown-ссылки в рукописи и трёх рабочих заметках: локальных целей без файла не обнаружено. Внешние URL не проверялись этим проходом. Поиск файлов с названиями ZA6838/GLES в каталоге проектов исключал `.lake`, `.git` и `.venv`; таких файлов не найдено. Это подтверждает только отсутствие доступных локальных файлов с этими именами, а не отсутствие иных копий данных или доступ к данным GESIS.
+
+## Lean H2b action-input formalization — 2026-12-03
+
+`DecisionDynamics.lean` now defines the finite action-support sum and candidate input `I_k = b_k + Σ_{i:π(i)=k} p_i a_i`. Machine-checked properties establish nonnegative support, monotonicity in either factor when the other is nonnegative, a lower bound by the pre-cue baseline, and zero contribution from unmapped nodes. `lake build` succeeded on Lean 4.36.0 / Mathlib 4.36.0 (4,668 jobs). This verifies the finite interface specification; it does not formalize stochastic LCA accumulation or validate parameters or psychological claims.

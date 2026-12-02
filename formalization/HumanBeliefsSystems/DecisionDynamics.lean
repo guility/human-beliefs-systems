@@ -13,6 +13,84 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 namespace HumanBeliefsSystems
 
+/-! ## Candidate belief-to-action input -/
+
+/--
+The support contribution to one candidate action in the binary H2b task.
+`mapsTo` is the pre-specified single action associated with each belief node.
+The finite sum is the proposed interface between the belief graph and an
+accumulator process; it is not part of the standard LCA specification.
+-/
+def beliefSupportForAction {ι : Type*} (beliefs : Finset ι) (action : Nat)
+    (mapsTo : ι → Nat) (credence activation : ι → ℝ) : ℝ :=
+  ∑ i ∈ beliefs, if mapsTo i = action then credence i * activation i else 0
+
+/-- A pre-cue action bias plus the support mapped to that action. -/
+def candidateActionInput {ι : Type*} (beliefs : Finset ι) (action : Nat)
+    (mapsTo : ι → Nat) (credence activation : ι → ℝ) (baseline : ℝ) : ℝ :=
+  baseline + beliefSupportForAction beliefs action mapsTo credence activation
+
+theorem belief_support_for_action_nonneg {ι : Type*} (beliefs : Finset ι)
+    (action : Nat) (mapsTo : ι → Nat) (credence activation : ι → ℝ)
+    (hCredence : ∀ i ∈ beliefs, 0 ≤ credence i)
+    (hActivation : ∀ i ∈ beliefs, 0 ≤ activation i) :
+    0 ≤ beliefSupportForAction beliefs action mapsTo credence activation := by
+  unfold beliefSupportForAction
+  apply Finset.sum_nonneg
+  intro i hi
+  by_cases hMap : mapsTo i = action
+  · simpa [hMap] using mul_nonneg (hCredence i hi) (hActivation i hi)
+  · simp [hMap]
+
+theorem belief_support_for_action_mono_credence {ι : Type*} (beliefs : Finset ι)
+    (action : Nat) (mapsTo : ι → Nat) (credence₁ credence₂ activation : ι → ℝ)
+    (hCredence : ∀ i ∈ beliefs, credence₁ i ≤ credence₂ i)
+    (hActivation : ∀ i ∈ beliefs, 0 ≤ activation i) :
+    beliefSupportForAction beliefs action mapsTo credence₁ activation ≤
+      beliefSupportForAction beliefs action mapsTo credence₂ activation := by
+  unfold beliefSupportForAction
+  apply Finset.sum_le_sum
+  intro i hi
+  by_cases hMap : mapsTo i = action
+  · simpa [hMap] using
+      mul_le_mul_of_nonneg_right (hCredence i hi) (hActivation i hi)
+  · simp [hMap]
+
+theorem belief_support_for_action_mono_activation {ι : Type*} (beliefs : Finset ι)
+    (action : Nat) (mapsTo : ι → Nat) (credence activation₁ activation₂ : ι → ℝ)
+    (hCredence : ∀ i ∈ beliefs, 0 ≤ credence i)
+    (hActivation : ∀ i ∈ beliefs, activation₁ i ≤ activation₂ i) :
+    beliefSupportForAction beliefs action mapsTo credence activation₁ ≤
+      beliefSupportForAction beliefs action mapsTo credence activation₂ := by
+  unfold beliefSupportForAction
+  apply Finset.sum_le_sum
+  intro i hi
+  by_cases hMap : mapsTo i = action
+  · simpa [hMap] using
+      mul_le_mul_of_nonneg_left (hActivation i hi) (hCredence i hi)
+  · simp [hMap]
+
+theorem belief_support_for_action_zero_if_unmapped {ι : Type*}
+    (beliefs : Finset ι) (action : Nat) (mapsTo : ι → Nat)
+    (credence activation : ι → ℝ)
+    (hUnmapped : ∀ i ∈ beliefs, mapsTo i ≠ action) :
+    beliefSupportForAction beliefs action mapsTo credence activation = 0 := by
+  unfold beliefSupportForAction
+  apply Finset.sum_eq_zero
+  intro i hi
+  simp [hUnmapped i hi]
+
+theorem candidate_action_input_ge_baseline {ι : Type*} (beliefs : Finset ι)
+    (action : Nat) (mapsTo : ι → Nat) (credence activation : ι → ℝ)
+    (baseline : ℝ)
+    (hCredence : ∀ i ∈ beliefs, 0 ≤ credence i)
+    (hActivation : ∀ i ∈ beliefs, 0 ≤ activation i) :
+    baseline ≤ candidateActionInput beliefs action mapsTo credence activation baseline := by
+  unfold candidateActionInput
+  exact le_add_of_nonneg_right
+    (belief_support_for_action_nonneg beliefs action mapsTo credence activation
+      hCredence hActivation)
+
 theorem sigmoid_sub_eq_binary_softmax (logit logActionMass : ℝ) :
     Real.sigmoid (logit - logActionMass) =
       Real.exp logit / (Real.exp logit + Real.exp logActionMass) := by
