@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
   A small probabilistic consequence of the manuscript's deferral softmax.
@@ -18,6 +19,12 @@ theorem sigmoid_sub_eq_binary_softmax (logit logActionMass : ℝ) :
   rw [Real.sigmoid_def, show -(logit - logActionMass) = logActionMass - logit by ring,
     Real.exp_sub]
   field_simp [Real.exp_ne_zero]
+
+theorem sigmoid_sub_log_eq_binary_softmax (logit actionMass : ℝ)
+    (hActionMass : 0 < actionMass) :
+    Real.sigmoid (logit - Real.log actionMass) =
+      Real.exp logit / (Real.exp logit + actionMass) := by
+  rw [sigmoid_sub_eq_binary_softmax, Real.exp_log hActionMass]
 
 /-- Softmax probability of deferral, written as a sigmoid of the log odds.
 `logActionMass` is the log of the summed exponentiated utilities of the
