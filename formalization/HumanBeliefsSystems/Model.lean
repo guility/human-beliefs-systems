@@ -524,6 +524,16 @@ theorem positive_passive_loss_reaches_floor_by_100_steps
   have hBound := m.property
   omega
 
+theorem positive_passive_loss_stays_at_floor_after_100_steps
+    (m : Score) (loss steps : Nat) (hLoss : 1 ≤ loss)
+    (hSteps : 100 ≤ steps) :
+    (passiveAccessibilityTrajectory m loss steps).val = 0 := by
+  rw [passive_accessibility_trajectory_closed_form]
+  have hBound := m.property
+  have hProduct := Nat.mul_le_mul hLoss hSteps
+  have hLossSteps : 100 ≤ loss * steps := by omega
+  omega
+
 /-! A reduced finite analogue couples accessibility to activation while
 holding all other inputs fixed. The monotone score map is a proof-friendly
 stand-in for the manuscript's logistic activation equation; it is not that
@@ -602,6 +612,17 @@ theorem reducedBelief_activation_at_zero_accessibility
   simp [reducedBeliefAt, accessibilityDrivenActivation, scoreOf, hFloor,
     Nat.min_eq_left baseline.property]
 
+theorem reducedBelief_activation_at_floor_after_100_steps
+    (b : Belief) (baseline gain : Score) (loss steps : Nat)
+    (hLoss : 1 ≤ loss) (hSteps : 100 ≤ steps) :
+    (reducedBeliefAt b baseline gain loss steps).activation = baseline := by
+  apply Subtype.ext
+  have hFloor :=
+    positive_passive_loss_stays_at_floor_after_100_steps
+      b.accessibility loss steps hLoss hSteps
+  simp [reducedBeliefAt, accessibilityDrivenActivation, scoreOf, hFloor,
+    Nat.min_eq_left baseline.property]
+
 theorem reduced_conflict_gate_closed_after_100_steps
     (g : BeliefGraph) (x y : Belief) (threshold baselineX baselineY gain : Score)
     (lossX lossY : Nat) (leftActions rightActions : List Nat)
@@ -622,6 +643,31 @@ theorem reduced_conflict_gate_closed_after_100_steps
     omega
   have hInactiveY :
       activeAt threshold (reducedBeliefAt y baselineY gain lossY 100) = false := by
+    simp [activeAt, hActivationY]
+    omega
+  simp [conflictGate, conflictPotential, hInactiveX, hInactiveY]
+
+theorem reduced_conflict_gate_stays_closed_after_100_steps
+    (g : BeliefGraph) (x y : Belief) (threshold baselineX baselineY gain : Score)
+    (lossX lossY steps : Nat) (leftActions rightActions : List Nat)
+    (hLossX : 1 ≤ lossX) (hLossY : 1 ≤ lossY)
+    (hBaselineX : baselineX.val < threshold.val)
+    (hBaselineY : baselineY.val < threshold.val)
+    (hSteps : 100 ≤ steps) :
+    conflictGate g
+      (reducedBeliefAt x baselineX gain lossX steps)
+      (reducedBeliefAt y baselineY gain lossY steps)
+      threshold leftActions rightActions true = false := by
+  have hActivationX := reducedBelief_activation_at_floor_after_100_steps
+    x baselineX gain lossX steps hLossX hSteps
+  have hActivationY := reducedBelief_activation_at_floor_after_100_steps
+    y baselineY gain lossY steps hLossY hSteps
+  have hInactiveX :
+      activeAt threshold (reducedBeliefAt x baselineX gain lossX steps) = false := by
+    simp [activeAt, hActivationX]
+    omega
+  have hInactiveY :
+      activeAt threshold (reducedBeliefAt y baselineY gain lossY steps) = false := by
     simp [activeAt, hActivationY]
     omega
   simp [conflictGate, conflictPotential, hInactiveX, hInactiveY]
