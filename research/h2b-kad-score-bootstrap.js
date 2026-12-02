@@ -224,8 +224,8 @@ const result = {
     interval: "Both a basic percentile interval and a pivotal interval using the bootstrap score-array variance estimator are reported.",
     kappas: KAPPAS,
     caveats: [
-      "Menzel's published regression result concerns linear-regression score arrays, not this censored nonlinear AFT score or the present factorial assignment.",
-      "The scalar influence reduction may lose design-stratum information; this version does not stratify resampling by K×D item class.",
+      "Menzel (2021) Supplement §C.2 covers nonlinear Z-estimators in general; it does not provide an AFT-specific or finite-sample guarantee for this implementation.",
+      "For one fixed contrast, scalarization follows from first-order linearization; this version does not preserve the K×D item strata or condition on the quota-balanced A assignment.",
       "Finite kappa values are exploratory choices, not the asymptotic sequences in the source paper.",
       "Only one participant/item size and balanced item mix are included; this is a method prototype, not a preregistration-ready procedure."
     ]

@@ -1,0 +1,20 @@
+# Menzel (2021): Vector-Score Bootstrap Scope
+
+## What the source covers
+
+Online Appendix §§C.1–C.2 explicitly extend Menzel’s procedure to vector-valued Z-estimators. For an `m`-vector `g(Y_it; theta_0)` with `E[g(Y_it; theta_0)] = 0`, the estimator solves `Ahat_NT ghat_NT(thetahat) = 0`. With `G0 = derivative_theta E[g(Y_it; theta_0)]`, regularity and a nonsingular `A0 G0` yield an asymptotically linear expansion at a rate making the normalized score mean tight. The bootstrap applies the multivariate Section 3 algorithm to the `N x T x m` array `g(Y_it; thetahat)`, then maps the bootstrapped score mean through the estimated Jacobian to form a linearized distribution for the estimator. The vector-mean result in §C.1 preserves dependence among score coordinates; it gives joint validity when Theorem 4.2 conditions hold componentwise.
+
+Section 3 resamples fitted row and column projections, generates the cell remainder with two independent multipliers (mean zero, variance one, third moment one), and applies shrinkage to the projections. §C.2 bootstraps score contributions with this multivariate procedure. It does not prescribe resampling censored records and refitting the nonlinear AFT likelihood. It says consistency follows by adapting Theorem 4.2 under regularity; pivotal refinements are generally available only when estimating equations are linear in the parameter.
+
+The underlying array conditions are main-paper Assumption 2.1: a dissociated, separately exchangeable array representable as `Y_it = f(alpha_i, gamma_t, epsilon_it)` with independent i.i.d. latent factors, bounded normalized projection moments through order `4 + delta`, and nondegenerate first- or second-order variation. §C.2 does not enumerate AFT-specific regularity conditions. Identification, score differentiability, nonsingular Jacobian, consistency, and the requisite moments must be checked for the particular censored-data score.
+
+## Scalar contrast and H2b limits
+
+For one fixed contrast `c' theta` with a common scalar rate and a regular asymptotically linear representation, its scalar influence array is the projection of the score vector: in an overidentified moments setup, `psi_it = -c'(A0 G0)^(-1) A0 g(Y_it; theta_0)` (and `A0 = I` for exactly identified scores). The univariate Menzel procedure can therefore target that scalar contrast under the same array and moment assumptions; full-vector resampling is useful for joint inference, not necessary for one regular scalar target. This is a deduction from the linearization, not an AFT-specific corollary. Mixed coefficient rates require deriving the contrast’s normalization and influence representation; §C.2 does not work through arbitrary mixed-rate contrasts.
+
+For H2b, fixed items allocated across `K x D` strata may have different column distributions, while Menzel’s baseline treats both dimensions as independently sampled exchangeable dimensions. A conditional-on-items or stratum-specific extension, with suitable growth in item counts, needs separate justification. Within-person quota-balanced randomization of `A` induces dependence across trials, but can in principle be encoded in the participant-level row factor if assignment vectors are independently randomized across participants. That quota dependence alone is not a demonstrated violation; the conditional randomization target and its joint distribution with fixed item strata still must match the assumed array. Menzel does not prove this design-specific transfer.
+
+## Primary sources
+
+- Menzel (2021), “Bootstrap With Cluster-Dependence in Two or More Dimensions,” *Econometrica* 89(5), 2143–2188, §§2–3, Theorem 4.2. [DOI](https://doi.org/10.3982/ECTA15383); [author-posted article PDF](https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/9/2027/files/2021/09/ECTA15383.pdf).
+- Menzel (2021), “Supplement to ‘Bootstrap With Cluster-Dependence in Two or More Dimensions’,” online appendix §§C.1–C.2, pp. 12–13. [Official Econometric Society supplement PDF](https://www.econometricsociety.org/publications/econometrica/browse/2021/09/01/bootstrap-cluster-dependence-two-or-more-dimensions/supp/ecta200308-sup-0001-onlineappendix.pdf).

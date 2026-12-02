@@ -1,6 +1,6 @@
 {
   "title": "Exploratory multiway bootstrap calibration for the H2b censored-AFT influence array",
-  "sourceMethod": "Menzel (2021), adapted to the scalar influence array of the censored-normal AFT contrast; this adaptation is exploratory and has no inherited validity guarantee.",
+  "sourceMethod": "Menzel (2021) Supplement §C.2 motivates bootstrap of nonlinear Z-estimator score arrays; this exploratory scalar-contrast adaptation has no inherited AFT/design-specific or finite-sample validity guarantee.",
   "design": {
     "nParticipants": 160,
     "nItems": 32,
@@ -24,8 +24,8 @@
       8
     ],
     "caveats": [
-      "Menzel's published regression result concerns linear-regression score arrays, not this censored nonlinear AFT score or the present factorial assignment.",
-      "The scalar influence reduction may lose design-stratum information; this version does not stratify resampling by K×D item class.",
+      "Menzel (2021) Supplement §C.2 covers nonlinear Z-estimators in general; it does not provide an AFT-specific or finite-sample guarantee for this implementation.",
+      "For one fixed contrast, scalarization follows from first-order linearization; this version does not preserve the K×D item strata or condition on the quota-balanced A assignment.",
       "Finite kappa values are exploratory choices, not the asymptotic sequences in the source paper.",
       "Only one participant/item size and balanced item mix are included; this is a method prototype, not a preregistration-ready procedure."
     ]
