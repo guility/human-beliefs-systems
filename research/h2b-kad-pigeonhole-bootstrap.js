@@ -17,7 +17,9 @@ const TAU_LEVELS = [0, 0.10, 0.20];
 const OUTER_REPS = Math.max(2, Number(process.argv[2] || 100));
 const BOOT_REPS = Math.max(19, Number(process.argv[3] || 199));
 const SEED = 20261215 + (N === 160 && J === 32 ? 0 : N * 100 + J);
-const OUTPUT_SUFFIX = N === 160 && J === 32 ? "" : `-n${N}-j${J}`;
+const SIZE_SUFFIX = N === 160 && J === 32 ? "" : `-n${N}-j${J}`;
+const REP_SUFFIX = OUTER_REPS === 150 && BOOT_REPS === 199 ? "" : `-r${OUTER_REPS}-b${BOOT_REPS}`;
+const OUTPUT_SUFFIX = `${SIZE_SUFFIX}${REP_SUFFIX}`;
 const OUTPUT = path.join(__dirname, `h2b-kad-pigeonhole-bootstrap-results${OUTPUT_SUFFIX}.json`);
 const PARTICIPANT_SD = 0.25;
 const ITEM_SD = 0.25;
@@ -141,12 +143,12 @@ for (let tauIndex = 0; tauIndex < TAU_LEVELS.length; tauIndex++) {
     const generated = generateRandomizedDataset({ tau, seed });
     const rows = generated.rows;
     if (!rows || rows.length !== N * J) {
-      outcomes.push({ failed: true, reason: "generation" });
+      outcomes.push({ failed: true, reason: "generation", seed });
       continue;
     }
     const original = fitCensoredAft(rows);
     if (!original) {
-      outcomes.push({ failed: true, reason: "original_fit" });
+      outcomes.push({ failed: true, reason: "original_fit", seed });
       continue;
     }
     const estimate = contrastEstimate(original.theta);
@@ -164,12 +166,12 @@ for (let tauIndex = 0; tauIndex < TAU_LEVELS.length; tauIndex++) {
       bootstrapEstimates.push(contrastEstimate(fit.theta));
     }
     if (bootstrapEstimates.length < Math.ceil(0.9 * BOOT_REPS)) {
-      outcomes.push({ failed: true, reason: "bootstrap_fit", bootstrapFailures });
+      outcomes.push({ failed: true, reason: "bootstrap_fit", bootstrapFailures, seed });
       continue;
     }
     const interval = summarize(bootstrapEstimates, tau);
     outcomes.push({
-      failed: false, estimate, interval, bootstrapFailures,
+      failed: false, estimate, interval, bootstrapFailures, seed,
       censorRate: generated.censoredRate,
       observedItemStratumCounts: groups.map(group => group.length)
     });
@@ -192,7 +194,8 @@ for (let tauIndex = 0; tauIndex < TAU_LEVELS.length; tauIndex++) {
     rmse: valid.length ? Math.sqrt(mean(valid.map(row => (row.estimate - tau) ** 2))) : null,
     meanIntervalWidth: valid.length ? mean(valid.map(row => row.interval.width)) : null,
     meanCensorRate: mean(outcomes.filter(row => row.censorRate !== undefined).map(row => row.censorRate)),
-    meanBootstrapFailures: mean(valid.map(row => row.bootstrapFailures))
+    meanBootstrapFailures: mean(valid.map(row => row.bootstrapFailures)),
+    replicateResults: outcomes
   });
   const summary = allResults.at(-1);
   console.log(`tau=${tau} valid=${summary.valid}/${OUTER_REPS} reject=${summary.rejectionRate?.toFixed(3)} coverage=${summary.coverage?.toFixed(3)} failures=${summary.failed}`);

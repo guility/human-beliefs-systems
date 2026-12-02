@@ -1,0 +1,3136 @@
+{
+  "title": "Exploratory stratified pigeonhole-bootstrap recovery for the censored-AFT K×A×D contrast",
+  "sourceMethod": "Participant and content-pair clusters are independently resampled with product multiplicities; this is a candidate adaptation of the multiway pigeonhole bootstrap, not a claim of inherited validity for this design.",
+  "design": {
+    "nParticipants": 320,
+    "nItems": 64,
+    "itemMix": "balanced",
+    "codingError": 0,
+    "tauLevels": [
+      0,
+      0.1,
+      0.2
+    ],
+    "allRequiredChoice": true,
+    "deadlineSeconds": 4,
+    "activationAssignment": "Within each participant, a random permutation assigns exactly J/2 item pairs to A=1 and J/2 to A=0."
+  },
+  "algorithm": {
+    "fit": "For each replicate, refit the censored-normal AFT likelihood with eight cell means and one common residual scale using product weights.",
+    "participants": "Resample N participant IDs with replacement.",
+    "contentPairs": "Resample item IDs with replacement separately within each observed K×D class, keeping each class count fixed.",
+    "trialWeights": "The multiplicity for a trial is its participant multiplicity times its content-pair multiplicity; all A assignments within selected clusters are retained.",
+    "interval": "Percentile interval from the bootstrap distribution of the refitted saturated K×A×D contrast."
+  },
+  "limitations": [
+    "Synthetic results only; no human observations or empirical validation.",
+    "This tests inference for the primary K×A×D coefficient only, not held-out model classification or LCA recovery.",
+    "The randomized A schedule is balanced within participant but not constrained to balance within each item; the generator has no pilot-calibrated random slopes, missingness, or model-selection uncertainty.",
+    "Stimulus resampling is stratified on observed K×D labels. This is a design-preserving candidate, not a theorem-backed guarantee for fixed strata or trial-level randomized A.",
+    "Calibration is limited to N=320, J=64, a balanced item mix, and the listed synthetic contrast values."
+  ],
+  "raw": [
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "outerReplications": 50,
+      "bootstrapReplications": 999,
+      "valid": 50,
+      "failed": 0,
+      "failedByReason": {
+        "generation": 0,
+        "original_fit": 0,
+        "bootstrap_fit": 0
+      },
+      "rejectionRate": 0,
+      "rejectionWilson95": [
+        6.938893903907228e-18,
+        0.07134759913335872
+      ],
+      "coverage": 1,
+      "coverageWilson95": [
+        0.9286524008666414,
+        1
+      ],
+      "meanEstimate": -0.007204998031203458,
+      "bias": -0.007204998031203458,
+      "rmse": 0.03296979717102439,
+      "meanIntervalWidth": 0.21056176513729105,
+      "meanCensorRate": 0.04731738281250001,
+      "meanBootstrapFailures": 0,
+      "replicateResults": [
+        {
+          "failed": false,
+          "estimate": -0.019159473903727797,
+          "interval": {
+            "low": -0.12126518420265418,
+            "high": 0.08692957088370168,
+            "width": 0.20819475508635588,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20293279,
+          "censorRate": 0.04462890625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.021887990276191593,
+          "interval": {
+            "low": -0.08501825625699828,
+            "high": 0.12497540561626601,
+            "width": 0.2099936618732643,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20294288,
+          "censorRate": 0.046337890625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.07247807240193405,
+          "interval": {
+            "low": -0.17609495749963305,
+            "high": 0.029046814976197988,
+            "width": 0.20514177247583104,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20295297,
+          "censorRate": 0.03662109375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.02626779545737462,
+          "interval": {
+            "low": -0.1374840944720356,
+            "high": 0.07469035588383095,
+            "width": 0.21217445035586657,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20296306,
+          "censorRate": 0.051220703125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.021776914540229342,
+          "interval": {
+            "low": -0.08767315572867602,
+            "high": 0.12499630002454193,
+            "width": 0.21266945575321794,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20297315,
+          "censorRate": 0.04140625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.004234823771204654,
+          "interval": {
+            "low": -0.10544085008091106,
+            "high": 0.1155891989822482,
+            "width": 0.22103004906315926,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20298324,
+          "censorRate": 0.044140625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.016076657926021087,
+          "interval": {
+            "low": -0.11465248559504372,
+            "high": 0.08772682177436565,
+            "width": 0.20237930736940937,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20299333,
+          "censorRate": 0.05703125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.03434358438190305,
+          "interval": {
+            "low": -0.14040058618698956,
+            "high": 0.07466488916538529,
+            "width": 0.21506547535237486,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20300342,
+          "censorRate": 0.0466796875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.023169073419824604,
+          "interval": {
+            "low": -0.12805476733444446,
+            "high": 0.08630145209499254,
+            "width": 0.214356219429437,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20301351,
+          "censorRate": 0.045654296875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.0006315323654386695,
+          "interval": {
+            "low": -0.11307116061712745,
+            "high": 0.1095122580719888,
+            "width": 0.22258341868911624,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20302360,
+          "censorRate": 0.05546875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.019805662962336157,
+          "interval": {
+            "low": -0.12253513225099683,
+            "high": 0.09106102825316426,
+            "width": 0.21359616050416108,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20303369,
+          "censorRate": 0.050634765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.02114516916295983,
+          "interval": {
+            "low": -0.12224362514908056,
+            "high": 0.08547672660224458,
+            "width": 0.20772035175132514,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20304378,
+          "censorRate": 0.0384765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.01142466532281522,
+          "interval": {
+            "low": -0.09864785545250544,
+            "high": 0.11484398174841905,
+            "width": 0.2134918372009245,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20305387,
+          "censorRate": 0.051806640625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.013408614070125613,
+          "interval": {
+            "low": -0.11210764596257584,
+            "high": 0.09326086442120926,
+            "width": 0.20536851038378512,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20306396,
+          "censorRate": 0.045751953125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.01889133822771283,
+          "interval": {
+            "low": -0.09516481078317433,
+            "high": 0.11951027451176324,
+            "width": 0.21467508529493756,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20307405,
+          "censorRate": 0.04365234375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.04088653980440582,
+          "interval": {
+            "low": -0.05032892983819856,
+            "high": 0.13774927057419867,
+            "width": 0.18807820041239723,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20308414,
+          "censorRate": 0.04931640625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.03613994969265805,
+          "interval": {
+            "low": -0.15086668150764004,
+            "high": 0.08841441852316767,
+            "width": 0.23928110003080771,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20309423,
+          "censorRate": 0.045947265625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.02939496085621912,
+          "interval": {
+            "low": -0.13016918489397472,
+            "high": 0.06242656596319115,
+            "width": 0.19259575085716588,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20310432,
+          "censorRate": 0.045751953125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.017246584160751977,
+          "interval": {
+            "low": -0.12816055450868202,
+            "high": 0.09504519047627731,
+            "width": 0.22320574498495932,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20311441,
+          "censorRate": 0.045703125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.029289841037681286,
+          "interval": {
+            "low": -0.12436736883667805,
+            "high": 0.06094617343607905,
+            "width": 0.1853135422727571,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20312450,
+          "censorRate": 0.039501953125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.011203794650856358,
+          "interval": {
+            "low": -0.11631120005235944,
+            "high": 0.10231833445225567,
+            "width": 0.21862953450461511,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20313459,
+          "censorRate": 0.04677734375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.011414045489997804,
+          "interval": {
+            "low": -0.07922497759229653,
+            "high": 0.10675769832513958,
+            "width": 0.1859826759174361,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20314468,
+          "censorRate": 0.0607421875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.04163271028774135,
+          "interval": {
+            "low": -0.1469208745655884,
+            "high": 0.06762152093737593,
+            "width": 0.21454239550296433,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20315477,
+          "censorRate": 0.04208984375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.05997056632666836,
+          "interval": {
+            "low": -0.04521995285346031,
+            "high": 0.16401400331287952,
+            "width": 0.20923395616633983,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20316486,
+          "censorRate": 0.048583984375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.06289863709426052,
+          "interval": {
+            "low": -0.17367647603316363,
+            "high": 0.052749171273965924,
+            "width": 0.22642564730712955,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20317495,
+          "censorRate": 0.05205078125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.005398739722441759,
+          "interval": {
+            "low": -0.0998430862678626,
+            "high": 0.10992648313696565,
+            "width": 0.20976956940482827,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20318504,
+          "censorRate": 0.05517578125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.0689002852229002,
+          "interval": {
+            "low": -0.16909036901692842,
+            "high": 0.04036336304501867,
+            "width": 0.2094537320619471,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20319513,
+          "censorRate": 0.046875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.049018266108773634,
+          "interval": {
+            "low": -0.15928698246345396,
+            "high": 0.06639020345094397,
+            "width": 0.22567718591439795,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20320522,
+          "censorRate": 0.04716796875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.011660831553864381,
+          "interval": {
+            "low": -0.09777670711999176,
+            "high": 0.1190131850890411,
+            "width": 0.21678989220903286,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20321531,
+          "censorRate": 0.0521484375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.03281866454672283,
+          "interval": {
+            "low": -0.06787506577901573,
+            "high": 0.13195373090067594,
+            "width": 0.19982879667969167,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20322540,
+          "censorRate": 0.04912109375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.02470821443805843,
+          "interval": {
+            "low": -0.11961189904990892,
+            "high": 0.08195747636318508,
+            "width": 0.201569375413094,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20323549,
+          "censorRate": 0.03994140625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.03731896252651412,
+          "interval": {
+            "low": -0.05770874492073783,
+            "high": 0.13184018654242335,
+            "width": 0.18954893146316118,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20324558,
+          "censorRate": 0.0498046875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.010444995417071112,
+          "interval": {
+            "low": -0.09121204978895153,
+            "high": 0.11006621262075586,
+            "width": 0.2012782624097074,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20325567,
+          "censorRate": 0.042041015625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.010925033188675659,
+          "interval": {
+            "low": -0.09976912610449609,
+            "high": 0.12133164760475333,
+            "width": 0.2211007737092494,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20326576,
+          "censorRate": 0.062939453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.016905777004461164,
+          "interval": {
+            "low": -0.09231563092575153,
+            "high": 0.13108270196074373,
+            "width": 0.22339833288649524,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20327585,
+          "censorRate": 0.0603515625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.0065121932344603395,
+          "interval": {
+            "low": -0.10405336680780819,
+            "high": 0.12324238968340216,
+            "width": 0.22729575649121037,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20328594,
+          "censorRate": 0.040234375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.012034899854659054,
+          "interval": {
+            "low": -0.07588419520959352,
+            "high": 0.11306748827360788,
+            "width": 0.1889516834832014,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20329603,
+          "censorRate": 0.035009765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.0014924470562879266,
+          "interval": {
+            "low": -0.1068905063573043,
+            "high": 0.11307730029584595,
+            "width": 0.21996780665315024,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20330612,
+          "censorRate": 0.0423828125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.06015281608331574,
+          "interval": {
+            "low": -0.15230576366148926,
+            "high": 0.05289141554922625,
+            "width": 0.2051971792107155,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20331621,
+          "censorRate": 0.0439453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.031354877948217896,
+          "interval": {
+            "low": -0.13719045378811584,
+            "high": 0.08129783653276261,
+            "width": 0.21848829032087846,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20332630,
+          "censorRate": 0.041552734375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.026171458376627044,
+          "interval": {
+            "low": -0.07466217113086654,
+            "high": 0.1338457894440173,
+            "width": 0.20850796057488383,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20333639,
+          "censorRate": 0.046337890625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.05264629021947703,
+          "interval": {
+            "low": -0.05318067588378774,
+            "high": 0.15529494853193718,
+            "width": 0.20847562441572492,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20334648,
+          "censorRate": 0.059033203125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.007897564373640309,
+          "interval": {
+            "low": -0.12014030595344947,
+            "high": 0.11027703689463962,
+            "width": 0.2304173428480891,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20335657,
+          "censorRate": 0.059814453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.053541914642004584,
+          "interval": {
+            "low": -0.1468951089444153,
+            "high": 0.048078266039793836,
+            "width": 0.19497337498420914,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20336666,
+          "censorRate": 0.0408203125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.0256012708947162,
+          "interval": {
+            "low": -0.1282357782218961,
+            "high": 0.08199587029256293,
+            "width": 0.21023164851445902,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20337675,
+          "censorRate": 0.049609375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.014234739502220428,
+          "interval": {
+            "low": -0.08450458457641483,
+            "high": 0.1288483792127328,
+            "width": 0.21335296378914761,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20338684,
+          "censorRate": 0.041748046875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.01093483706168713,
+          "interval": {
+            "low": -0.09154938904710334,
+            "high": 0.12047060718062674,
+            "width": 0.2120199962277301,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20339693,
+          "censorRate": 0.046728515625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.023341195014997984,
+          "interval": {
+            "low": -0.07505784305724068,
+            "high": 0.12151344380063232,
+            "width": 0.196571286857873,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20340702,
+          "censorRate": 0.053759765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.03805251305474627,
+          "interval": {
+            "low": -0.06441582061441792,
+            "high": 0.1433423553482524,
+            "width": 0.20775817596267032,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20341711,
+          "censorRate": 0.03994140625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": -0.06317814499829577,
+          "interval": {
+            "low": -0.1768992411544049,
+            "high": 0.048836014684860686,
+            "width": 0.22573525583926557,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 20342720,
+          "censorRate": 0.043408203125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "outerReplications": 50,
+      "bootstrapReplications": 999,
+      "valid": 50,
+      "failed": 0,
+      "failedByReason": {
+        "generation": 0,
+        "original_fit": 0,
+        "bootstrap_fit": 0
+      },
+      "rejectionRate": 0.3,
+      "rejectionWilson95": [
+        0.1910355350088095,
+        0.4375035046445341
+      ],
+      "coverage": 1,
+      "coverageWilson95": [
+        0.9286524008666414,
+        1
+      ],
+      "meanEstimate": 0.08766703211726944,
+      "bias": -0.012332967882730552,
+      "rmse": 0.0337589929844886,
+      "meanIntervalWidth": 0.20771820870136756,
+      "meanCensorRate": 0.049787109375000006,
+      "meanBootstrapFailures": 0,
+      "replicateResults": [
+        {
+          "failed": false,
+          "estimate": 0.06269732762072144,
+          "interval": {
+            "low": -0.04173542367076766,
+            "high": 0.17602799266275007,
+            "width": 0.21776341633351773,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21293282,
+          "censorRate": 0.05849609375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.060105805913951704,
+          "interval": {
+            "low": -0.05023778522508266,
+            "high": 0.16912592055374256,
+            "width": 0.21936370577882522,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21294291,
+          "censorRate": 0.04443359375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.12195425605378551,
+          "interval": {
+            "low": 0.010692968978211466,
+            "high": 0.2259825280939691,
+            "width": 0.21528955911575764,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21295300,
+          "censorRate": 0.056591796875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.04821372428819004,
+          "interval": {
+            "low": -0.04717592476983143,
+            "high": 0.15372773670982057,
+            "width": 0.200903661479652,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21296309,
+          "censorRate": 0.053173828125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.08689134276828014,
+          "interval": {
+            "low": -0.012311194304697329,
+            "high": 0.18999649895040877,
+            "width": 0.20230769325510609,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21297318,
+          "censorRate": 0.0517578125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.11181090238998076,
+          "interval": {
+            "low": 0.020246310826256376,
+            "high": 0.21225000853723916,
+            "width": 0.19200369771098277,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21298327,
+          "censorRate": 0.03564453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.09310473588871804,
+          "interval": {
+            "low": -0.009692764584184912,
+            "high": 0.19822930274620218,
+            "width": 0.2079220673303871,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21299336,
+          "censorRate": 0.06533203125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.05310507334742198,
+          "interval": {
+            "low": -0.049625888830212135,
+            "high": 0.15766628925198398,
+            "width": 0.2072921780821961,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21300345,
+          "censorRate": 0.0546875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.11437589469823306,
+          "interval": {
+            "low": 0.013987566631052025,
+            "high": 0.21917144678561487,
+            "width": 0.20518388015456285,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21301354,
+          "censorRate": 0.045068359375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.04429043202471594,
+          "interval": {
+            "low": -0.05688850979497487,
+            "high": 0.1471033958040554,
+            "width": 0.20399190559903027,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21302363,
+          "censorRate": 0.051025390625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.0920223171966914,
+          "interval": {
+            "low": -0.007423704234062688,
+            "high": 0.19309209648974046,
+            "width": 0.20051580072380315,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21303372,
+          "censorRate": 0.045361328125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.08806664620059385,
+          "interval": {
+            "low": -0.01391408563622583,
+            "high": 0.19304424557709285,
+            "width": 0.2069583312133187,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21304381,
+          "censorRate": 0.03857421875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.11312917331726347,
+          "interval": {
+            "low": 0.007720249857502973,
+            "high": 0.21454182022907298,
+            "width": 0.20682157037157,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21305390,
+          "censorRate": 0.0634765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.12630525506474005,
+          "interval": {
+            "low": 0.021961854118926656,
+            "high": 0.231692474489668,
+            "width": 0.20973062037074136,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21306399,
+          "censorRate": 0.052001953125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.11658685768835375,
+          "interval": {
+            "low": 0.024686752578665982,
+            "high": 0.21355260167360096,
+            "width": 0.18886584909493498,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21307408,
+          "censorRate": 0.040673828125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.027871034581665843,
+          "interval": {
+            "low": -0.07838197309415598,
+            "high": 0.13845209295462096,
+            "width": 0.21683406604877695,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21308417,
+          "censorRate": 0.048095703125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.10032162069603923,
+          "interval": {
+            "low": 0.0036034359147698878,
+            "high": 0.20354006124121746,
+            "width": 0.19993662532644757,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21309426,
+          "censorRate": 0.05185546875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.08038331740342108,
+          "interval": {
+            "low": -0.007775794715271973,
+            "high": 0.1759181004683929,
+            "width": 0.18369389518366488,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21310435,
+          "censorRate": 0.052734375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.0756696751812253,
+          "interval": {
+            "low": -0.0414904182318996,
+            "high": 0.1822727407749635,
+            "width": 0.2237631590068631,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21311444,
+          "censorRate": 0.059912109375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.07630932264357337,
+          "interval": {
+            "low": -0.022862294766815165,
+            "high": 0.17519992323487427,
+            "width": 0.19806221800168944,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21312453,
+          "censorRate": 0.05107421875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.13580703983977882,
+          "interval": {
+            "low": 0.034466182330340545,
+            "high": 0.24257470181110302,
+            "width": 0.20810851948076248,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21313462,
+          "censorRate": 0.045556640625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.0761157230696754,
+          "interval": {
+            "low": -0.024016994225488707,
+            "high": 0.18014343925361503,
+            "width": 0.20416043347910373,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21314471,
+          "censorRate": 0.0548828125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.0963099348067406,
+          "interval": {
+            "low": -0.007944111196137084,
+            "high": 0.20816269449930053,
+            "width": 0.2161068056954376,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21315480,
+          "censorRate": 0.04833984375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.06557677161497655,
+          "interval": {
+            "low": -0.03371851326559373,
+            "high": 0.17673667061911819,
+            "width": 0.2104551838847119,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21316489,
+          "censorRate": 0.044384765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.13749481125932667,
+          "interval": {
+            "low": 0.025029517340727076,
+            "high": 0.24974870280488168,
+            "width": 0.2247191854641546,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21317498,
+          "censorRate": 0.04326171875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.08575288952134852,
+          "interval": {
+            "low": -0.01427071643786573,
+            "high": 0.1931757924014405,
+            "width": 0.20744650883930624,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21318507,
+          "censorRate": 0.0466796875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.07961277700899982,
+          "interval": {
+            "low": -0.02354986455535966,
+            "high": 0.18489782524959317,
+            "width": 0.20844768980495282,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21319516,
+          "censorRate": 0.0693359375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.15333248814924627,
+          "interval": {
+            "low": 0.05258565450788043,
+            "high": 0.2532593678236752,
+            "width": 0.20067371331579476,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21320525,
+          "censorRate": 0.051416015625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.12613242334682584,
+          "interval": {
+            "low": 0.013832445657184233,
+            "high": 0.23659893587359734,
+            "width": 0.22276649021641312,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21321534,
+          "censorRate": 0.049951171875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.16740227470040586,
+          "interval": {
+            "low": 0.05707202013871917,
+            "high": 0.27333809657617486,
+            "width": 0.21626607643745568,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21322543,
+          "censorRate": 0.059375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.12353922183728583,
+          "interval": {
+            "low": 0.02956074538025143,
+            "high": 0.23055222176333745,
+            "width": 0.200991476383086,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21323552,
+          "censorRate": 0.04775390625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.07533383215395612,
+          "interval": {
+            "low": -0.030138509274517538,
+            "high": 0.17702759630552992,
+            "width": 0.20716610558004744,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21324561,
+          "censorRate": 0.04384765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.12178760031647468,
+          "interval": {
+            "low": 0.02410550155302375,
+            "high": 0.21495449393128194,
+            "width": 0.1908489923782582,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21325570,
+          "censorRate": 0.04404296875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.08131713494593734,
+          "interval": {
+            "low": -0.0255761907758951,
+            "high": 0.18685592500000722,
+            "width": 0.21243211577590232,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21326579,
+          "censorRate": 0.061083984375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.11167097733059211,
+          "interval": {
+            "low": 0.01629071886118055,
+            "high": 0.20392222618263334,
+            "width": 0.18763150732145278,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21327588,
+          "censorRate": 0.0404296875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.0784683716154213,
+          "interval": {
+            "low": -0.024988380880448944,
+            "high": 0.18882902189866554,
+            "width": 0.21381740277911448,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21328597,
+          "censorRate": 0.050830078125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.09834082119041826,
+          "interval": {
+            "low": -0.00801209050586682,
+            "high": 0.2060559312740941,
+            "width": 0.21406802177996093,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21329606,
+          "censorRate": 0.052392578125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1012312844349662,
+          "interval": {
+            "low": -0.0008549981461041446,
+            "high": 0.20639876688942743,
+            "width": 0.20725376503553158,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21330615,
+          "censorRate": 0.05166015625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.058714505662470884,
+          "interval": {
+            "low": -0.03886188977596544,
+            "high": 0.16056135519985595,
+            "width": 0.1994232449758214,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21331624,
+          "censorRate": 0.049755859375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.09269391425675705,
+          "interval": {
+            "low": -0.013258923837886133,
+            "high": 0.19022336983815594,
+            "width": 0.20348229367604206,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21332633,
+          "censorRate": 0.03798828125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.03566445600416834,
+          "interval": {
+            "low": -0.07064024869266924,
+            "high": 0.1400993934483275,
+            "width": 0.21073964214099675,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21333642,
+          "censorRate": 0.05126953125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.027977025952153567,
+          "interval": {
+            "low": -0.07697866609459096,
+            "high": 0.13887822021193816,
+            "width": 0.2158568863065291,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21334651,
+          "censorRate": 0.047314453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.05570628398942912,
+          "interval": {
+            "low": -0.040656874361708305,
+            "high": 0.15826992543542476,
+            "width": 0.19892679979713307,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21335660,
+          "censorRate": 0.04033203125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.09110294272146258,
+          "interval": {
+            "low": -0.017454087782963368,
+            "high": 0.19623821906283476,
+            "width": 0.21369230684579812,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21336669,
+          "censorRate": 0.035009765625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.04810510773278531,
+          "interval": {
+            "low": -0.04846697242072475,
+            "high": 0.1492982808978624,
+            "width": 0.19776525331858716,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21337678,
+          "censorRate": 0.059521484375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.08872784329169248,
+          "interval": {
+            "low": -0.01702954491847659,
+            "high": 0.20648540020301112,
+            "width": 0.2235149451214877,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21338687,
+          "censorRate": 0.039453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.09199128111611188,
+          "interval": {
+            "low": -0.008962049670571421,
+            "high": 0.19559503106452472,
+            "width": 0.20455708073509615,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21339696,
+          "censorRate": 0.047607421875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.062498374190018136,
+          "interval": {
+            "low": -0.04426428048109634,
+            "high": 0.17455617075788957,
+            "width": 0.2188204512389859,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21340705,
+          "censorRate": 0.0544921875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.07912162738597622,
+          "interval": {
+            "low": -0.01390241071529708,
+            "high": 0.18803554417157037,
+            "width": 0.20193795488686744,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21341714,
+          "censorRate": 0.047314453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.04260715145050453,
+          "interval": {
+            "low": -0.07098691035319941,
+            "high": 0.1656427718385523,
+            "width": 0.23662968219175173,
+            "rejectsZero": false,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 21342723,
+          "censorRate": 0.0541015625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "outerReplications": 50,
+      "bootstrapReplications": 999,
+      "valid": 50,
+      "failed": 0,
+      "failedByReason": {
+        "generation": 0,
+        "original_fit": 0,
+        "bootstrap_fit": 0
+      },
+      "rejectionRate": 1,
+      "rejectionWilson95": [
+        0.9286524008666414,
+        1
+      ],
+      "coverage": 1,
+      "coverageWilson95": [
+        0.9286524008666414,
+        1
+      ],
+      "meanEstimate": 0.19221137877919386,
+      "bias": -0.007788621220806134,
+      "rmse": 0.030046046528190623,
+      "meanIntervalWidth": 0.20871408672790281,
+      "meanCensorRate": 0.05569531249999999,
+      "meanBootstrapFailures": 0,
+      "replicateResults": [
+        {
+          "failed": false,
+          "estimate": 0.18908175790945503,
+          "interval": {
+            "low": 0.08477607007509382,
+            "high": 0.2936511828882336,
+            "width": 0.2088751128131398,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22293285,
+          "censorRate": 0.054052734375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.17575531984098958,
+          "interval": {
+            "low": 0.07350182913739686,
+            "high": 0.30294508410798576,
+            "width": 0.2294432549705889,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22294294,
+          "censorRate": 0.06357421875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.13807195826862856,
+          "interval": {
+            "low": 0.04534311953260843,
+            "high": 0.24031761799348506,
+            "width": 0.1949744984608766,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22295303,
+          "censorRate": 0.04775390625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.285324094289112,
+          "interval": {
+            "low": 0.1772493348406375,
+            "high": 0.3982037182646368,
+            "width": 0.22095438342399928,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22296312,
+          "censorRate": 0.063623046875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.22766950043312867,
+          "interval": {
+            "low": 0.12386030716747971,
+            "high": 0.3290391530954132,
+            "width": 0.2051788459279335,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22297321,
+          "censorRate": 0.044287109375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1976170992205381,
+          "interval": {
+            "low": 0.09937278014910073,
+            "high": 0.30056100245510886,
+            "width": 0.20118822230600814,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22298330,
+          "censorRate": 0.053173828125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1990538962592508,
+          "interval": {
+            "low": 0.10724312661797773,
+            "high": 0.28756129116781953,
+            "width": 0.1803181645498418,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22299339,
+          "censorRate": 0.049560546875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1509865109477877,
+          "interval": {
+            "low": 0.05871359451893337,
+            "high": 0.25136408947607436,
+            "width": 0.19265049495714098,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22300348,
+          "censorRate": 0.05166015625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.18389007081408426,
+          "interval": {
+            "low": 0.07450213918816342,
+            "high": 0.2877270703433973,
+            "width": 0.21322493115523386,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22301357,
+          "censorRate": 0.058935546875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.19349834858316833,
+          "interval": {
+            "low": 0.09148719149864964,
+            "high": 0.2927830315470789,
+            "width": 0.20129584004842926,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22302366,
+          "censorRate": 0.0470703125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.19916026301997258,
+          "interval": {
+            "low": 0.09207418868996817,
+            "high": 0.30167258583120865,
+            "width": 0.20959839714124048,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22303375,
+          "censorRate": 0.0521484375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.19471487866419035,
+          "interval": {
+            "low": 0.07773169009564918,
+            "high": 0.3000822775853011,
+            "width": 0.22235058748965192,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22304384,
+          "censorRate": 0.049365234375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.16659707822651493,
+          "interval": {
+            "low": 0.060295643589244455,
+            "high": 0.2739620915093104,
+            "width": 0.21366644792006595,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22305393,
+          "censorRate": 0.05205078125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.21684673267219812,
+          "interval": {
+            "low": 0.10919071087575667,
+            "high": 0.31761876314083654,
+            "width": 0.20842805226507988,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22306402,
+          "censorRate": 0.05615234375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.16950936724206067,
+          "interval": {
+            "low": 0.06396577976338647,
+            "high": 0.2811897927128462,
+            "width": 0.21722401294945975,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22307411,
+          "censorRate": 0.049365234375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.21496028168428016,
+          "interval": {
+            "low": 0.11024697631586887,
+            "high": 0.3212402118350171,
+            "width": 0.21099323551914823,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22308420,
+          "censorRate": 0.073193359375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.23597242983993488,
+          "interval": {
+            "low": 0.13462843056707557,
+            "high": 0.3381740293629,
+            "width": 0.2035455987958244,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22309429,
+          "censorRate": 0.060400390625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1663056034508681,
+          "interval": {
+            "low": 0.056541503305231305,
+            "high": 0.27790373534884555,
+            "width": 0.22136223204361424,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22310438,
+          "censorRate": 0.059619140625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.19154272552118412,
+          "interval": {
+            "low": 0.0805337995491381,
+            "high": 0.2986295418662164,
+            "width": 0.2180957423170783,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22311447,
+          "censorRate": 0.052197265625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.19030773991218208,
+          "interval": {
+            "low": 0.08736241197872166,
+            "high": 0.2863304085055343,
+            "width": 0.19896799652681266,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22312456,
+          "censorRate": 0.051513671875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.20275145889425533,
+          "interval": {
+            "low": 0.09175885881243522,
+            "high": 0.3117511977027731,
+            "width": 0.21999233889033787,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22313465,
+          "censorRate": 0.0578125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.21671625104293224,
+          "interval": {
+            "low": 0.10762077204489877,
+            "high": 0.3309178285225161,
+            "width": 0.22329705647761733,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22314474,
+          "censorRate": 0.062255859375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.23175582869514993,
+          "interval": {
+            "low": 0.12257075919757306,
+            "high": 0.33412763248743865,
+            "width": 0.2115568732898656,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22315483,
+          "censorRate": 0.04716796875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.19324613094532228,
+          "interval": {
+            "low": 0.08190449728662809,
+            "high": 0.29523614839793483,
+            "width": 0.21333165111130675,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22316492,
+          "censorRate": 0.05888671875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.12663173286353757,
+          "interval": {
+            "low": 0.0157065681737839,
+            "high": 0.24018009301736534,
+            "width": 0.22447352484358143,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22317501,
+          "censorRate": 0.04736328125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.23277030414168498,
+          "interval": {
+            "low": 0.12468991043843058,
+            "high": 0.34206624948592756,
+            "width": 0.21737633904749698,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22318510,
+          "censorRate": 0.064794921875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.20163419472619637,
+          "interval": {
+            "low": 0.09387890506910176,
+            "high": 0.3096396602995322,
+            "width": 0.21576075523043045,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22319519,
+          "censorRate": 0.052783203125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.18163335020836247,
+          "interval": {
+            "low": 0.07303118610826896,
+            "high": 0.2916148525547732,
+            "width": 0.21858366644650423,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22320528,
+          "censorRate": 0.053466796875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.22814575764098977,
+          "interval": {
+            "low": 0.12075449620940683,
+            "high": 0.32827661060140356,
+            "width": 0.20752211439199675,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22321537,
+          "censorRate": 0.064111328125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.20589819872211723,
+          "interval": {
+            "low": 0.10761198009826876,
+            "high": 0.3049623259447149,
+            "width": 0.19735034584644612,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22322546,
+          "censorRate": 0.056005859375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.20852904941568978,
+          "interval": {
+            "low": 0.11147372215611608,
+            "high": 0.31483070768089916,
+            "width": 0.2033569855247831,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22323555,
+          "censorRate": 0.0599609375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.21334765161688807,
+          "interval": {
+            "low": 0.11584509050507798,
+            "high": 0.3101544591951353,
+            "width": 0.19430936869005733,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22324564,
+          "censorRate": 0.05263671875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.22547807968184796,
+          "interval": {
+            "low": 0.12267063145447687,
+            "high": 0.3292669942184343,
+            "width": 0.20659636276395743,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22325573,
+          "censorRate": 0.05302734375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.16655399567223128,
+          "interval": {
+            "low": 0.05858631796065624,
+            "high": 0.2656260646993979,
+            "width": 0.20703974673874168,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22326582,
+          "censorRate": 0.045166015625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.18797976832674124,
+          "interval": {
+            "low": 0.0861218919872638,
+            "high": 0.28129201760153255,
+            "width": 0.19517012561426875,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22327591,
+          "censorRate": 0.060498046875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.16699113507102353,
+          "interval": {
+            "low": 0.066697007193983,
+            "high": 0.27009861756532944,
+            "width": 0.20340161037134644,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22328600,
+          "censorRate": 0.04482421875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.20926662177755245,
+          "interval": {
+            "low": 0.09957445365379125,
+            "high": 0.3265782276286629,
+            "width": 0.22700377397487165,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22329609,
+          "censorRate": 0.0625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.15842793981442993,
+          "interval": {
+            "low": 0.06084808618432592,
+            "high": 0.26388232479297785,
+            "width": 0.20303423860865194,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22330618,
+          "censorRate": 0.062646484375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.13824239713197217,
+          "interval": {
+            "low": 0.034938614408616994,
+            "high": 0.23500879039780473,
+            "width": 0.20007017598918775,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22331627,
+          "censorRate": 0.051513671875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1837070143031242,
+          "interval": {
+            "low": 0.08439517965846187,
+            "high": 0.28350198784933306,
+            "width": 0.19910680819087118,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22332636,
+          "censorRate": 0.058837890625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1888805460192483,
+          "interval": {
+            "low": 0.08296413791451641,
+            "high": 0.30172200775111746,
+            "width": 0.21875786983660106,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22333645,
+          "censorRate": 0.049658203125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.2207206850474669,
+          "interval": {
+            "low": 0.11917943727409733,
+            "high": 0.31949808218277004,
+            "width": 0.2003186449086727,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22334654,
+          "censorRate": 0.05478515625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.17246177937415408,
+          "interval": {
+            "low": 0.06897332999846763,
+            "high": 0.2684821675951493,
+            "width": 0.1995088375966817,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22335663,
+          "censorRate": 0.04892578125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1664712480973226,
+          "interval": {
+            "low": 0.060964151787691684,
+            "high": 0.27005709572202463,
+            "width": 0.20909294393433295,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22336672,
+          "censorRate": 0.0564453125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1704577130444343,
+          "interval": {
+            "low": 0.05919144826150263,
+            "high": 0.2788698453458376,
+            "width": 0.21967839708433495,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22337681,
+          "censorRate": 0.060986328125,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.1471429092024778,
+          "interval": {
+            "low": 0.04933581924665102,
+            "high": 0.2462838499050017,
+            "width": 0.1969480306583507,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22338690,
+          "censorRate": 0.045849609375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.19720356837377512,
+          "interval": {
+            "low": 0.08349489874149532,
+            "high": 0.30264809792125125,
+            "width": 0.21915319917975593,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22339699,
+          "censorRate": 0.068603515625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.20118367239695234,
+          "interval": {
+            "low": 0.09812497495370878,
+            "high": 0.30104231962458616,
+            "width": 0.20291734467087738,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22340708,
+          "censorRate": 0.06396484375,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.17901296388161758,
+          "interval": {
+            "low": 0.0741736644804536,
+            "high": 0.27798130543658633,
+            "width": 0.20380764095613274,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22341717,
+          "censorRate": 0.0654296875,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "failed": false,
+          "estimate": 0.20046133603066707,
+          "interval": {
+            "low": 0.09519781218069322,
+            "high": 0.3000493261266052,
+            "width": 0.20485151394591194,
+            "rejectsZero": true,
+            "coversTruth": true
+          },
+          "bootstrapFailures": 0,
+          "seed": 22342726,
+          "censorRate": 0.06416015625,
+          "observedItemStratumCounts": [
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      ]
+    }
+  ]
+}
