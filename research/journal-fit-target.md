@@ -20,7 +20,7 @@
 
 ## Возможная отдельная короткая перспектива: Open Mind: Discoveries in Cognitive Science
 
-Open Mind принимает Research Reports и Perspectives; последний тип описан как короткий обзорно-концептуальный текст. Поэтому нынешняя рукопись объёмом около 17,5 тыс. слов не подходит этому формату без существенного сжатия. Журнал имеет SJR Q1 за 2025 год в нескольких категориях, включая Cognitive Neuroscience и Experimental and Cognitive Psychology; перед выбором нужно сверить именно требуемую категорию и институциональную базу ([официальный портал подачи](https://submissions.janeway.systems/opmi/submissions/), [SCImago](https://www.scimagojr.com/journalsearch.php?clean=0&q=21101028072&tip=sid)).
+Open Mind принимает Research Reports и Perspectives; последний тип описан как короткий обзорно-концептуальный текст. Поэтому нынешняя рукопись объёмом около 17,6 тыс. слов не подходит этому формату без существенного сжатия. Журнал имеет SJR Q1 за 2025 год в нескольких категориях, включая Cognitive Neuroscience и Experimental and Cognitive Psychology; перед выбором нужно сверить именно требуемую категорию и институциональную базу ([официальный портал подачи](https://submissions.janeway.systems/opmi/submissions/), [SCImago](https://www.scimagojr.com/journalsearch.php?clean=0&q=21101028072&tip=sid)).
 
 ## Не основной кандидат: Cognitive Science
 
