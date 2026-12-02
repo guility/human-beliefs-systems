@@ -1,5 +1,5 @@
 // Full H2b model recovery with nuisance-aware LCA and calibrated measurement correction.
-// Run: node research/h2b-full-recovery.js [replications]
+// Run: node research/h2b-full-recovery.js [replications]. Optional environment variable HBS_MC_PER_CELL controls lookup precision (default 400).
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -21,7 +21,7 @@ const LCA_BASE = { leak: 0.5, inhibition: 0.25, start: 0, nondecision: 0.2 };
 const DT = 0.01;
 const MAX_SIM_TIME = 8;
 const FIT_DEADLINE = 6;
-const MC_PER_CELL = 400;
+const MC_PER_CELL = Math.max(100, Number(process.env.HBS_MC_PER_CELL || 400));
 const RANDOM_EFFECT_SD = Math.hypot(0.12, 0.08);
 const RT_LOG_MIN = Math.log(0.2);
 const RT_LOG_BIN_WIDTH = 0.1;
