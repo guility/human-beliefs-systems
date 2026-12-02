@@ -249,4 +249,62 @@ theorem temporal_activation_threshold_crossing_time
         exact exponential_accessibility_threshold_iff
           initial critical rate time hInitial hCriticalPos hRate
 
+theorem both_thresholds_until_minimum_iff
+    (time crossingI crossingJ : ℝ) :
+    (time ≤ crossingI ∧ time ≤ crossingJ) ↔
+      time ≤ min crossingI crossingJ := by
+  by_cases h : crossingI ≤ crossingJ
+  · rw [min_eq_left h]
+    constructor
+    · exact And.left
+    · intro hI
+      exact ⟨hI, hI.trans h⟩
+  · have hJI : crossingJ ≤ crossingI :=
+      (le_total crossingI crossingJ).resolve_left h
+    rw [min_eq_right hJI]
+    constructor
+    · exact And.right
+    · intro hJ
+      exact ⟨hJ.trans hJI, hJ⟩
+
+theorem paired_activation_window_iff_minimum_time
+    (thresholdI offsetI memoryGainI initialI criticalI rateI
+      thresholdJ offsetJ memoryGainJ initialJ criticalJ rateJ : ℝ)
+    (hMemoryGainI : 0 < memoryGainI)
+    (hThresholdPosI : 0 < thresholdI) (hThresholdLtOneI : thresholdI < 1)
+    (hInitialI : 0 < initialI) (hCriticalPosI : 0 < criticalI)
+    (hCriticalLtInitialI : criticalI < initialI)
+    (hCriticalFormulaI :
+      criticalI = criticalAccessibility thresholdI offsetI memoryGainI)
+    (hRateI : 0 < rateI)
+    (hMemoryGainJ : 0 < memoryGainJ)
+    (hThresholdPosJ : 0 < thresholdJ) (hThresholdLtOneJ : thresholdJ < 1)
+    (hInitialJ : 0 < initialJ) (hCriticalPosJ : 0 < criticalJ)
+    (hCriticalLtInitialJ : criticalJ < initialJ)
+    (hCriticalFormulaJ :
+      criticalJ = criticalAccessibility thresholdJ offsetJ memoryGainJ)
+    (hRateJ : 0 < rateJ) :
+    ∀ time : ℝ,
+      (thresholdI ≤ Real.sigmoid
+          (offsetI + memoryGainI *
+            (2 * (initialI * Real.exp (-rateI * time)) - 1)) ∧
+        thresholdJ ≤ Real.sigmoid
+          (offsetJ + memoryGainJ *
+            (2 * (initialJ * Real.exp (-rateJ * time)) - 1))) ↔
+        time ≤ min (Real.log (initialI / criticalI) / rateI)
+          (Real.log (initialJ / criticalJ) / rateJ) := by
+  have hI := temporal_activation_threshold_crossing_time
+    thresholdI offsetI memoryGainI initialI criticalI rateI
+    hMemoryGainI hThresholdPosI hThresholdLtOneI hInitialI
+    hCriticalPosI hCriticalLtInitialI hCriticalFormulaI hRateI
+  have hJ := temporal_activation_threshold_crossing_time
+    thresholdJ offsetJ memoryGainJ initialJ criticalJ rateJ
+    hMemoryGainJ hThresholdPosJ hThresholdLtOneJ hInitialJ
+    hCriticalPosJ hCriticalLtInitialJ hCriticalFormulaJ hRateJ
+  intro time
+  rw [hI.2 time, hJ.2 time]
+  exact both_thresholds_until_minimum_iff time
+    (Real.log (initialI / criticalI) / rateI)
+    (Real.log (initialJ / criticalJ) / rateJ)
+
 end HumanBeliefsSystems
