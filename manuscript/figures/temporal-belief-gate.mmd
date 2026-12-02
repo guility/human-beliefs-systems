@@ -1,0 +1,47 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, sans-serif", "fontSize": "20px", "primaryColor": "#eef2ff", "primaryBorderColor": "#4f46e5", "lineColor": "#475569", "tertiaryColor": "#f8fafc"}, "flowchart": {"curve": "linear", "nodeSpacing": 28, "rankSpacing": 42, "padding": 14}}}%%
+flowchart TB
+  subgraph STATE["Временной граф состояния G_t"]
+    direction LR
+    VA["Сенсорные и аффективные узлы V_A"]
+    BI["Содержание i<br/>φ_i; p_i; m_i; a_i<br/>χ_i измеряется отдельно"]
+    BJ["Содержание j<br/>φ_j; p_j; m_j; a_j"]
+    VA -->|"w_vi: знак влияния оценивается"| BI
+    BI -->|"E⁺: поддержка активации"| BJ
+    BJ -.->|"E⁻: подавление активации"| BI
+  end
+
+  subgraph TIME["Обновление состояния во времени"]
+    direction LR
+    ST["s_t: состояние графа G_t"] --> PHI["Переход Φ_Δ"] --> FUTURE["s_{t+Δ}: новое состояние"]
+    INPUT["Внешние входы v_t<br/>и контекст c_t"] --> PHI
+  end
+
+  subgraph DECISION[" "]
+    direction TB
+    K["K_ij = 1"]
+    A["A: a_i, a_j ≥ θ"]
+    D["D_i, D_j непусты<br/>D_i ∩ D_j = ∅"]
+    Q["Q_ij = K ∧ A ∧ D"]
+    R["R(c) = 1: требуется выбор"]
+    C["C_ij = Q_ij ∧ R(c)"]
+    Y["Предметный выбор<br/>H2b: логарифм времени выбора"]
+    Z["Дискомфорт и отсрочка<br/>измеряются отдельно"]
+    K --> Q
+    A --> Q
+    D --> Q
+    Q --> C
+    R --> C
+    C --> Y
+    Q -.->|"не следуют автоматически"| Z
+  end
+
+  STATE --> TIME --> DECISION
+
+  classDef input fill:#fef3c7,stroke:#d97706,color:#111827,stroke-width:1.5px
+  classDef belief fill:#eef2ff,stroke:#4f46e5,color:#111827,stroke-width:1.5px
+  classDef gate fill:#ecfdf5,stroke:#059669,color:#111827,stroke-width:1.5px
+  classDef outcome fill:#f1f5f9,stroke:#475569,color:#111827,stroke-width:1.5px
+  class VA,INPUT input
+  class BI,BJ,ST,FUTURE belief
+  class K,A,D,Q,R,C gate
+  class Y,Z outcome
