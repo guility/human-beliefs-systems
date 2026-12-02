@@ -104,7 +104,7 @@ function invert(matrix) {
   return out;
 }
 
-function logLikelihoodAndDerivatives(rows, theta) {
+function logLikelihoodAndDerivatives(rows, theta, weights = null) {
   const dim = 9;
   const sigma = Math.exp(theta[8]);
   if (!Number.isFinite(sigma) || sigma < 0.05 || sigma > 3) return null;
@@ -113,20 +113,23 @@ function logLikelihoodAndDerivatives(rows, theta) {
   const score = Array(dim).fill(0);
   const information = Array.from({ length: dim }, () => Array(dim).fill(0));
   let ll = 0;
-  for (const row of rows) {
+  for (let index = 0; index < rows.length; index++) {
+    const row = rows[index];
+    const weight = weights ? weights[index] : 1;
+    if (weight <= 0) continue;
     const cell = row.cell;
     const mu = theta[cell];
     const z = ((row.censored ? CUTOFF : row.y) - mu) * invSigma;
     let sm, ss, hmm, hms, hss;
     if (!row.censored) {
-      ll += -theta[8] - 0.5 * z * z - 0.9189385332046727;
+      ll += weight * (-theta[8] - 0.5 * z * z - 0.9189385332046727);
       sm = z * invSigma;
       ss = z * z - 1;
       hmm = invSigma2;
       hms = 2 * z * invSigma;
       hss = 2 * z * z;
     } else {
-      ll += logSurvivalNormal(z);
+      ll += weight * logSurvivalNormal(z);
       const lambda = inverseMills(z);
       const lambdaPrime = lambda * (lambda - z);
       sm = lambda * invSigma;
@@ -135,25 +138,30 @@ function logLikelihoodAndDerivatives(rows, theta) {
       hms = (lambda + z * lambdaPrime) * invSigma;
       hss = z * (lambda + z * lambdaPrime);
     }
-    score[cell] += sm;
-    score[8] += ss;
-    information[cell][cell] += hmm;
-    information[cell][8] += hms;
-    information[8][cell] += hms;
-    information[8][8] += hss;
+    score[cell] += weight * sm;
+    score[8] += weight * ss;
+    information[cell][cell] += weight * hmm;
+    information[cell][8] += weight * hms;
+    information[8][cell] += weight * hms;
+    information[8][8] += weight * hss;
   }
   return { ll, score, information };
 }
 
-function fitCensoredAft(rows) {
+function fitCensoredAft(rows, weights = null) {
   const cellMeans = Array(8).fill(0);
   const cellCounts = Array(8).fill(0);
   const cellUncensored = Array(8).fill(0);
-  for (const row of rows) {
-    cellCounts[row.cell]++;
+  let totalWeight = 0;
+  for (let index = 0; index < rows.length; index++) {
+    const row = rows[index];
+    const weight = weights ? weights[index] : 1;
+    if (weight <= 0) continue;
+    totalWeight += weight;
+    cellCounts[row.cell] += weight;
     if (!row.censored) {
-      cellMeans[row.cell] += row.y;
-      cellUncensored[row.cell]++;
+      cellMeans[row.cell] += weight * row.y;
+      cellUncensored[row.cell] += weight;
     }
   }
   if (cellCounts.some(n => n === 0) || cellUncensored.some(n => n === 0)) return null;
@@ -162,9 +170,9 @@ function fitCensoredAft(rows) {
   let converged = false;
   let fit;
   for (let iter = 0; iter < 80; iter++) {
-    fit = logLikelihoodAndDerivatives(rows, theta);
+    fit = logLikelihoodAndDerivatives(rows, theta, weights);
     if (!fit) return null;
-    const n = rows.length;
+    const n = totalWeight;
     const scoreNorm = Math.max(...fit.score.map(Math.abs)) / n;
     if (scoreNorm < 2e-7) { converged = true; break; }
     let delta;
@@ -185,7 +193,7 @@ function fitCensoredAft(rows) {
     let accepted = false;
     for (let line = 0; line < 30; line++) {
       const candidate = theta.map((v, i) => v + scale * delta[i]);
-      const next = logLikelihoodAndDerivatives(rows, candidate);
+      const next = logLikelihoodAndDerivatives(rows, candidate, weights);
       if (next && next.ll >= fit.ll - 1e-10) {
         for (let j = 0; j < theta.length; j++) theta[j] = candidate[j];
         accepted = true;
@@ -199,7 +207,7 @@ function fitCensoredAft(rows) {
     }
     if (Math.max(...delta.map(x => Math.abs(x * scale))) < 1e-9) { converged = true; break; }
   }
-  fit = logLikelihoodAndDerivatives(rows, theta);
+  fit = logLikelihoodAndDerivatives(rows, theta, weights);
   if (!fit || !converged) return null;
   let informationInverse;
   try { informationInverse = invert(fit.information); } catch { return null; }
