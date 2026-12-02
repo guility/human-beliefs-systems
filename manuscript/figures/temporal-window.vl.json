@@ -1,0 +1,157 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Иллюстративная траектория аналитического порогового следствия модели; синтетический расчёт, не данные.",
+  "title": {
+    "text": "Доступность, активация и временное окно конфликта",
+    "subtitle": "Иллюстративные параметры; непрерывная траектория модели, не эмпирические данные"
+  },
+  "data": {
+    "sequence": {
+      "start": 0,
+      "stop": 8.01,
+      "step": 0.05,
+      "as": "t"
+    }
+  },
+  "vconcat": [
+    {
+      "width": 700,
+      "height": 70,
+      "transform": [
+        {"calculate": "0.8", "as": "p"}
+      ],
+      "mark": {"type": "line", "strokeWidth": 2.5, "color": "#15803d"},
+      "encoding": {
+        "x": {
+          "field": "t",
+          "type": "quantitative",
+          "scale": {"domain": [0, 8]},
+          "axis": {"labels": false, "ticks": false, "title": null, "grid": false}
+        },
+        "y": {
+          "field": "p",
+          "type": "quantitative",
+          "scale": {"domain": [0, 1]},
+          "axis": {"title": "Степень принятия p", "format": ".1f", "tickCount": 3}
+        }
+      }
+    },
+    {
+      "width": 700,
+      "height": 100,
+      "transform": [
+        {"calculate": "0.9 * exp(-0.10 * datum.t)", "as": "m_i"},
+        {"calculate": "0.9 * exp(-0.25 * datum.t)", "as": "m_j"},
+        {"fold": ["m_i", "m_j"], "as": ["узел", "m"]}
+      ],
+      "mark": {"type": "line", "strokeWidth": 2.5},
+      "encoding": {
+        "x": {
+          "field": "t",
+          "type": "quantitative",
+          "scale": {"domain": [0, 8]},
+          "axis": {"labels": false, "ticks": false, "title": null, "grid": false}
+        },
+        "y": {
+          "field": "m",
+          "type": "quantitative",
+          "scale": {"domain": [0, 1]},
+          "axis": {"title": "Доступность m", "format": ".1f", "tickCount": 3}
+        },
+        "color": {
+          "field": "узел",
+          "type": "nominal",
+          "scale": {"domain": ["m_i", "m_j"], "range": ["#2563eb", "#f97316"]},
+          "legend": {"title": null, "orient": "top", "direction": "horizontal"}
+        }
+      }
+    },
+    {
+      "width": 700,
+      "height": 120,
+      "transform": [
+        {"calculate": "0.9 * exp(-0.10 * datum.t)", "as": "m_i"},
+        {"calculate": "0.9 * exp(-0.25 * datum.t)", "as": "m_j"},
+        {"calculate": "1 / (1 + exp(-(0.4 + 2 * (2 * datum.m_i - 1))))", "as": "a_i"},
+        {"calculate": "1 / (1 + exp(-(0.4 + 2 * (2 * datum.m_j - 1))))", "as": "a_j"},
+        {"fold": ["a_i", "a_j"], "as": ["узел", "a"]}
+      ],
+      "layer": [
+        {
+          "mark": {"type": "line", "strokeWidth": 2.5},
+          "encoding": {
+            "x": {
+              "field": "t",
+              "type": "quantitative",
+              "scale": {"domain": [0, 8]},
+              "axis": {"labels": false, "ticks": false, "title": null, "grid": false}
+            },
+            "y": {
+              "field": "a",
+              "type": "quantitative",
+              "scale": {"domain": [0, 1]},
+              "axis": {"title": "Активация a", "format": ".1f", "tickCount": 3}
+            },
+            "color": {
+              "field": "узел",
+              "type": "nominal",
+              "scale": {"domain": ["a_i", "a_j"], "range": ["#2563eb", "#f97316"]},
+              "legend": {"title": null, "orient": "top", "direction": "horizontal"}
+            }
+          }
+        },
+        {
+          "data": {"values": [{"threshold": 0.6}]},
+          "mark": {"type": "rule", "color": "#475569", "strokeDash": [5, 4], "strokeWidth": 1.5},
+          "encoding": {
+            "y": {"field": "threshold", "type": "quantitative"}
+          }
+        }
+      ]
+    },
+    {
+      "width": 700,
+      "height": 60,
+      "transform": [
+        {"calculate": "0.9 * exp(-0.10 * datum.t)", "as": "m_i"},
+        {"calculate": "0.9 * exp(-0.25 * datum.t)", "as": "m_j"},
+        {"calculate": "1 / (1 + exp(-(0.4 + 2 * (2 * datum.m_i - 1))))", "as": "a_i"},
+        {"calculate": "1 / (1 + exp(-(0.4 + 2 * (2 * datum.m_j - 1))))", "as": "a_j"},
+        {"calculate": "datum.a_i >= 0.6 && datum.a_j >= 0.6 ? 1 : 0", "as": "Q"}
+      ],
+      "mark": {"type": "line", "interpolate": "step-after", "strokeWidth": 2.5, "color": "#7c3aed"},
+      "encoding": {
+        "x": {
+          "field": "t",
+          "type": "quantitative",
+          "scale": {"domain": [0, 8]},
+          "axis": {"title": "Время t (условные единицы)", "format": ".0f", "tickCount": 5, "grid": false}
+        },
+        "y": {
+          "field": "Q",
+          "type": "quantitative",
+          "scale": {"domain": [-0.05, 1.05]},
+          "axis": {
+            "title": "Шлюз Q",
+            "values": [0, 1],
+            "labelExpr": "datum.value === 1 ? 'открыт' : 'закрыт'",
+            "grid": false
+          }
+        }
+      }
+    }
+  ],
+  "resolve": {"scale": {"x": "shared", "color": "independent"}},
+  "config": {
+    "font": "Arial",
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "gridColor": "#e2e8f0",
+      "domainColor": "#64748b",
+      "tickColor": "#64748b"
+    },
+    "view": {"stroke": null},
+    "concat": {"spacing": 8}
+  }
+}
