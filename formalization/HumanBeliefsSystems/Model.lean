@@ -182,11 +182,22 @@ theorem action_set_conflict_requires_nonempty_disjoint_lists
   rcases h with ⟨⟨hLeft, hRight⟩, hDisjoint⟩
   exact ⟨hLeft, hRight, hDisjoint⟩
 
-def conflictGate (g : BeliefGraph) (x y : Belief) (threshold : Score)
-    (leftActions rightActions : List Nat) (decisionRequired : Bool) : Bool :=
+def conflictPotential (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) : Bool :=
   incompatible g x y &&
     activeAt threshold x && activeAt threshold y &&
-    actionSetsConflict leftActions rightActions && decisionRequired
+    actionSetsConflict leftActions rightActions
+
+def conflictGate (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) (decisionRequired : Bool) : Bool :=
+  conflictPotential g x y threshold leftActions rightActions && decisionRequired
+
+theorem conflict_gate_is_potential_and_required
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) (decisionRequired : Bool) :
+    conflictGate g x y threshold leftActions rightActions decisionRequired =
+      (conflictPotential g x y threshold leftActions rightActions && decisionRequired) := by
+  rfl
 
 theorem conflict_gate_true_requires_all_conditions
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
@@ -197,7 +208,7 @@ theorem conflict_gate_true_requires_all_conditions
       activeAt threshold y = true ∧
       actionSetsConflict leftActions rightActions = true ∧
       decisionRequired = true := by
-  simp [conflictGate] at h
+  simp [conflictGate, conflictPotential] at h
   rcases h with ⟨⟨⟨⟨hIncompatible, hXActive⟩, hYActive⟩, hActions⟩, hRequired⟩
   exact ⟨hIncompatible, hXActive, hYActive, hActions, hRequired⟩
 
@@ -213,19 +224,19 @@ theorem no_conflict_when_action_sets_are_not_disjoint
     (decisionRequired : Bool)
     (hOverlap : actionSetsDisjoint leftActions rightActions = false) :
     conflictGate g x y threshold leftActions rightActions decisionRequired = false := by
-  simp [conflictGate, actionSetsConflict, hOverlap]
+  simp [conflictGate, conflictPotential, actionSetsConflict, hOverlap]
 
 theorem no_conflict_when_left_action_set_is_empty
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (rightActions : List Nat) (decisionRequired : Bool) :
     conflictGate g x y threshold [] rightActions decisionRequired = false := by
-  simp [conflictGate, actionSetsConflict]
+  simp [conflictGate, conflictPotential, actionSetsConflict]
 
 theorem no_conflict_when_right_action_set_is_empty
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (leftActions : List Nat) (decisionRequired : Bool) :
     conflictGate g x y threshold leftActions [] decisionRequired = false := by
-  simp [conflictGate, actionSetsConflict]
+  simp [conflictGate, conflictPotential, actionSetsConflict]
 
 theorem common_action_implies_not_disjoint
     (left right : List Nat) (action : Nat)
@@ -279,7 +290,7 @@ theorem same_content_opposite_stances_fire_gate_when_choice_is_required (p : Nat
     conflictGate emptyBeliefGraph
       (exampleBelief 0 p .accept) (exampleBelief 1 p .reject)
       (scoreOf 50) [10] [20] true = true := by
-  simp [conflictGate, incompatible, emptyBeliefGraph, exampleBelief,
+  simp [conflictGate, conflictPotential, incompatible, emptyBeliefGraph, exampleBelief,
     scoreOf, activeAt, actionSetsConflict, actionSetsDisjoint]
 
 def exampleConflictGraph : BeliefGraph :=
@@ -287,6 +298,15 @@ def exampleConflictGraph : BeliefGraph :=
     inputNodes := [],
     associations := [],
     incompatibleContents := [(1, 2)] }
+
+theorem example_potential_without_required_choice :
+    conflictPotential exampleConflictGraph
+      (exampleBelief 0 1 .accept) (exampleBelief 1 2 .accept)
+      (scoreOf 50) [10] [20] = true ∧
+    conflictGate exampleConflictGraph
+      (exampleBelief 0 1 .accept) (exampleBelief 1 2 .accept)
+      (scoreOf 50) [10] [20] false = false := by
+  decide
 
 theorem example_conflict_gate_fires_when_choice_is_required :
     conflictGate exampleConflictGraph
