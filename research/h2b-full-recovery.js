@@ -5,6 +5,9 @@ const path = require("node:path");
 
 const REPS = Math.max(2, Number(process.argv[2] || 30));
 const SEED = 20261204;
+const DATA_SEED = SEED + 1;
+const LOOKUP_SEED = SEED + 2;
+const SENSITIVITY_SEED = SEED + 3;
 const ITEMS = 20;
 const Q_LEVELS = [0.2, 0.4, 0.6];
 const LCA_Q_GRID = [0.2, 0.3, 0.4, 0.5, 0.6];
@@ -47,22 +50,29 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const random = mulberry32(SEED);
-let spareNormal = null;
-function normal() {
-  if (spareNormal !== null) {
-    const value = spareNormal;
-    spareNormal = null;
-    return value;
-  }
-  let u = 0;
-  while (u === 0) u = random();
-  const v = random();
-  const radius = Math.sqrt(-2 * Math.log(u));
-  const angle = 2 * Math.PI * v;
-  spareNormal = radius * Math.sin(angle);
-  return radius * Math.cos(angle);
+const random = mulberry32(DATA_SEED);
+const lookupRandom = mulberry32(LOOKUP_SEED);
+const sensitivityRandom = mulberry32(SENSITIVITY_SEED);
+function normalGenerator(rng) {
+  let spare = null;
+  return function normal() {
+    if (spare !== null) {
+      const value = spare;
+      spare = null;
+      return value;
+    }
+    let u = 0;
+    while (u === 0) u = rng();
+    const v = rng();
+    const radius = Math.sqrt(-2 * Math.log(u));
+    const angle = 2 * Math.PI * v;
+    spare = radius * Math.sin(angle);
+    return radius * Math.cos(angle);
+  };
 }
+const normal = normalGenerator(random);
+const lookupNormal = normalGenerator(lookupRandom);
+const sensitivityNormal = normalGenerator(sensitivityRandom);
 function logistic(x) {
   if (x >= 0) return 1 / (1 + Math.exp(-x));
   const e = Math.exp(x);
@@ -216,7 +226,7 @@ function inputPair(row, latent = false) {
   const bias = latent ? row.biasTrue : (row.biasFit ?? row.bias);
   return [q1 + bias / 2, q2 - bias / 2];
 }
-function simulateLca(row, params, deadlineForSimulation = MAX_SIM_TIME, latent = false) {
+function simulateLca(row, params, deadlineForSimulation = MAX_SIM_TIME, latent = false, rng = random, drawNormal = normal) {
   const [i1, i2] = inputPair(row, latent);
   let x1 = params.start || 0;
   let x2 = params.start || 0;
@@ -225,10 +235,10 @@ function simulateLca(row, params, deadlineForSimulation = MAX_SIM_TIME, latent =
   for (let step = 1; step <= maxSteps; step++) {
     const old1 = x1;
     const old2 = x2;
-    x1 = Math.max(0, old1 + DT * (i1 - params.leak * old1 - params.inhibition * old2) + params.noise * sqrtDt * normal());
-    x2 = Math.max(0, old2 + DT * (i2 - params.leak * old2 - params.inhibition * old1) + params.noise * sqrtDt * normal());
+    x1 = Math.max(0, old1 + DT * (i1 - params.leak * old1 - params.inhibition * old2) + params.noise * sqrtDt * drawNormal());
+    x2 = Math.max(0, old2 + DT * (i2 - params.leak * old2 - params.inhibition * old1) + params.noise * sqrtDt * drawNormal());
     if (x1 >= params.threshold || x2 >= params.threshold) {
-      const choice = x1 === x2 ? (random() < 0.5 ? 1 : 0) : (x1 > x2 ? 1 : 0);
+      const choice = x1 === x2 ? (rng() < 0.5 ? 1 : 0) : (x1 > x2 ? 1 : 0);
       return { rt: params.nondecision + step * DT, choice, censoredAtMax: false };
     }
   }
@@ -270,8 +280,8 @@ function buildLcaCache() {
           const counts = [Array(RT_BINS).fill(0), Array(RT_BINS).fill(0)];
           let wins = 0, responded = 0, noResponse = 0, censoredAt4 = 0, censoredAt6 = 0;
           for (let j = 0; j < MC_PER_CELL; j++) {
-            const trial = simulateLca(fake, params);
-            const rt = trial.censoredAtMax ? MAX_SIM_TIME : trial.rt * Math.exp(RANDOM_EFFECT_SD * normal());
+            const trial = simulateLca(fake, params, MAX_SIM_TIME, false, lookupRandom, lookupNormal);
+            const rt = trial.censoredAtMax ? MAX_SIM_TIME : trial.rt * Math.exp(RANDOM_EFFECT_SD * lookupNormal());
             if (trial.censoredAtMax) noResponse++;
             if (trial.censoredAtMax || rt >= 4) censoredAt4++;
             if (trial.censoredAtMax || rt >= FIT_DEADLINE) {
@@ -657,7 +667,7 @@ function simulateLikelihoodSensitivity() {
   const fake = { q1: 0.4, q2: 0.4, bias: 0 };
   const params = { ...LCA_BASE, threshold: 0.65, noise: 0.35 };
   const samples = [];
-  for (let i = 0; i < referenceN; i++) samples.push(simulateLca(fake, params));
+  for (let i = 0; i < referenceN; i++) samples.push(simulateLca(fake, params, MAX_SIM_TIME, false, sensitivityRandom, sensitivityNormal));
   const results = [];
   for (const mc of [400, 500, 1000, 4000]) {
     for (const binWidth of [0.05, 0.1, 0.2]) {
@@ -677,6 +687,17 @@ function rateWithCI(rate, ci) {
 }
 function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, replications) {
   const designByName = new Map(designs.map(design => [design.name, design]));
+  const pooledRateText = (generator, model) => {
+    const rows = summary.filter(row => row.generator === generator);
+    const n = rows.reduce((sum, row) => sum + row.replications, 0);
+    const successes = rows.reduce((sum, row) => sum + row.winnerRate[model] * row.replications, 0);
+    return rateWithCI(successes / n, wilsonInterval(successes, n));
+  };
+  const lcaRows = summary.filter(row => row.generator === "lca");
+  const lcaN = lcaRows.reduce((sum, row) => sum + row.replications, 0);
+  const lcaJointCount = lcaRows.reduce((sum, row) => sum + row.lcaJointExactRate * row.replications, 0);
+  const lcaJointText = rateWithCI(lcaJointCount / lcaN, wilsonInterval(lcaJointCount, lcaN));
+  const largeLca = summary.find(row => row.design === "large_N320_T8" && row.generator === "lca");
   const lines = [
     "# H2b: nuisance-aware восстановление и стресс-тест различимости моделей",
     "",
@@ -689,7 +710,8 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "- Для LCA генераторы варьируют шесть параметров: threshold, noise, leak, lateral inhibition, начальную активность и среднее nondecision time. Candidate оценивает все шесть параметров по полной сетке из " + LCA_PARAMETER_GRID.length + " комбинаций только по тренировочному log-RT; выборы не входят в fitting.",
     "- Для регрессий генератор использует латентные значения; модели получают зашумлённые p, a, m, χ, bias, произведение p×a и возможный ошибочный gate label. Исправление измерений — plug-in posterior mean при известных SD и заданных генеративных priors, а не совместная оценка latent-variable модели. LCA использует 75 input cells: q1/q2 = 0.20–0.60 с шагом 0.10 и bias = −0.05, 0, 0.05.",
     "- Сравниваются gated-регрессия, вложенная no-gate абляция с теми же остальными covariates и двухальтернативная LCA. LCA оценивается по marginal log-RT, как и регрессии; holdout log-RT — единственный первичный критерий выбора модели. Вероятности выбора оцениваются отдельно как вторичная проверка (Brier score). 95% интервалы долей выбора — Wilson intervals.",
-    "- Lookup: " + cacheEntries + " input/parameter cells, " + MC_PER_CELL + " симуляций на ячейку (" + (cacheEntries * MC_PER_CELL).toLocaleString("en-US") + " траекторий), histogram width " + RT_LOG_BIN_WIDTH + "; seed " + SEED + ".",
+    "- Lookup: " + cacheEntries + " input/parameter cells, " + MC_PER_CELL + " симуляций на ячейку (" + (cacheEntries * MC_PER_CELL).toLocaleString("en-US") + " траекторий), histogram width " + RT_LOG_BIN_WIDTH + ".",
+    "- Раздельные воспроизводимые seed-потоки: datasets " + DATA_SEED + ", lookup " + LOOKUP_SEED + ", sensitivity diagnostic " + SENSITIVITY_SEED + ". Изменение MC_PER_CELL не меняет синтетические наборы данных.",
     "",
     "## Матрица ошибок по сценариям",
     "",
@@ -769,11 +791,11 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "",
     "## Рекомендация для следующего этапа",
     "",
-    "Не использовать текущую трёхмодельную классификацию как подтверждающий критерий H2b и не считать увеличение N достаточным решением: в проверенной ячейке N=320/T=8 LCA выбрана лишь в 43.3% её собственных генераций. Сначала провести пилот независимых измерений p, a, m, χ и предвыборного bias, оценить согласие слепого кодирования шлюза/action sets, затем повторить recovery с эмпирически калиброванными SD, большим Monte Carlo-бюджетом и интервалами разности held-out scores. Для будущего go/no-go анализа заранее зафиксировать, например, верхнюю допустимую частоту ложного выбора gated-модели при no-gate в 5% и минимальную правильную классификацию каждого генератора в 80%; это предлагаемые проектные пороги, а не вывод из текущих данных. Если они не выполняются после упрощения nuisance-структуры, H2b следует переформулировать как прямой тест заранее заданного эффекта шлюза, а процессную классификацию оставить исследовательской.",
+    "Не использовать текущую трёхмодельную классификацию как подтверждающий критерий H2b: pooled forced-winner частота выбора gated-модели при no-gate составляет " + pooledRateText("noGate", "gated") + ", а распознавание LCA при LCA-генераторе — " + pooledRateText("lca", "lca") + ". В сценарии N=320/T=8 последнее составляет " + rateWithCI(largeLca.winnerRate.lca, largeLca.winnerCI.lca) + "; точечная оценка ниже предлагаемого порога 80%, хотя Wilson interval его пересекает. Сначала провести пилот независимых измерений p, a, m, χ и предвыборного bias, оценить согласие слепого кодирования шлюза/action sets, затем повторить recovery с эмпирически калиброванными SD, раздельными seed для каждой lookup-ячейки и интервалами разности held-out scores. Для будущего go/no-go анализа заранее зафиксировать, например, верхнюю допустимую частоту ложного выбора gated-модели при no-gate в 5% и правильную классификацию каждого генератора не ниже 80%; это предлагаемые проектные пороги, а не вывод из текущих данных. Если они не выполняются после упрощения nuisance-структуры, H2b следует переформулировать как прямой тест заранее заданного эффекта шлюза, а процессную классификацию оставить исследовательской.",
     "",
     "## Вывод для проекта",
     "",
-    "При 2,250 наборах полная gated-модель выбрана в 99.6% данных gated-генератора, но также в 39.9% данных no-gate-генератора; LCA выбрана лишь в 45.1% LCA-генераторов. Все шесть LCA-параметров одновременно восстановлены точно в 20.5% LCA-наборов, хотя порог и шум по отдельности восстанавливаются заметно лучше. Это показывает, что сама процедура выбора по held-out log-RT пока не различает генераторы с требуемой надёжностью. Итог остаётся синтетическим и благоприятным по измерительной модели; до подтверждающего H2b необходимы пилотная калибровка измерений, улучшение идентифицируемости параметров и заранее заданное правило неопределённости/выбора модели."
+    "Парное сравнение MC=400 и MC=4000 на одинаковых данных приведено в [отдельном отчёте](h2b-paired-mc-comparison.md); все заранее выбранные поля и regression scores совпали. В матрице выше pooled forced-winner результаты составили: gated при gated-генераторе " + pooledRateText("gated", "gated") + ", gated при no-gate " + pooledRateText("noGate", "gated") + ", LCA при LCA " + pooledRateText("lca", "lca") + ". Все шесть LCA-параметров одновременно восстановлены точно в " + lcaJointText + ". Вместе с чувствительностью к Monte Carlo lookup и благоприятной plug-in коррекцией измерений это означает, что H2b пока не готова к подтверждающему выбору модели; нужны пилотная калибровка, повторная проверка likelihood и заранее заданный учёт неопределённости score. Все результаты синтетические и не подтверждают психологическую гипотезу."
   );
   return lines.join("\n") + "\n";
 }
@@ -813,7 +835,9 @@ function main() {
   }
   const summary = summarize(results);
   const payload = {
-    seed: SEED, replicationsPerGeneratorDesign: REPS, cacheEntries: cache.size,
+    seed: SEED, dataSeed: DATA_SEED, lookupSeed: LOOKUP_SEED,
+    sensitivitySeed: SENSITIVITY_SEED,
+    replicationsPerGeneratorDesign: REPS, cacheEntries: cache.size,
     lcaBaseline: LCA_BASE, lcaParameterGrid: LCA_PARAMETER_GRID,
     qGrid: LCA_Q_GRID, biasGrid: LCA_BIAS_GRID, mcPerCell: MC_PER_CELL,
     gateEffectGrid: GATE_EFFECTS, designs, likelihoodSensitivity, summary, raw: results
