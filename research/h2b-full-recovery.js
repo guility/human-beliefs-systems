@@ -259,6 +259,14 @@ function rtNormalizer(prediction, deadline) {
   for (let bin = 0; bin <= maxBin; bin++) total += prediction.rtProb[bin];
   return Math.max(1e-12, total);
 }
+function jointNormalizer(prediction, deadline) {
+  const maxBin = rtBinIndex(Math.log(deadline));
+  let total = 0;
+  for (let bin = 0; bin <= maxBin; bin++) {
+    total += prediction.jointProb[0][bin] + prediction.jointProb[1][bin];
+  }
+  return Math.max(1e-12, total);
+}
 function paramsKey(params) { return LCA_PARAMETER_NAMES.map(name => params[name]).join("|"); }
 function cacheKey(row, params) {
   return [qIndex(row.q1Fit ?? row.q1), qIndex(row.q2Fit ?? row.q2),
@@ -355,6 +363,41 @@ function fitLca(rows, cache) {
   }
   return best;
 }
+function fitLcaJoint(rows, cache) {
+  const cells = new Map();
+  for (const row of rows) {
+    if (row.missing) continue;
+    const key = cacheKey(row, { threshold: 0.55, noise: 0.25, leak: 0.35, inhibition: 0.1, start: 0, nondecision: 0.1 }).split("|").slice(0, 3).join("|");
+    if (!cells.has(key)) cells.set(key, { q1: row.q1Fit ?? row.q1, q2: row.q2Fit ?? row.q2,
+      bias: row.biasFit ?? row.bias, deadline: row.deadline, jointBins: [Array(RT_BINS).fill(0), Array(RT_BINS).fill(0)], censored4: 0, censored6: 0 });
+    const cell = cells.get(key);
+    if (row.censored) {
+      if (row.deadline <= 4) cell.censored4++;
+      else cell.censored6++;
+    } else cell.jointBins[row.choice][rtBinIndex(row.y)]++;
+  }
+  let best = null;
+  for (const params of LCA_PARAMETER_GRID) {
+    let score = 0, count = 0;
+    for (const [key, cell] of cells) {
+      const prediction = cache.get(key + "|" + paramsKey(params));
+      const censoredProbability = cell.deadline <= 4 ? prediction.pCensoredAt4 : prediction.pCensoredAt6;
+      const responseProbability = Math.max(1e-12, 1 - censoredProbability);
+      const normalizer = jointNormalizer(prediction, cell.deadline);
+      for (let choice = 0; choice <= 1; choice++) for (let bin = 0; bin < RT_BINS; bin++) {
+        const n = cell.jointBins[choice][bin];
+        if (!n) continue;
+        score += n * (Math.log(responseProbability)
+          + Math.log(Math.max(1e-12, prediction.jointProb[choice][bin] / normalizer)));
+        count += n;
+      }
+      if (cell.censored4) { score += cell.censored4 * Math.log(prediction.pCensoredAt4); count += cell.censored4; }
+      if (cell.censored6) { score += cell.censored6 * Math.log(prediction.pCensoredAt6); count += cell.censored6; }
+    }
+    if (!best || score > best.score) best = { ...params, params, score, count };
+  }
+  return best;
+}
 function fitChoiceLogit(rows) {
   const use = rows.filter(r => !r.missing && !r.censored && r.choice !== null);
   let a = 0;
@@ -399,6 +442,38 @@ function meanHeldoutLcaScore(rows, cache, params) {
       const censoredProbability = row.deadline <= 4 ? prediction.pCensoredAt4 : prediction.pCensoredAt6;
       score += Math.log(Math.max(1e-12, 1 - censoredProbability))
         + Math.log(prediction.rtProb[rtBinIndex(row.y)] / rtNormalizer(prediction, row.deadline) / RT_LOG_BIN_WIDTH);
+    }
+    n++;
+  }
+  return score / Math.max(1, n);
+}
+function meanHeldoutJointScore(rows, predictor, predictChoice) {
+  let score = 0, n = 0;
+  for (const row of rows) {
+    if (row.missing) continue;
+    const pred = predictor(row);
+    if (row.censored) score += logNormalSurvival(Math.log(row.deadline), pred.mean, pred.sd);
+    else {
+      const p1 = Math.max(1e-12, Math.min(1 - 1e-12, predictChoice(row)));
+      score += logNormalDensity(row.y, pred.mean, pred.sd)
+        + Math.log(row.choice === 1 ? p1 : 1 - p1);
+    }
+    n++;
+  }
+  return score / Math.max(1, n);
+}
+function meanHeldoutLcaJointScore(rows, cache, params) {
+  let score = 0, n = 0;
+  for (const row of rows) {
+    if (row.missing) continue;
+    const prediction = getLcaPrediction(cache, row, params);
+    if (row.censored) score += Math.log(row.deadline <= 4 ? prediction.pCensoredAt4 : prediction.pCensoredAt6);
+    else {
+      const censoredProbability = row.deadline <= 4 ? prediction.pCensoredAt4 : prediction.pCensoredAt6;
+      const normalizer = jointNormalizer(prediction, row.deadline);
+      const binProbability = prediction.jointProb[row.choice][rtBinIndex(row.y)] / normalizer;
+      score += Math.log(Math.max(1e-12, 1 - censoredProbability))
+        + Math.log(Math.max(1e-12, binProbability / RT_LOG_BIN_WIDTH));
     }
     n++;
   }
@@ -531,6 +606,7 @@ function runOne(design, designIndex, generator, rep, cache) {
   const noGate = fitOls(train, false);
   const choiceFit = fitChoiceLogit(train);
   const lca = fitLca(train, cache);
+  const jointLca = fitLcaJoint(train, cache);
   const scores = {
     gated: meanHeldoutScore(test, row => predictOls(row, full, true)),
     noGate: meanHeldoutScore(test, row => predictOls(row, noGate, false)),
@@ -542,8 +618,14 @@ function runOne(design, designIndex, generator, rep, cache) {
     const [i1, i2] = inputPair(row);
     return logistic(choiceFit.intercept + choiceFit.slope * (i1 - i2));
   };
+  const jointScores = {
+    gated: meanHeldoutJointScore(test, row => predictOls(row, full, true), logisticChoice),
+    noGate: meanHeldoutJointScore(test, row => predictOls(row, noGate, false), logisticChoice),
+    lca: meanHeldoutLcaJointScore(test, cache, jointLca.params)
+  };
+  const jointWinner = Object.entries(jointScores).sort((a, b) => b[1] - a[1])[0][0];
   return {
-    generator, design: design.name, winner, scores,
+    generator, design: design.name, winner, scores, jointWinner, jointScores,
     gateTruth: gateEffect, gateEstimate: full.beta[1],
     trueLcaThreshold: trueLca.threshold, trueLcaNoise: trueLca.noise,
     trueLcaLeak: trueLca.leak, trueLcaInhibition: trueLca.inhibition,
@@ -554,6 +636,7 @@ function runOne(design, designIndex, generator, rep, cache) {
     lcaLeakHat: lca.leak, lcaInhibitionHat: lca.inhibition,
     lcaStartHat: lca.start, lcaNondecisionHat: lca.nondecision,
     trueLca: { ...trueLca }, lcaParamsHat: { ...lca.params },
+    lcaJointParamsHat: { ...jointLca.params },
     lcaChoiceBrier: brier(test, lcaChoice),
     logisticChoiceBrier: brier(test, logisticChoice),
     observed: rows.filter(r => !r.missing).length,
@@ -611,12 +694,18 @@ function summarize(results) {
     const [design, generator] = key.split("|");
     const winners = { gated: 0, noGate: 0, lca: 0 };
     const scores = { gated: [], noGate: [], lca: [] };
-    let gateMean = 0, jointExact = 0;
+    const jointWinners = { gated: 0, noGate: 0, lca: 0 };
+    const jointScores = { gated: [], noGate: [], lca: [] };
+    let gateMean = 0, jointExact = 0, jointFitExact = 0;
     const parameterRecovery = Object.fromEntries(LCA_PARAMETER_NAMES.map(name => [name, { exact: 0, absoluteError: 0 }]));
     let lcaBrier = 0, logitBrier = 0, observed = 0, censored = 0;
     for (const r of rows) {
       winners[r.winner]++;
       for (const model of Object.keys(scores)) scores[model].push(r.scores[model]);
+      if (r.jointWinner && r.jointScores) {
+        jointWinners[r.jointWinner]++;
+        for (const model of Object.keys(jointScores)) jointScores[model].push(r.jointScores[model]);
+      }
       gateMean += r.gateEstimate;
       if (generator === "lca") {
         let allExact = true;
@@ -627,6 +716,7 @@ function summarize(results) {
           allExact = allExact && exact;
         }
         jointExact += allExact ? 1 : 0;
+        if (r.lcaJointParamsHat && LCA_PARAMETER_NAMES.every(name => r.lcaJointParamsHat[name] === r.trueLca[name])) jointFitExact++;
       }
       lcaBrier += r.lcaChoiceBrier;
       logitBrier += r.logisticChoiceBrier;
@@ -639,6 +729,12 @@ function summarize(results) {
       winnerRate: Object.fromEntries(Object.entries(winners).map(([k, v]) => [k, v / rows.length])),
       winnerCI: Object.fromEntries(Object.entries(winners).map(([k, v]) => [k, wilsonInterval(v, rows.length)])),
       heldoutLogScore: Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, avg(v)])),
+      jointWinnerRate: rows.every(r => r.jointWinner && r.jointScores)
+        ? Object.fromEntries(Object.entries(jointWinners).map(([k, v]) => [k, v / rows.length])) : null,
+      jointWinnerCI: rows.every(r => r.jointWinner && r.jointScores)
+        ? Object.fromEntries(Object.entries(jointWinners).map(([k, v]) => [k, wilsonInterval(v, rows.length)])) : null,
+      jointHeldoutLogScore: rows.every(r => r.jointWinner && r.jointScores)
+        ? Object.fromEntries(Object.entries(jointScores).map(([k, v]) => [k, avg(v)])) : null,
       meanGateEstimate: gateMean / rows.length,
       meanGateTruth: avg(rows.map(r => r.gateTruth)),
       meanGateBias: avg(rows.map(r => r.gateEstimate - r.gateTruth)),
@@ -649,6 +745,10 @@ function summarize(results) {
       }])) : null,
       lcaJointExactRate: generator === "lca" ? jointExact / rows.length : null,
       lcaJointExactCI: generator === "lca" ? wilsonInterval(jointExact, rows.length) : null,
+      lcaJointFitAllExactRate: generator === "lca" && rows.every(r => r.lcaJointParamsHat)
+        ? jointFitExact / rows.length : null,
+      lcaJointFitAllExactCI: generator === "lca" && rows.every(r => r.lcaJointParamsHat)
+        ? wilsonInterval(jointFitExact, rows.length) : null,
       lcaChoiceBrier: lcaBrier / rows.length,
       logisticChoiceBrier: logitBrier / rows.length,
       censorRate: censored / Math.max(1, observed)
@@ -694,22 +794,33 @@ function rateWithCI(rate, ci) {
 }
 function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, replications) {
   const designByName = new Map(designs.map(design => [design.name, design]));
+  const hasJointScores = summary.every(row => row.jointWinnerRate && row.jointHeldoutLogScore);
+  const hasJointLcaFitRecovery = summary.some(row => row.generator === "lca" && row.lcaJointFitAllExactRate !== null);
   const pooledRateText = (generator, model) => {
     const rows = summary.filter(row => row.generator === generator);
     const n = rows.reduce((sum, row) => sum + row.replications, 0);
     const successes = rows.reduce((sum, row) => sum + row.winnerRate[model] * row.replications, 0);
     return rateWithCI(successes / n, wilsonInterval(successes, n));
   };
+  const pooledJointRateText = (generator, model) => {
+    const rows = summary.filter(row => row.generator === generator);
+    const n = rows.reduce((sum, row) => sum + row.replications, 0);
+    const successes = rows.reduce((sum, row) => sum + row.jointWinnerRate[model] * row.replications, 0);
+    return rateWithCI(successes / n, wilsonInterval(successes, n));
+  };
   const lcaRows = summary.filter(row => row.generator === "lca");
   const lcaN = lcaRows.reduce((sum, row) => sum + row.replications, 0);
   const lcaJointCount = lcaRows.reduce((sum, row) => sum + row.lcaJointExactRate * row.replications, 0);
   const lcaJointText = rateWithCI(lcaJointCount / lcaN, wilsonInterval(lcaJointCount, lcaN));
+  const lcaJointFitCount = lcaRows.reduce((sum, row) => sum + (row.lcaJointFitAllExactRate || 0) * row.replications, 0);
+  const lcaJointFitText = hasJointLcaFitRecovery
+    ? rateWithCI(lcaJointFitCount / lcaN, wilsonInterval(lcaJointFitCount, lcaN)) : null;
   const largeLca = summary.find(row => row.design === "large_N320_T8" && row.generator === "lca");
   const largeLcaTargetText = largeLca.winnerRate.lca >= 0.8
     ? "точечная оценка достигает предлагаемого порога 80%"
     : "точечная оценка ниже предлагаемого порога 80%";
   const lines = [
-    "# H2b: nuisance-aware восстановление бинарного индикатора шлюза",
+    "# H2b: восстановление бинарного индикатора шлюза",
     "",
     "Все результаты синтетические. Они проверяют вычислительную идентифицируемость при заданных генераторах, но не подтверждают психологическую гипотезу.",
     "Ограничение конструкта: conflictTrue задаётся генератором как готовая бинарная метка и независимо от неё добавляется к log-RT как gateEffect × conflictTrue. Метка не вычисляется из логической несовместимости, коактивации, множеств действий или требования выбора; ошибки gate-label моделируются отдельным переворотом этой метки. Recovery относится к упрощённому бинарному индикатору, а не к восстановлению полной четырёхусловной конъюнкции.",
@@ -718,15 +829,17 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "",
     "- " + designs.length + " сценариев; " + replications + " повторов на сценарий и генератор; всего " + (designs.length * replications * 3) + " наборов данных.",
     "- Сценарии включают ошибку кодирования шлюза 0–20%, шум измерений p/a/m/χ и уклона выбора SD 0–0.10, их совместные уровни, 10/20/40 пар содержаний, N = 80/160/320, 2/4/8 повторов на ячейку, 0/5/10% MCAR, дедлайны 4/6 s и пять схем holdout.",
-    "- Для LCA генераторы варьируют шесть параметров: threshold, noise, leak, lateral inhibition, начальную активность и среднее nondecision time. Candidate оценивает все шесть параметров по полной сетке из " + LCA_PARAMETER_GRID.length + " комбинаций только по тренировочному log-RT; выборы не входят в fitting.",
+    "- Для LCA генераторы варьируют шесть параметров: threshold, noise, leak, lateral inhibition, начальную активность и среднее nondecision time. Кандидат оценивает их по сетке из " + LCA_PARAMETER_GRID.length + " комбинаций: отдельно по RT-only и по joint training likelihood выбора × RT.",
     "- Для регрессий генератор использует латентные значения; модели получают зашумлённые p, a, m, χ, bias, произведение p×a и возможный ошибочный gate label. Исправление измерений — plug-in posterior mean при известных SD и заданных генеративных priors, а не совместная оценка latent-variable модели. LCA использует 75 input cells: q1/q2 = 0.20–0.60 с шагом 0.10 и bias = −0.05, 0, 0.05.",
-    "- Сравниваются gated-регрессия, вложенная no-gate абляция с теми же остальными covariates и двухальтернативная LCA. LCA оценивается по marginal log-RT, как и регрессии; holdout log-RT — единственный первичный критерий выбора модели. Вероятности выбора оцениваются отдельно как вторичная проверка (Brier score). 95% интервалы долей выбора — Wilson intervals.",
+    "- Сравниваются gated-регрессия, вложенная no-gate абляция и двухальтернативная LCA. RT-only рейтинг сохранён как прежний baseline. Дополнительный joint score складывает censored lognormal RT score с логарифмической вероятностью бинарного выбора; для двух регрессий выбор задаёт общая отдельная логистическая модель. Это предполагает условную независимость выбора и RT при заданных предикторах. Для LCA joint likelihood одновременно использует choice × RT histogram и цензурирование. Joint рейтинг — исследовательская диагностика, не подтверждающий тест H2b; первичный исход H2b остаётся log(T). Brier выбора приводится отдельно. 95% интервалы долей выбора — Wilson intervals.",
     "- Lookup: " + cacheEntries + " input/parameter cells, " + MC_PER_CELL + " симуляций на ячейку (" + (cacheEntries * MC_PER_CELL).toLocaleString("en-US") + " траекторий), histogram width " + RT_LOG_BIN_WIDTH + ".",
     "- Раздельные воспроизводимые seed-потоки: datasets " + DATA_SEED + ", master lookup seed " + LOOKUP_SEED + " (отдельный детерминированный поток на каждую ячейку в фиксированном порядке сетки), sensitivity diagnostic " + SENSITIVITY_SEED + ". MC=400 использует префикс траекторий MC=4000 внутри каждой ячейки; изменение MC_PER_CELL не меняет синтетические наборы данных.",
     "",
     "## Матрица ошибок по сценариям",
     "",
-    "| Сценарий | Генератор | N | Пар | Повторы/ячейку | Err gate | SD измерения | Holdout | Выбран gated | Выбран no-gate | Выбрана LCA | RT log score G/N/L | δ смещение | Joint LCA exact | Brier LCA/logit | Censor |",
+    "## RT-only восстановление (сохранённый baseline)",
+    "",
+    "| Сценарий | Генератор | N | Пар | Повторы/ячейку | Err gate | SD измерения | Holdout | Выбран gated | Выбран no-gate | Выбрана LCA | RT log score G/N/L | δ смещение | RT-fit LCA exact | Brier LCA/logit | Censor |",
     "|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|"
   ];
   for (const r of summary) {
@@ -742,9 +855,27 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
       + " | " + r.lcaChoiceBrier.toFixed(3) + "/" + r.logisticChoiceBrier.toFixed(3)
       + " | " + percent(r.censorRate) + " |");
   }
+  if (hasJointScores) {
+    lines.push(
+      "",
+      "## Совместный прогноз выбора и времени (исследовательский)",
+      "",
+      "Регрессионные кандидаты используют RT-модель из RT-only fit и один общий choice-logit, оценённый по тренировочным ответам. Поскольку логистическая компонента идентична для gated и no-gate, она сокращается в их разности joint scores: выборка выбора не добавляет различающей информации для шлюза, и относительная разность остаётся RT-only. LCA оценивается по совместным выбору и бину log-RT. Сравнение зависит от факторизации регрессионных likelihood и не является единственным нейтральным сравнением процессов.",
+      "",
+      "| Сценарий | Генератор | Выбран gated | Выбран no-gate | Выбрана LCA | Joint log score G/N/L |",
+      "|---|---|---:|---:|---:|---:|"
+    );
+    for (const r of summary) {
+      lines.push("| " + r.design + " | " + r.generator
+        + " | " + rateWithCI(r.jointWinnerRate.gated, r.jointWinnerCI.gated)
+        + " | " + rateWithCI(r.jointWinnerRate.noGate, r.jointWinnerCI.noGate)
+        + " | " + rateWithCI(r.jointWinnerRate.lca, r.jointWinnerCI.lca)
+        + " | " + r.jointHeldoutLogScore.gated.toFixed(3) + "/" + r.jointHeldoutLogScore.noGate.toFixed(3) + "/" + r.jointHeldoutLogScore.lca.toFixed(3) + " |");
+    }
+  }
   lines.push(
     "",
-    "## Pooled confusion matrix",
+    "## RT-only pooled confusion matrix",
     "",
     "Доли объединяют сценарии с равным числом повторов; Wilson intervals здесь описывают только повторную случайность при выбранном наборе сценариев, а не неопределённость переноса на реальные данные.",
     "",
@@ -760,21 +891,44 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
       + rateWithCI(pooled("noGate") / total, wilsonInterval(pooled("noGate"), total)) + " | "
       + rateWithCI(pooled("lca") / total, wilsonInterval(pooled("lca"), total)) + " |");
   }
+  if (hasJointScores) {
+    lines.push(
+      "",
+      "## Joint pooled confusion matrix",
+      "",
+      "Агрегированные доли выбора модели по joint heldout score; интервалы охватывают только повторы внутри заданного набора генеративных сценариев.",
+      "",
+      "| Истинный генератор | gated | no-gate | LCA |",
+      "|---|---:|---:|---:|"
+    );
+    for (const generator of ["gated", "noGate", "lca"]) {
+      const rows = summary.filter(row => row.generator === generator);
+      const total = rows.reduce((sum, row) => sum + row.replications, 0);
+      const pooled = model => rows.reduce((sum, row) => sum + row.jointWinnerRate[model] * row.replications, 0);
+      lines.push("| " + generator + " | "
+        + rateWithCI(pooled("gated") / total, wilsonInterval(pooled("gated"), total)) + " | "
+        + rateWithCI(pooled("noGate") / total, wilsonInterval(pooled("noGate"), total)) + " | "
+        + rateWithCI(pooled("lca") / total, wilsonInterval(pooled("lca"), total)) + " |");
+    }
+  }
   lines.push(
     "",
     "## Восстановление параметров LCA",
     "",
-    "Показано точное восстановление grid-значений и MAE каждого из шести параметров, а также доля наборов, где вся шестёрка восстановлена точно. Fit использует только первичный RT likelihood; для exact rates приведены 95% интервалы Wilson по синтетическим повторам.",
+    "Показано точное восстановление grid-значений и MAE каждого из шести параметров для RT-fit, а также доля наборов, где вся шестёрка восстановлена точно. Отдельный joint-fit оценивает параметры по choice × RT likelihood; интервалы Wilson отражают только синтетические повторы.",
     "",
-    "| Сценарий | Порог | Шум | Leak | Inhibition | Start | Nondecision | Все 6 exact |",
+    "| Сценарий | Порог | Шум | Leak | Inhibition | Start | Nondecision | Все 6 RT-fit exact |"
+      + (hasJointLcaFitRecovery ? " Все 6 joint-fit exact |" : ""),
     "|---|---:|---:|---:|---:|---:|---:|---:|"
+      + (hasJointLcaFitRecovery ? "---:|" : "")
   );
   for (const r of summary.filter(row => row.generator === "lca")) {
     const cell = name => rateWithCI(r.lcaParameterRecovery[name].exactRate, r.lcaParameterRecovery[name].exactCI)
       + " / " + r.lcaParameterRecovery[name].mae.toFixed(3);
     lines.push("| " + r.design + " | " + cell("threshold") + " | " + cell("noise") + " | " + cell("leak")
       + " | " + cell("inhibition") + " | " + cell("start") + " | " + cell("nondecision")
-      + " | " + rateWithCI(r.lcaJointExactRate, r.lcaJointExactCI) + " |");
+      + " | " + rateWithCI(r.lcaJointExactRate, r.lcaJointExactCI)
+      + (hasJointLcaFitRecovery ? " | " + rateWithCI(r.lcaJointFitAllExactRate, r.lcaJointFitAllExactCI) : "") + " |");
   }
   lines.push(
     "",
@@ -806,8 +960,20 @@ function renderReport(summary, designs, cacheEntries, likelihoodSensitivity, rep
     "",
     "## Вывод для проекта",
     "",
-    "Вложенное сравнение MC=400 и MC=4000 на одинаковых данных приведено в [отдельном отчёте](h2b-nested-mc-comparison.md); поля данных и regression scores совпали, а MC=400 использует первые 400 draws каждой MC=4000 lookup-ячейки. В матрице выше pooled forced-winner результаты составили для бинарного gate-indicator: gated при gated-генераторе " + pooledRateText("gated", "gated") + ", gated при no-gate " + pooledRateText("noGate", "gated") + ", LCA при LCA " + pooledRateText("lca", "lca") + ". Все шесть LCA-параметров одновременно восстановлены точно в " + lcaJointText + ". Даже если высокая lookup-точность улучшает восстановление LCA, ложный выбор gated-модели при no-gate превышает предложенный 5%-й предел; процессную классификацию пока нельзя заявлять как подтверждающий тест. Требуются пилотная калибровка, оценка score-неопределённости на уровне отдельных наборов и предзарегистрированные критерии. Эти результаты не проверяют восстановление бинарного индикатора из четырёх условий шлюза и не подтверждают психологическую гипотезу."
+    "Вложенное сравнение MC=400 и MC=4000 на одинаковых данных приведено в [отдельном отчёте](h2b-nested-mc-comparison.md); поля данных и regression scores совпали, а MC=400 использует первые 400 draws каждой MC=4000 lookup-ячейки. В матрице выше pooled forced-winner результаты составили для бинарного gate-indicator: gated при gated-генераторе " + pooledRateText("gated", "gated") + ", gated при no-gate " + pooledRateText("noGate", "gated") + ", LCA при LCA " + pooledRateText("lca", "lca") + ". RT-fit одновременно восстановил все шесть LCA-параметров точно в " + lcaJointText + ". Даже если высокая lookup-точность улучшает восстановление LCA, ложный выбор gated-модели при no-gate превышает предложенный 5%-й предел; процессную классификацию пока нельзя заявлять как подтверждающий тест. Требуются пилотная калибровка, оценка score-неопределённости на уровне отдельных наборов и предзарегистрированные критерии. Эти результаты не проверяют восстановление бинарного индикатора из четырёх условий шлюза и не подтверждают психологическую гипотезу."
   );
+  if (hasJointLcaFitRecovery) {
+    lines.push("Joint-fit одновременно восстановил все шесть LCA-параметров точно в " + lcaJointFitText + ".");
+  }
+  if (hasJointScores) {
+    lines.push(
+      "",
+      "Совместный диагностический score выбирал gated-кандидат при gated-генераторе в " + pooledJointRateText("gated", "gated")
+        + " и при no-gate генераторе в " + pooledJointRateText("noGate", "gated")
+        + "; LCA правильно выбиралась при LCA-генераторе в " + pooledJointRateText("lca", "lca")
+        + ". Это принудительная классификация, чувствительная к общей логистической choice-модели и факторизации likelihood; она не служит подтверждением психологического механизма."
+    );
+  }
   return lines.join("\n") + "\n";
 }
 function trueLogRtMean(row, generator, gateEffect) {
