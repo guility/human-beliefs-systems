@@ -180,7 +180,18 @@ a_i(t)=\sigma\!\left(\eta_i+\beta_m\left(2m_{i,0}e^{-\lambda_{A,i}t}-1\right)\ri
 \qquad m_{i,0}>0,\quad \lambda_{A,i}>0.
 \]
 
-При пороге активации \(0<\theta<1\) условие \(a_i(t)\geq\theta\) эквивалентно \(m_{i,0}e^{-\lambda_{A,i}t}\geq m_i^*\). Здесь \(\operatorname{logit}(\theta)=\ln(\theta/(1-\theta))\), а критическая доступность равна
+При пороге активации \(0<\theta<1\) монотонность сигмоиды и \(\beta_m>0\) дают:
+
+\[
+a_i(t)\geq\theta
+\iff
+\eta_i+\beta_m\left(2m_{i,0}e^{-\lambda_{A,i}t}-1\right)\geq\operatorname{logit}(\theta)
+\iff
+m_{i,0}e^{-\lambda_{A,i}t}\geq
+\frac{\operatorname{logit}(\theta)-\eta_i+\beta_m}{2\beta_m}.
+\]
+
+Здесь \(\operatorname{logit}(\theta)=\ln(\theta/(1-\theta))\), а критическая доступность равна
 
 \[
 m_i^*=\frac{\operatorname{logit}(\theta)-\eta_i+\beta_m}{2\beta_m}.
