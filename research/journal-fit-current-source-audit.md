@@ -8,7 +8,7 @@ The current file is `manuscript/dynamic-belief-graph-ru.md` (front matter: Russi
 
 ## Verified journal facts
 
-The current Russian abstract contains 239 whitespace-delimited tokens excluding the abstract heading and keyword line (refreshed 2026-12-03); the manuscript has six keywords and no heading deeper than level 3. Those counts fall within the abstract and keyword ranges checked for JMP and Computational Brain & Behavior, but publisher word-count/rendering rules may differ. The source remains Markdown; journal-ready source files and JMP highlights are not prepared.
+The current Russian abstract contains 168 whitespace-delimited tokens excluding the abstract heading and keyword line (refreshed 2026-12-03); the manuscript has six keywords and no heading deeper than level 3. Those counts fall within the abstract and keyword ranges checked for JMP and Computational Brain & Behavior, but publisher word-count/rendering rules may differ. The source remains Markdown; journal-ready source files and JMP highlights are not prepared.
 
 Quartile status is base-dependent. The separate [cross-base audit](journal-quartile-bases-audit.md) reports Scopus CiteScore 2025 as Q2 for JMP in both listed categories and for Computational Brain & Behavior in both psychology categories; Open Mind is Q1 only in Linguistics and Language, and Q3 in the listed cognitive/neuropsychology categories. The SJR 2025 categories below differ. Public JCR category/quartile values were not verified, so none are inferred from MJL coverage.
 
