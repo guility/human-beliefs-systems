@@ -8,6 +8,8 @@ The current file is `manuscript/dynamic-belief-graph-ru.md` (front matter: Russi
 
 ## Verified journal facts
 
+The current Russian abstract contains 224 whitespace-delimited tokens excluding its heading; the manuscript has six keywords and no heading deeper than level 3. Those counts fall within the abstract and keyword ranges checked for JMP and Computational Brain & Behavior, but publisher word-count/rendering rules may differ. The source remains Markdown; journal-ready source files and JMP highlights are not prepared.
+
 | Journal | Official scope and article types | Length, format, submission/source requirements | SJR 2025 categories |
 |---|---|---|---|
 | **Computational Brain & Behavior** | Its scope covers the computational basis of mind through mathematical modeling, computer simulation and empirical work, emphasizing rigor and quantitative insight. The public author instructions inspected do not enumerate article categories. ([scope](https://link.springer.com/journal/42113/aims-and-scope)) | The instructions specify an abstract of 150–250 words and 4–6 keywords, but I found no overall word cap. Initial submission formatting may be flexible; editable source files are required at every submission/revision, in Word or LaTeX (LaTeX is allowed for mathematical content). Funding/competing-interest and data/material/code availability declarations are mandatory; ethics and consent statements apply where relevant. ([submission guidelines](https://link.springer.com/journal/42113/submission-guidelines)) | Neuropsychology and Physiological Psychology — **Q1**; Developmental and Educational Psychology — **Q2**. ([SCImago record](https://www.scimagojr.com/journalsearch.php?clean=0&q=21101055723&tip=sid)) |
