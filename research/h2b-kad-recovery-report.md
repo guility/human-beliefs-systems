@@ -76,7 +76,8 @@
 
 - Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2011). Robust Inference With Multiway Clustering. *Journal of Business & Economic Statistics, 29*(2), 238–249. [https://doi.org/10.1198/jbes.2010.07136](https://doi.org/10.1198/jbes.2010.07136).
 - Cameron, A. C., & Miller, D. L. (2015). A Practitioner’s Guide to Cluster-Robust Inference. *Journal of Human Resources, 50*(2), 317–372. [https://doi.org/10.3368/jhr.50.2.317](https://doi.org/10.3368/jhr.50.2.317).
-- Davezies, L., D’Haultfoeuille, X., & Guyonvarch, Y. (2021). Asymptotic results under multiway clustering. *Journal of Econometrics, 222*(1), 269–290. [https://doi.org/10.1016/j.jeconom.2020.04.021](https://doi.org/10.1016/j.jeconom.2020.04.021).
+- Davezies, L., D'Haultfœuille, X., & Guyonvarch, Y. (2018). Asymptotic Results under Multiway Clustering. Working paper, arXiv:1807.07925. [https://arxiv.org/abs/1807.07925](https://arxiv.org/abs/1807.07925).
+- Davezies, L., D'Haultfœuille, X., & Guyonvarch, Y. (2021). Empirical Process Results for Exchangeable Arrays. *Annals of Statistics, 49*(2), 845–862. [https://doi.org/10.1214/20-AOS1981](https://doi.org/10.1214/20-AOS1981).
 - Menzel, K. (2021). Bootstrap With Cluster-Dependence in Two or More Dimensions. *Econometrica, 89*(5), 2143–2188. [https://doi.org/10.3982/ECTA15383](https://doi.org/10.3982/ECTA15383).
 
 Артефакты: [скрипт](h2b-kad-recovery.js), [машиночитаемые результаты](h2b-kad-recovery-results.json), [предшествующее решение о дизайне](h2b-confirmatory-design-decision.md).
