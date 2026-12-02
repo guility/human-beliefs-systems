@@ -1,13 +1,16 @@
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
   Continuous mathematical companion to the finite executable specification.
-  This module formalizes the sigmoid contraction condition in the manuscript;
-  it does not validate the psychological interpretation or fitted parameters.
+  It formalizes a single-node exponential accessibility threshold time and a
+  sufficient contraction condition for fixed-offset logistic graph activation.
+  These are conditional properties of the equations, not validation of the
+  psychological interpretation or fitted parameters.
 -/
 
 namespace HumanBeliefsSystems
@@ -130,5 +133,120 @@ theorem continuousActivationOperator_has_unique_attractor
   · exact hContracting.tendsto_iterate_fixedPoint initial
   · intro other hOther
     exact hContracting.fixedPoint_unique hOther
+
+noncomputable def thresholdLogit (threshold : ℝ) : ℝ :=
+  Real.log (threshold / (1 - threshold))
+
+noncomputable def criticalAccessibility
+    (threshold offset memoryGain : ℝ) : ℝ :=
+  (thresholdLogit threshold - offset + memoryGain) / (2 * memoryGain)
+
+theorem sigmoid_logit_eq_threshold
+    (threshold : ℝ) (hThresholdPos : 0 < threshold)
+    (hThresholdLtOne : threshold < 1) :
+    Real.sigmoid (thresholdLogit threshold) = threshold := by
+  rw [thresholdLogit, Real.sigmoid, Real.exp_neg,
+    Real.exp_log (div_pos hThresholdPos (sub_pos.mpr hThresholdLtOne))]
+  field_simp
+  ring
+
+theorem sigmoid_above_threshold_iff_logit
+    (threshold x : ℝ) (hThresholdPos : 0 < threshold)
+    (hThresholdLtOne : threshold < 1) :
+    threshold ≤ Real.sigmoid x ↔ thresholdLogit threshold ≤ x := by
+  have hLogit := sigmoid_logit_eq_threshold threshold hThresholdPos hThresholdLtOne
+  nth_rw 1 [← hLogit]
+  rw [Real.sigmoid_le_iff]
+
+theorem activation_above_threshold_iff_critical_accessibility
+    (threshold offset memoryGain accessibility : ℝ)
+    (hMemoryGain : 0 < memoryGain)
+    (hThresholdPos : 0 < threshold) (hThresholdLtOne : threshold < 1) :
+    threshold ≤
+      Real.sigmoid (offset + memoryGain * (2 * accessibility - 1)) ↔
+      criticalAccessibility threshold offset memoryGain ≤ accessibility := by
+  rw [sigmoid_above_threshold_iff_logit threshold _ hThresholdPos hThresholdLtOne]
+  unfold criticalAccessibility thresholdLogit
+  have hDenom : 0 < 2 * memoryGain := by positivity
+  have hIff :
+      (Real.log (threshold / (1 - threshold)) - offset + memoryGain) /
+          (2 * memoryGain) ≤ accessibility ↔
+        Real.log (threshold / (1 - threshold)) ≤
+          offset + memoryGain * (2 * accessibility - 1) := by
+    constructor
+    · intro h
+      have hMul := (div_le_iff₀ hDenom).1 h
+      nlinarith
+    · intro h
+      apply (div_le_iff₀ hDenom).2
+      nlinarith
+  exact hIff.symm
+
+theorem exponential_accessibility_threshold_iff
+    (initial critical rate time : ℝ)
+    (hInitial : 0 < initial) (hCritical : 0 < critical)
+    (hRate : 0 < rate) :
+    critical ≤ initial * Real.exp (-rate * time) ↔
+      time ≤ Real.log (initial / critical) / rate := by
+  have hRatio :
+      critical ≤ initial * Real.exp (-rate * time) ↔
+        critical / initial ≤ Real.exp (-rate * time) := by
+    constructor
+    · intro h
+      apply (div_le_iff₀ hInitial).2
+      simpa [mul_comm] using h
+    · intro h
+      have h' := (div_le_iff₀ hInitial).1 h
+      simpa [mul_comm] using h'
+  have hLogRatio :
+      Real.log (critical / initial) = -Real.log (initial / critical) := by
+    rw [Real.log_div hCritical.ne' hInitial.ne',
+      Real.log_div hInitial.ne' hCritical.ne']
+    ring
+  rw [hRatio, ← Real.exp_log (div_pos hCritical hInitial),
+    Real.exp_le_exp, hLogRatio]
+  constructor
+  · intro h
+    rw [le_div_iff₀ hRate]
+    nlinarith
+  · intro h
+    have h' := (le_div_iff₀ hRate).1 h
+    nlinarith
+
+theorem temporal_activation_threshold_crossing_time
+    (threshold offset memoryGain initial critical rate : ℝ)
+    (hMemoryGain : 0 < memoryGain)
+    (hThresholdPos : 0 < threshold) (hThresholdLtOne : threshold < 1)
+    (hInitial : 0 < initial) (hCriticalPos : 0 < critical)
+    (hCriticalLtInitial : critical < initial)
+    (hCriticalFormula :
+      critical = criticalAccessibility threshold offset memoryGain)
+    (hRate : 0 < rate) :
+    0 < Real.log (initial / critical) / rate ∧
+      ∀ time : ℝ,
+        threshold ≤ Real.sigmoid
+          (offset + memoryGain *
+            (2 * (initial * Real.exp (-rate * time)) - 1)) ↔
+          time ≤ Real.log (initial / critical) / rate := by
+  constructor
+  · apply div_pos
+    · apply Real.log_pos
+      rw [lt_div_iff₀ hCriticalPos]
+      simpa using hCriticalLtInitial
+    · exact hRate
+  · intro time
+    calc
+      threshold ≤ Real.sigmoid
+          (offset + memoryGain *
+            (2 * (initial * Real.exp (-rate * time)) - 1)) ↔
+        criticalAccessibility threshold offset memoryGain ≤
+          initial * Real.exp (-rate * time) :=
+        activation_above_threshold_iff_critical_accessibility
+          threshold offset memoryGain (initial * Real.exp (-rate * time))
+          hMemoryGain hThresholdPos hThresholdLtOne
+      _ ↔ time ≤ Real.log (initial / critical) / rate := by
+        rw [← hCriticalFormula]
+        exact exponential_accessibility_threshold_iff
+          initial critical rate time hInitial hCriticalPos hRate
 
 end HumanBeliefsSystems
