@@ -524,4 +524,150 @@ theorem positive_passive_loss_reaches_floor_by_100_steps
   have hBound := m.property
   omega
 
+/-! A reduced finite analogue couples accessibility to activation while
+holding all other inputs fixed. The monotone score map is a proof-friendly
+stand-in for the manuscript's logistic activation equation; it is not that
+continuous equation or a fitted psychological function. -/
+def accessibilityDrivenActivation
+    (baseline gain accessibility : Score) : Score :=
+  scoreOf (baseline.val + gain.val * accessibility.val / 100)
+
+def reducedBeliefAt (b : Belief) (baseline gain : Score)
+    (loss steps : Nat) : Belief :=
+  let m := passiveAccessibilityTrajectory b.accessibility loss steps
+  { b with
+    accessibility := m
+    activation := accessibilityDrivenActivation baseline gain m }
+
+theorem passive_accessibility_trajectory_antitone
+    (m : Score) (loss earlier later : Nat)
+    (hTime : earlier ≤ later) :
+    (passiveAccessibilityTrajectory m loss later).val ≤
+      (passiveAccessibilityTrajectory m loss earlier).val := by
+  rw [passive_accessibility_trajectory_closed_form,
+    passive_accessibility_trajectory_closed_form]
+  have hLoss := Nat.mul_le_mul_left loss hTime
+  omega
+
+theorem accessibilityDrivenActivation_monotone
+    (baseline gain : Score) (m₁ m₂ : Score)
+    (hAccessibility : m₁.val ≤ m₂.val) :
+    (accessibilityDrivenActivation baseline gain m₁).val ≤
+      (accessibilityDrivenActivation baseline gain m₂).val := by
+  unfold accessibilityDrivenActivation scoreOf
+  have hProduct := Nat.mul_le_mul_left gain.val hAccessibility
+  have hQuotient :
+      gain.val * m₁.val / 100 ≤ gain.val * m₂.val / 100 :=
+    Nat.div_le_div_right hProduct
+  have hSum :
+      baseline.val + gain.val * m₁.val / 100 ≤
+        baseline.val + gain.val * m₂.val / 100 :=
+    Nat.add_le_add_left hQuotient baseline.val
+  by_cases hLeft :
+      baseline.val + gain.val * m₁.val / 100 ≤ 100
+  · by_cases hRight :
+        baseline.val + gain.val * m₂.val / 100 ≤ 100
+    · simpa [Nat.min_eq_left hLeft, Nat.min_eq_left hRight] using hSum
+    · have hRightBound :
+          100 ≤ baseline.val + gain.val * m₂.val / 100 := by omega
+      simp [Nat.min_eq_left hLeft, Nat.min_eq_right hRightBound] <;> omega
+  · have hLeftBound :
+        100 ≤ baseline.val + gain.val * m₁.val / 100 := by omega
+    have hRightBound :
+        100 ≤ baseline.val + gain.val * m₂.val / 100 := by omega
+    simp [Nat.min_eq_right hLeftBound, Nat.min_eq_right hRightBound] <;> omega
+
+theorem reducedBelief_activation_antitone
+    (b : Belief) (baseline gain : Score) (loss earlier later : Nat)
+    (hTime : earlier ≤ later) :
+    (reducedBeliefAt b baseline gain loss later).activation.val ≤
+      (reducedBeliefAt b baseline gain loss earlier).activation.val := by
+  unfold reducedBeliefAt
+  apply accessibilityDrivenActivation_monotone
+  exact passive_accessibility_trajectory_antitone
+    b.accessibility loss earlier later hTime
+
+theorem reducedBelief_credence_is_invariant
+    (b : Belief) (baseline gain : Score) (loss steps : Nat) :
+    (reducedBeliefAt b baseline gain loss steps).credence = b.credence := by
+  rfl
+
+theorem reducedBelief_activation_at_zero_accessibility
+    (b : Belief) (baseline gain : Score) (loss : Nat)
+    (hLoss : 1 ≤ loss) :
+    (reducedBeliefAt b baseline gain loss 100).activation = baseline := by
+  apply Subtype.ext
+  have hFloor :=
+    positive_passive_loss_reaches_floor_by_100_steps b.accessibility loss hLoss
+  simp [reducedBeliefAt, accessibilityDrivenActivation, scoreOf, hFloor,
+    Nat.min_eq_left baseline.property]
+
+theorem reduced_conflict_gate_closed_after_100_steps
+    (g : BeliefGraph) (x y : Belief) (threshold baselineX baselineY gain : Score)
+    (lossX lossY : Nat) (leftActions rightActions : List Nat)
+    (hLossX : 1 ≤ lossX) (hLossY : 1 ≤ lossY)
+    (hBaselineX : baselineX.val < threshold.val)
+    (hBaselineY : baselineY.val < threshold.val) :
+    conflictGate g
+      (reducedBeliefAt x baselineX gain lossX 100)
+      (reducedBeliefAt y baselineY gain lossY 100)
+      threshold leftActions rightActions true = false := by
+  have hActivationX :=
+    reducedBelief_activation_at_zero_accessibility x baselineX gain lossX hLossX
+  have hActivationY :=
+    reducedBelief_activation_at_zero_accessibility y baselineY gain lossY hLossY
+  have hInactiveX :
+      activeAt threshold (reducedBeliefAt x baselineX gain lossX 100) = false := by
+    simp [activeAt, hActivationX]
+    omega
+  have hInactiveY :
+      activeAt threshold (reducedBeliefAt y baselineY gain lossY 100) = false := by
+    simp [activeAt, hActivationY]
+    omega
+  simp [conflictGate, conflictPotential, hInactiveX, hInactiveY]
+
+theorem reduced_conflict_window_opens_then_closes_by_100_steps
+    (g : BeliefGraph) (x y : Belief) (threshold baselineX baselineY gain : Score)
+    (lossX lossY : Nat) (leftActions rightActions : List Nat)
+    (hInitiallyOpen :
+      conflictGate g
+        (reducedBeliefAt x baselineX gain lossX 0)
+        (reducedBeliefAt y baselineY gain lossY 0)
+        threshold leftActions rightActions true = true)
+    (hLossX : 1 ≤ lossX) (hLossY : 1 ≤ lossY)
+    (hBaselineX : baselineX.val < threshold.val)
+    (hBaselineY : baselineY.val < threshold.val) :
+    conflictGate g
+        (reducedBeliefAt x baselineX gain lossX 0)
+        (reducedBeliefAt y baselineY gain lossY 0)
+        threshold leftActions rightActions true = true ∧
+      conflictGate g
+        (reducedBeliefAt x baselineX gain lossX 100)
+        (reducedBeliefAt y baselineY gain lossY 100)
+        threshold leftActions rightActions true = false := by
+  exact ⟨hInitiallyOpen,
+    reduced_conflict_gate_closed_after_100_steps g x y threshold baselineX
+      baselineY gain lossX lossY leftActions rightActions hLossX hLossY
+      hBaselineX hBaselineY⟩
+
+theorem example_reduced_conflict_window_opens_then_closes :
+    conflictGate exampleConflictGraph
+        (reducedBeliefAt (exampleBelief 0 1 .accept)
+          (scoreOf 10) (scoreOf 90) 1 0)
+        (reducedBeliefAt (exampleBelief 1 2 .accept)
+          (scoreOf 10) (scoreOf 90) 1 0)
+        (scoreOf 50) [10] [20] true = true ∧
+      conflictGate exampleConflictGraph
+        (reducedBeliefAt (exampleBelief 0 1 .accept)
+          (scoreOf 10) (scoreOf 90) 1 100)
+        (reducedBeliefAt (exampleBelief 1 2 .accept)
+          (scoreOf 10) (scoreOf 90) 1 100)
+        (scoreOf 50) [10] [20] true = false := by
+  apply reduced_conflict_window_opens_then_closes_by_100_steps
+  · decide
+  · decide
+  · decide
+  · decide
+  · decide
+
 end HumanBeliefsSystems
