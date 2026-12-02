@@ -159,29 +159,6 @@ theorem graph_adjusted_activation_is_bounded
     (graphAdjustedActivation g target baseline).val ≤ 100 := by
   exact (graphAdjustedActivation g target baseline).property
 
-/- The edge list and incompatibility relation are distinct parts of the graph. -/
-structure TemporalGraph where
-  associations : List Association
-  incompatibleContents : List (Nat × Nat)
-  beliefsAt : Nat → List Belief
-  inputNodesAt : Nat → List InputNode
-
-def graphAt (g : TemporalGraph) (t : Nat) : BeliefGraph :=
-  { beliefs := g.beliefsAt t
-    inputNodes := g.inputNodesAt t
-    associations := g.associations
-    incompatibleContents := g.incompatibleContents }
-
-theorem graphAt_associations_are_time_invariant
-    (g : TemporalGraph) (t₁ t₂ : Nat) :
-    (graphAt g t₁).associations = (graphAt g t₂).associations := by
-  rfl
-
-theorem graphAt_incompatibility_is_time_invariant
-    (g : TemporalGraph) (t₁ t₂ : Nat) :
-    (graphAt g t₁).incompatibleContents = (graphAt g t₂).incompatibleContents := by
-  rfl
-
 def incompatible (g : BeliefGraph) (x y : Belief) : Bool :=
   (x.proposition == y.proposition && decide (x.stance ≠ y.stance)) ||
     g.incompatibleContents.contains (x.proposition, y.proposition) ||
@@ -351,6 +328,107 @@ def updateBelief (b : Belief) (input : NodeInput) : Belief :=
       input.evidence
     accessibility := updateAccessibility b.accessibility input.accessibilityLoss
       input.exposure input.retrieval }
+
+structure StepInput where
+  beliefInputs : Nat → NodeInput
+  inputSignals : Nat → Score
+  beliefBaselines : Belief → Score
+
+def setInputSignals (g : BeliefGraph) (signals : Nat → Score) : BeliefGraph :=
+  { g with
+    inputNodes := g.inputNodes.map (fun node =>
+      { node with signal := signals node.id }) }
+
+/-
+  A finite synchronous transition. Activation at t+1 reads the old node
+  activities, the current exogenous input signals, and baselines computed from
+  the old beliefs. Credence and accessibility then receive their interval
+  updates. This is an executable discrete specification, not the manuscript's
+  continuous-time or logistic transition.
+-/
+def advanceGraph (g : BeliefGraph) (input : StepInput) : BeliefGraph :=
+  let signalState := setInputSignals g input.inputSignals
+  let activationState := graphActivationStep signalState input.beliefBaselines
+  { activationState with
+    beliefs := activationState.beliefs.map (fun b =>
+      updateBelief b (input.beliefInputs b.id)) }
+
+structure TemporalGraph where
+  initial : BeliefGraph
+  stepInputAt : Nat → StepInput
+
+def exampleTemporalInput : StepInput where
+  beliefInputs := fun _ =>
+    { elapsed := 1
+      endorsementRate := 0
+      evidence := none
+      accessibilityLoss := 10
+      exposure := 0
+      retrieval := 0 }
+  inputSignals := fun _ => scoreOf 0
+  beliefBaselines := fun b => b.activation
+
+def exampleTemporalGraph : TemporalGraph where
+  initial := { emptyBeliefGraph with
+    beliefs := [exampleBelief 0 7 .accept] }
+  stepInputAt := fun _ => exampleTemporalInput
+
+def graphAt (g : TemporalGraph) : Nat → BeliefGraph
+  | 0 => g.initial
+  | t + 1 => advanceGraph (graphAt g t) (g.stepInputAt t)
+
+theorem graphAt_is_generated_by_step (g : TemporalGraph) (t : Nat) :
+    graphAt g (t + 1) = advanceGraph (graphAt g t) (g.stepInputAt t) := by
+  rfl
+
+theorem temporal_example_updates_accessibility_and_holds_credence :
+    Option.map (fun b => b.credence.val)
+        (graphAt exampleTemporalGraph 1 |>.beliefs.head?) = some 50 ∧
+      Option.map (fun b => b.accessibility.val)
+        (graphAt exampleTemporalGraph 1 |>.beliefs.head?) = some 40 := by
+  decide
+
+theorem advanceGraph_associations_are_invariant
+    (g : BeliefGraph) (input : StepInput) :
+    (advanceGraph g input).associations = g.associations := by
+  rfl
+
+theorem advanceGraph_incompatibility_is_invariant
+    (g : BeliefGraph) (input : StepInput) :
+    (advanceGraph g input).incompatibleContents = g.incompatibleContents := by
+  rfl
+
+theorem graphAt_associations_match_initial
+    (g : TemporalGraph) (t : Nat) :
+    (graphAt g t).associations = g.initial.associations := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+      simp only [graphAt]
+      rw [advanceGraph_associations_are_invariant]
+      exact ih
+
+theorem graphAt_incompatibility_matches_initial
+    (g : TemporalGraph) (t : Nat) :
+    (graphAt g t).incompatibleContents = g.initial.incompatibleContents := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+      simp only [graphAt]
+      rw [advanceGraph_incompatibility_is_invariant]
+      exact ih
+
+theorem graphAt_associations_are_time_invariant
+    (g : TemporalGraph) (t₁ t₂ : Nat) :
+    (graphAt g t₁).associations = (graphAt g t₂).associations := by
+  rw [graphAt_associations_match_initial, graphAt_associations_match_initial]
+
+theorem graphAt_incompatibility_is_time_invariant
+    (g : TemporalGraph) (t₁ t₂ : Nat) :
+    (graphAt g t₁).incompatibleContents =
+      (graphAt g t₂).incompatibleContents := by
+  rw [graphAt_incompatibility_matches_initial,
+    graphAt_incompatibility_matches_initial]
 
 theorem credence_stable_without_evidence_at_zero_rate
     (b : Belief) (input : NodeInput)
