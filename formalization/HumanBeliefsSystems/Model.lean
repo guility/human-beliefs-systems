@@ -58,6 +58,8 @@ theorem belief_and_input_refs_are_disjoint (p q : Nat) :
 
 structure Belief where
   id : Nat
+  /-- Canonical key for normalized content together with its scope of applicability;
+      the current task context is supplied separately. -/
   proposition : Nat
   stance : Stance
   credence : Score
@@ -90,6 +92,7 @@ structure BeliefGraph where
   beliefs : List Belief
   inputNodes : List InputNode
   associations : List Association
+  /-- Proposition-key pairs judged incompatible under a shared interpretation/scope. -/
   incompatibleContents : List (Nat × Nat)
   deriving Repr
 
