@@ -18,7 +18,7 @@ Springer задаёт аннотацию в 150–250 слов, 4–6 ключе
 
 ## Квартиль: база и категория имеют значение
 
-По SCImago SJR за 2025 год JMP — Q1 в категориях Applied Mathematics и Psychology (miscellaneous); Computational Brain & Behavior — Q1 в Neuropsychology and Physiological Psychology и Q2 в Developmental and Educational Psychology ([JMP](https://www.scimagojr.com/journalsearch.php?clean=0&q=15568&tip=sid), [Computational Brain & Behavior](https://www.scimagojr.com/journalsearch.php?clean=0&q=21101055723&tip=sid)). Это вторичная метрика SJR, зависящая от года и категории, а не JCR или CiteScore. До фиксации целевого журнала авторам нужно сверить, какая база и категория требуется для их цели.
+По SCImago SJR за 2025 год JMP — Q1 в категориях Applied Mathematics и Psychology (miscellaneous); Computational Brain & Behavior — Q1 в Neuropsychology and Physiological Psychology и Q2 в Developmental and Educational Psychology ([JMP](https://www.scimagojr.com/journalsearch.php?clean=0&q=15568&tip=sid), [Computational Brain & Behavior](https://www.scimagojr.com/journalsearch.php?clean=0&q=21101055723&tip=sid)). Отдельная сверка Scopus CiteScore 2025 показывает Q2 для JMP и Computational Brain & Behavior в перечисленных здесь психологических/математических категориях; у Open Mind Q1 только в Linguistics and Language, но Q3 в когнитивных и нейронаучных категориях. Публично проверяемые категории и квартиль JCR не установлены. Полная таблица и источники — в [аудите квартилей по базам](journal-quartile-bases-audit.md). Эти метрики зависят от базы, года и категории и не взаимозаменяемы; до фиксации маршрута авторам нужно установить институциональный критерий.
 
 ## Рабочее решение
 
