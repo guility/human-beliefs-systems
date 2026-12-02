@@ -185,6 +185,11 @@ theorem action_set_conflict_requires_nonempty_disjoint_lists
   rcases h with ⟨⟨hLeft, hRight⟩, hDisjoint⟩
   exact ⟨hLeft, hRight, hDisjoint⟩
 
+/-! The threshold is applied to representation activation, not directly to
+credence. In the manuscript's candidate transition, credence may affect
+activation indirectly; the decision input also uses credence times activation.
+This predicate therefore formalizes a coactivation gate, not a minimum-belief
+strength rule. -/
 def conflictPotential (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (leftActions rightActions : List Nat) : Bool :=
   incompatible g x y &&
