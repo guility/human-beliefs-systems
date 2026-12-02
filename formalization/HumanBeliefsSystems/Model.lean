@@ -196,9 +196,27 @@ def conflictPotential (g : BeliefGraph) (x y : Belief) (threshold : Score)
     activeAt threshold x && activeAt threshold y &&
     actionSetsConflict leftActions rightActions
 
+theorem conflict_potential_unchanged_when_credence_field_changes
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) (newCredence : Score) :
+    conflictPotential g { x with credence := newCredence } y threshold
+      leftActions rightActions =
+    conflictPotential g x y threshold leftActions rightActions := by
+  simp [conflictPotential, incompatible, activeAt, actionSetsConflict,
+    actionSetsDisjoint]
+
 def conflictGate (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (leftActions rightActions : List Nat) (decisionRequired : Bool) : Bool :=
   conflictPotential g x y threshold leftActions rightActions && decisionRequired
+
+theorem conflict_gate_unchanged_when_credence_field_changes
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) (decisionRequired : Bool)
+    (newCredence : Score) :
+    conflictGate g { x with credence := newCredence } y threshold
+      leftActions rightActions decisionRequired =
+    conflictGate g x y threshold leftActions rightActions decisionRequired := by
+  simp [conflictGate, conflict_potential_unchanged_when_credence_field_changes]
 
 theorem conflict_gate_is_potential_and_required
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
