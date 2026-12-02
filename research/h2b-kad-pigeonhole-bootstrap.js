@@ -1,20 +1,24 @@
 // Exploratory, stratified two-way pigeonhole bootstrap for the H2b K×A×D
 // contrast in the censored-normal AFT model. This is a method candidate, not a
 // calibrated confirmatory procedure.
-// Usage: node research/h2b-kad-pigeonhole-bootstrap.js [outer-reps] [bootstrap-draws]
+// Usage: node research/h2b-kad-pigeonhole-bootstrap.js [outer-reps] [bootstrap-draws] [participants] [items]
 const fs = require("node:fs");
 const path = require("node:path");
 const { CUTOFF, fitCensoredAft, makeItemCounts, mean, mulberry32, normalGenerator, wilson } = require("./h2b-kad-recovery.js");
 
-const N = 160;
-const J = 32;
+const N = Math.max(20, Number(process.argv[4] || 160));
+const J = Math.max(8, Number(process.argv[5] || 32));
+if (!Number.isInteger(N) || !Number.isInteger(J) || J % 4 !== 0) {
+  throw new Error("participants must be an integer >=20; items must be an integer >=8 divisible by 4");
+}
 const MIX = "balanced";
 const CODING_ERROR = 0;
 const TAU_LEVELS = [0, 0.10, 0.20];
 const OUTER_REPS = Math.max(2, Number(process.argv[2] || 100));
 const BOOT_REPS = Math.max(19, Number(process.argv[3] || 199));
-const SEED = 20261215;
-const OUTPUT = path.join(__dirname, "h2b-kad-pigeonhole-bootstrap-results.json");
+const SEED = 20261215 + (N === 160 && J === 32 ? 0 : N * 100 + J);
+const OUTPUT_SUFFIX = N === 160 && J === 32 ? "" : `-n${N}-j${J}`;
+const OUTPUT = path.join(__dirname, `h2b-kad-pigeonhole-bootstrap-results${OUTPUT_SUFFIX}.json`);
 const PARTICIPANT_SD = 0.25;
 const ITEM_SD = 0.25;
 const RESIDUAL_SD = 0.45;
@@ -214,7 +218,7 @@ const result = {
     "This tests inference for the primary K×A×D coefficient only, not held-out model classification or LCA recovery.",
     "The randomized A schedule is balanced within participant but not constrained to balance within each item; the generator has no pilot-calibrated random slopes, missingness, or model-selection uncertainty.",
     "Stimulus resampling is stratified on observed K×D labels. This is a design-preserving candidate, not a theorem-backed guarantee for fixed strata or trial-level randomized A.",
-    "Calibration is limited to N=160, J=32, a balanced item mix, and the listed synthetic contrast values."
+    `Calibration is limited to N=${N}, J=${J}, a balanced item mix, and the listed synthetic contrast values.`
   ],
   raw: allResults
 };

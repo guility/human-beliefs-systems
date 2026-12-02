@@ -1,0 +1,130 @@
+{
+  "title": "Exploratory stratified pigeonhole-bootstrap recovery for the censored-AFT K×A×D contrast",
+  "sourceMethod": "Participant and content-pair clusters are independently resampled with product multiplicities; this is a candidate adaptation of the multiway pigeonhole bootstrap, not a claim of inherited validity for this design.",
+  "design": {
+    "nParticipants": 320,
+    "nItems": 32,
+    "itemMix": "balanced",
+    "codingError": 0,
+    "tauLevels": [
+      0,
+      0.1,
+      0.2
+    ],
+    "allRequiredChoice": true,
+    "deadlineSeconds": 4,
+    "activationAssignment": "Within each participant, a random permutation assigns exactly J/2 item pairs to A=1 and J/2 to A=0."
+  },
+  "algorithm": {
+    "fit": "For each replicate, refit the censored-normal AFT likelihood with eight cell means and one common residual scale using product weights.",
+    "participants": "Resample N participant IDs with replacement.",
+    "contentPairs": "Resample item IDs with replacement separately within each observed K×D class, keeping each class count fixed.",
+    "trialWeights": "The multiplicity for a trial is its participant multiplicity times its content-pair multiplicity; all A assignments within selected clusters are retained.",
+    "interval": "Percentile interval from the bootstrap distribution of the refitted saturated K×A×D contrast."
+  },
+  "limitations": [
+    "Synthetic results only; no human observations or empirical validation.",
+    "This tests inference for the primary K×A×D coefficient only, not held-out model classification or LCA recovery.",
+    "The randomized A schedule is balanced within participant but not constrained to balance within each item; the generator has no pilot-calibrated random slopes, missingness, or model-selection uncertainty.",
+    "Stimulus resampling is stratified on observed K×D labels. This is a design-preserving candidate, not a theorem-backed guarantee for fixed strata or trial-level randomized A.",
+    "Calibration is limited to N=320, J=32, a balanced item mix, and the listed synthetic contrast values."
+  ],
+  "raw": [
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "outerReplications": 150,
+      "bootstrapReplications": 199,
+      "valid": 150,
+      "failed": 0,
+      "failedByReason": {
+        "generation": 0,
+        "original_fit": 0,
+        "bootstrap_fit": 0
+      },
+      "rejectionRate": 0,
+      "rejectionWilson95": [
+        0,
+        0.0249702443680766
+      ],
+      "coverage": 1,
+      "coverageWilson95": [
+        0.9750297556319235,
+        1
+      ],
+      "meanEstimate": -0.0010479868254828202,
+      "bias": -0.0010479868254828202,
+      "rmse": 0.044614282965817154,
+      "meanIntervalWidth": 0.28321831930994734,
+      "meanCensorRate": 0.04679231770833334,
+      "meanBootstrapFailures": 0
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "outerReplications": 150,
+      "bootstrapReplications": 199,
+      "valid": 150,
+      "failed": 0,
+      "failedByReason": {
+        "generation": 0,
+        "original_fit": 0,
+        "bootstrap_fit": 0
+      },
+      "rejectionRate": 0.18666666666666668,
+      "rejectionWilson95": [
+        0.13242415483319162,
+        0.2565571983041365
+      ],
+      "coverage": 0.9933333333333333,
+      "coverageWilson95": [
+        0.9632071602251817,
+        0.9988221986649826
+      ],
+      "meanEstimate": 0.10101914701416638,
+      "bias": 0.001019147014166413,
+      "rmse": 0.044693169265206764,
+      "meanIntervalWidth": 0.27998236992186015,
+      "meanCensorRate": 0.05223763020833332,
+      "meanBootstrapFailures": 0
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "outerReplications": 150,
+      "bootstrapReplications": 199,
+      "valid": 150,
+      "failed": 0,
+      "failedByReason": {
+        "generation": 0,
+        "original_fit": 0,
+        "bootstrap_fit": 0
+      },
+      "rejectionRate": 0.9266666666666666,
+      "rejectionWilson95": [
+        0.8734642066329596,
+        0.9585611848396149
+      ],
+      "coverage": 1,
+      "coverageWilson95": [
+        0.9750297556319235,
+        1
+      ],
+      "meanEstimate": 0.1996589115215892,
+      "bias": -0.0003410884784107578,
+      "rmse": 0.04332178522355522,
+      "meanIntervalWidth": 0.28126172476827516,
+      "meanCensorRate": 0.054717447916666655,
+      "meanBootstrapFailures": 0
+    }
+  ]
+}
