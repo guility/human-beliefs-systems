@@ -24,9 +24,11 @@ Lean-граф теперь имеет явную дискретную рекур
 
 Текущий Lean-модуль собран командой `lake build` на Lean 4.36.0 без ошибок (6 jobs). Это подтверждает компиляцию модуля и записанных теорем, но не проверяет непрерывные уравнения статьи, психологические допущения или эмпирические прогнозы.
 
-Полные материалы: [nested recovery](h2b-full-recovery-report.md), [K×A×D recovery](h2b-kad-recovery-report.md), [стратифицированный full-refit bootstrap](h2b-kad-pigeonhole-bootstrap-report.md), [score-bootstrap results](h2b-kad-score-bootstrap-results.json), [методы score-неопределённости](h2b-score-uncertainty-methods.md), [первичный аудит LCA](h2b-lca-comparator-primary-source-audit.md), [журнальный маршрут](journal-fit-target.md).
+Полные материалы: [nested recovery](h2b-full-recovery-report.md), [K×A×D recovery](h2b-kad-recovery-report.md), [стратифицированный full-refit bootstrap](h2b-kad-pigeonhole-bootstrap-report.md), [score-bootstrap results](h2b-kad-score-bootstrap-results.json), [методы score-неопределённости](h2b-score-uncertainty-methods.md), [первичный аудит LCA](h2b-lca-comparator-primary-source-audit.md), [аудит журнального маршрута](journal-fit-current-source-audit.md), [рабочая рекомендация по журналу](journal-fit-target.md).
 
 Для H5 добавлен отдельный [аудит популяционного прогноза](h5-population-forecasting-audit.md): ближайшие работы по динамике мнений не являются валидацией будущих долей ответов этой модели. План теперь различает прогноз фиксированной панели и вывод о более широкой популяции, требует хронологического rolling-origin holdout, baseline переноса последней наблюдаемой доли, учета выбытия и повторных наблюдений; NoB сравнивается только при сопоставимой реализации и исходах.
+
+Для ретроспективного H5-бенчмарка найден условный кандидат — GLES Rolling Cross-Section 2025 (ZA10101, версия 3.0.0): ежедневные опросы до и после федеральных выборов, с опубликованными в pre-release анкете вопросами о партийных предпочтениях семьи/друзей и частоте политических разговоров. Это может поддержать доменно-ограниченный прогноз долей ответов, но не причинную оценку социального влияния; точные переменные, временные поля, веса и условия доступа ещё нужно сверить по финальной документации v3. LISS 12-wave «Attitudes and opinions» — дополнительный источник для динамики политических систем убеждений, но имеющиеся метаданные не подтверждают измерение повторных социальных сигналов. См. [аудит кандидатов данных H5](h5-data-source-candidate-audit.md).
 
 ## Первичный аудит LCA-компаратора
 
