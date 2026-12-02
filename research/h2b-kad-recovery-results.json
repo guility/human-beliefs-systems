@@ -1,0 +1,2317 @@
+{
+  "title": "Conditional synthetic recovery for the H2b K x A x D contrast",
+  "seed": 20261208,
+  "replicationsPerScenario": 300,
+  "factors": {
+    "nParticipants": [
+      80,
+      160,
+      320
+    ],
+    "nItems": [
+      32,
+      64
+    ],
+    "itemMixes": [
+      "balanced",
+      "aligned"
+    ],
+    "codingErrorLevels": [
+      0,
+      0.1
+    ],
+    "tauLevels": [
+      0,
+      0.1,
+      0.2
+    ]
+  },
+  "generator": {
+    "design": "All participants see each item pair once; a deterministic parity schedule balances A within participant and item; R=1 on every trial.",
+    "itemCounts": {
+      "32": {
+        "balanced": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "aligned": [
+          12,
+          4,
+          4,
+          12
+        ]
+      },
+      "64": {
+        "balanced": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "aligned": [
+          24,
+          8,
+          8,
+          24
+        ]
+      }
+    },
+    "itemMixInterpretation": "The aligned mix is a stress scenario in which K and D coincide more often, while every K x D cell remains populated.",
+    "coding": "K and D labels are flipped once per item pair and A is flipped per trial at the specified independent rate; the analysis uses observed labels without correction.",
+    "meanModel": "log(T*) = 0.40 + 0.06K - 0.04A + 0.03D + 0.04KA - 0.03KD + 0.02AD + tau*KAD + participant intercept + item intercept + residual.",
+    "randomEffectsSd": {
+      "participant": 0.25,
+      "item": 0.25,
+      "residual": 0.45
+    },
+    "deadlineSeconds": 4,
+    "censoring": "Right-censored observations enter the lognormal AFT likelihood through the normal survival function at the common deadline.",
+    "fit": "Eight cell-specific log-time locations and one common residual scale are estimated by censored-normal maximum likelihood.",
+    "inference": "Two-way participant/item cluster sandwich covariance with participant x item intersection subtracted; two-sided Wald tests use both normal and approximate t critical values with df=min(N-1,J-1), alpha=.05.",
+    "estimand": "tau is the saturated 0/1-coded K x A x D difference-in-difference-in-differences on marginal mean log latency among forced-response trials.",
+    "limitations": [
+      "All outputs are conditional synthetic design diagnostics, not human evidence.",
+      "The simulation assumes independent symmetric coding errors and a correctly specified common-scale lognormal AFT likelihood.",
+      "The deterministic A schedule has no modeled order, practice, fatigue, or carry-over effects; a real study needs randomized/counterbalanced presentation.",
+      "R is fixed to one and its necessity is not tested; deferral and time pressure are outside this H2b simulation.",
+      "The LCA process-model comparison, full measurement model, pilot-derived parameter uncertainty, counterbalancing of paired-action mappings, missingness, and full resampling uncertainty are not included.",
+      "Thirty-two content pairs may be too few for reliable item-population inference; empirical type-I error and interval coverage must be judged from the reported repeated simulations, not assumed from asymptotic theory."
+    ]
+  },
+  "raw": [
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 293,
+      "failed": 7,
+      "rejectionRate": 0.10238907849829351,
+      "rejectionWilson95": [
+        0.07266575749383081,
+        0.1424034551233235
+      ],
+      "rejectionNormalRate": 0.11945392491467577,
+      "rejectionNormalWilson95": [
+        0.0871568542488888,
+        0.16160037499413873
+      ],
+      "coverage": 0.8976109215017065,
+      "coverageWilson95": [
+        0.8575965448766765,
+        0.9273342425061692
+      ],
+      "coverageNormal": 0.8805460750853242,
+      "bias": -0.002809818968641863,
+      "rmse": 0.07462798272361038,
+      "meanSe": 0.06552245745634941,
+      "meanCensorRate": 0.04772005208333332,
+      "meanSigmaHat": 0.5640507522041212
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 292,
+      "failed": 8,
+      "rejectionRate": 0.3972602739726027,
+      "rejectionWilson95": [
+        0.34281859818871313,
+        0.4543700709073066
+      ],
+      "rejectionNormalRate": 0.4178082191780822,
+      "rejectionNormalWilson95": [
+        0.36266484555888767,
+        0.4750860897179282
+      ],
+      "coverage": 0.8835616438356164,
+      "coverageWilson95": [
+        0.8416935736494269,
+        0.9154687283920988
+      ],
+      "coverageNormal": 0.8664383561643836,
+      "bias": 0.007379465672068827,
+      "rmse": 0.07149211130565625,
+      "meanSe": 0.06450365265673595,
+      "meanCensorRate": 0.05077083333333333,
+      "meanSigmaHat": 0.5631779349302202
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 292,
+      "failed": 8,
+      "rejectionRate": 0.7534246575342466,
+      "rejectionWilson95": [
+        0.7009089556332461,
+        0.799358993929905
+      ],
+      "rejectionNormalRate": 0.7876712328767124,
+      "rejectionNormalWilson95": [
+        0.7371853694535371,
+        0.8306863570776073
+      ],
+      "coverage": 0.9041095890410958,
+      "coverageWilson95": [
+        0.8649025721417908,
+        0.9328219960805307
+      ],
+      "coverageNormal": 0.8972602739726028,
+      "bias": 0.005619431404613961,
+      "rmse": 0.07344070816181811,
+      "meanSe": 0.0692577097473248,
+      "meanCensorRate": 0.05560416666666666,
+      "meanSigmaHat": 0.5640220030291623
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 299,
+      "failed": 1,
+      "rejectionRate": 0.0903010033444816,
+      "rejectionWilson95": [
+        0.06280210742563228,
+        0.1281937325955347
+      ],
+      "rejectionNormalRate": 0.09698996655518395,
+      "rejectionNormalWilson95": [
+        0.06838115343892304,
+        0.13582291776557184
+      ],
+      "coverage": 0.9096989966555183,
+      "coverageWilson95": [
+        0.8718062674044652,
+        0.9371978925743677
+      ],
+      "coverageNormal": 0.903010033444816,
+      "bias": 0.005852899229450632,
+      "rmse": 0.090305802828482,
+      "meanSe": 0.07815035411548667,
+      "meanCensorRate": 0.048558593750000024,
+      "meanSigmaHat": 0.5656229302083831
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.13333333333333333,
+      "rejectionWilson95": [
+        0.09946641683411198,
+        0.1764717620638884
+      ],
+      "rejectionNormalRate": 0.15666666666666668,
+      "rejectionNormalWilson95": [
+        0.11990681678878562,
+        0.2021080234520693
+      ],
+      "coverage": 0.89,
+      "coverageWilson95": [
+        0.8495437677561146,
+        0.9205947146887394
+      ],
+      "coverageNormal": 0.8766666666666667,
+      "bias": -0.04784808917868397,
+      "rmse": 0.10227591874937532,
+      "meanSe": 0.08320043341950245,
+      "meanCensorRate": 0.05104166666666665,
+      "meanSigmaHat": 0.5645925515898867
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.24666666666666667,
+      "rejectionWilson95": [
+        0.20129380271657715,
+        0.2984453027038595
+      ],
+      "rejectionNormalRate": 0.26,
+      "rejectionNormalWilson95": [
+        0.21362060325993487,
+        0.3124480229278472
+      ],
+      "coverage": 0.7733333333333333,
+      "coverageWilson95": [
+        0.7226746795338672,
+        0.8170804961967142
+      ],
+      "coverageNormal": 0.7533333333333333,
+      "bias": -0.10076885516252444,
+      "rmse": 0.13610180386229598,
+      "meanSe": 0.0858151308821523,
+      "meanCensorRate": 0.05594140625000005,
+      "meanSigmaHat": 0.5657635247881526
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 273,
+      "failed": 27,
+      "rejectionRate": 0.10989010989010989,
+      "rejectionWilson95": [
+        0.07806653223975096,
+        0.15254003620071968
+      ],
+      "rejectionNormalRate": 0.12454212454212454,
+      "rejectionNormalWilson95": [
+        0.09050832775852724,
+        0.16899564656211352
+      ],
+      "coverage": 0.8901098901098901,
+      "coverageWilson95": [
+        0.8474599637992803,
+        0.9219334677602491
+      ],
+      "coverageNormal": 0.8754578754578755,
+      "bias": -0.004771724777725485,
+      "rmse": 0.08495045194300735,
+      "meanSe": 0.0778132777799313,
+      "meanCensorRate": 0.04805729166666666,
+      "meanSigmaHat": 0.5645263830782613
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 284,
+      "failed": 16,
+      "rejectionRate": 0.3028169014084507,
+      "rejectionWilson95": [
+        0.2523027780203778,
+        0.3585941356526158
+      ],
+      "rejectionNormalRate": 0.30633802816901406,
+      "rejectionNormalWilson95": [
+        0.25560669638132966,
+        0.36223848669036046
+      ],
+      "coverage": 0.8661971830985915,
+      "coverageWilson95": [
+        0.8216785649875971,
+        0.9009414524768433
+      ],
+      "coverageNormal": 0.8591549295774648,
+      "bias": -0.00023424749771666428,
+      "rmse": 0.08527206851996603,
+      "meanSe": 0.07552302275227157,
+      "meanCensorRate": 0.05156119791666665,
+      "meanSigmaHat": 0.5634315742517826
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 280,
+      "failed": 20,
+      "rejectionRate": 0.6214285714285714,
+      "rejectionWilson95": [
+        0.563335195830723,
+        0.676235162504267
+      ],
+      "rejectionNormalRate": 0.6464285714285715,
+      "rejectionNormalWilson95": [
+        0.5887943502414602,
+        0.7000993171624984
+      ],
+      "coverage": 0.8642857142857143,
+      "coverageWilson95": [
+        0.8192087029169574,
+        0.8995023720880128
+      ],
+      "coverageNormal": 0.8535714285714285,
+      "bias": -0.005748762157502791,
+      "rmse": 0.08496377674356861,
+      "meanSe": 0.07803898139021756,
+      "meanCensorRate": 0.05713541666666663,
+      "meanSigmaHat": 0.5643130734372176
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.10333333333333333,
+      "rejectionWilson95": [
+        0.07375658473854114,
+        0.142940172432932
+      ],
+      "rejectionNormalRate": 0.12,
+      "rejectionNormalWilson95": [
+        0.0879508443036389,
+        0.16165781382701605
+      ],
+      "coverage": 0.8966666666666666,
+      "coverageWilson95": [
+        0.8570598275670679,
+        0.9262434152614588
+      ],
+      "coverageNormal": 0.88,
+      "bias": -0.002330018075219634,
+      "rmse": 0.09205209543808536,
+      "meanSe": 0.07929161126229306,
+      "meanCensorRate": 0.04726171875,
+      "meanSigmaHat": 0.5640672532072531
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.12,
+      "rejectionWilson95": [
+        0.0879508443036389,
+        0.16165781382701605
+      ],
+      "rejectionNormalRate": 0.12,
+      "rejectionNormalWilson95": [
+        0.0879508443036389,
+        0.16165781382701605
+      ],
+      "coverage": 0.84,
+      "coverageWilson95": [
+        0.7942563251514081,
+        0.8771464544159004
+      ],
+      "coverageNormal": 0.8166666666666667,
+      "bias": -0.06359337279281578,
+      "rmse": 0.10954075458635892,
+      "meanSe": 0.08490437465690277,
+      "meanCensorRate": 0.052442708333333324,
+      "meanSigmaHat": 0.5661251977028857
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 299,
+      "failed": 1,
+      "rejectionRate": 0.20066889632107024,
+      "rejectionWilson95": [
+        0.15919931742559415,
+        0.24973233712048296
+      ],
+      "rejectionNormalRate": 0.22073578595317725,
+      "rejectionNormalWilson95": [
+        0.17743304572269955,
+        0.27112330237336113
+      ],
+      "coverage": 0.7357859531772575,
+      "coverageWilson95": [
+        0.6830465272759841,
+        0.7825436219363237
+      ],
+      "coverageNormal": 0.7224080267558528,
+      "bias": -0.10845443381970145,
+      "rmse": 0.1485465851762577,
+      "meanSe": 0.08966156217646774,
+      "meanCensorRate": 0.05852343749999997,
+      "meanSigmaHat": 0.5697112962948817
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 299,
+      "failed": 1,
+      "rejectionRate": 0.10367892976588629,
+      "rejectionWilson95": [
+        0.07400659874452448,
+        0.14340570364329827
+      ],
+      "rejectionNormalRate": 0.11371237458193979,
+      "rejectionNormalWilson95": [
+        0.08252355594633345,
+        0.15470109321648112
+      ],
+      "coverage": 0.8963210702341137,
+      "coverageWilson95": [
+        0.8565942963567016,
+        0.9259934012554755
+      ],
+      "coverageNormal": 0.8862876254180602,
+      "bias": 0.0006165378716356691,
+      "rmse": 0.052082683757332535,
+      "meanSe": 0.04841736693381897,
+      "meanCensorRate": 0.04868098958333333,
+      "meanSigmaHat": 0.5677599001958907
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 296,
+      "failed": 4,
+      "rejectionRate": 0.5371621621621622,
+      "rejectionWilson95": [
+        0.4802463358558613,
+        0.5931257724794174
+      ],
+      "rejectionNormalRate": 0.5405405405405406,
+      "rejectionNormalWilson95": [
+        0.48361085200415355,
+        0.5964314479979689
+      ],
+      "coverage": 0.8885135135135135,
+      "coverageWilson95": [
+        0.8475657470836894,
+        0.919506294603316
+      ],
+      "coverageNormal": 0.8851351351351351,
+      "bias": -0.0016514774138224012,
+      "rmse": 0.05242849007245584,
+      "meanSe": 0.04806628188998126,
+      "meanCensorRate": 0.05148372395833331,
+      "meanSigmaHat": 0.5687496030908289
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 298,
+      "failed": 2,
+      "rejectionRate": 0.9630872483221476,
+      "rejectionWilson95": [
+        0.9351216663016918,
+        0.9792656450979492
+      ],
+      "rejectionNormalRate": 0.9664429530201343,
+      "rejectionNormalWilson95": [
+        0.9393411078100721,
+        0.9816721985997116
+      ],
+      "coverage": 0.8959731543624161,
+      "coverageWilson95": [
+        0.8561257252963577,
+        0.9257416859004368
+      ],
+      "coverageNormal": 0.8926174496644296,
+      "bias": 0.0023418818672650524,
+      "rmse": 0.05047444981687047,
+      "meanSe": 0.0477252056307449,
+      "meanCensorRate": 0.05601171874999996,
+      "meanSigmaHat": 0.5680071624315407
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.09,
+      "rejectionWilson95": [
+        0.06259022560547936,
+        0.12777701079864834
+      ],
+      "rejectionNormalRate": 0.09333333333333334,
+      "rejectionNormalWilson95": [
+        0.06536421957889091,
+        0.1315853970170732
+      ],
+      "coverage": 0.91,
+      "coverageWilson95": [
+        0.8722229892013517,
+        0.9374097743945206
+      ],
+      "coverageNormal": 0.9066666666666666,
+      "bias": 0.0005731952948936714,
+      "rmse": 0.06072606417467139,
+      "meanSe": 0.05545675374016214,
+      "meanCensorRate": 0.0483391927083333,
+      "meanSigmaHat": 0.5692780322357276
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.2,
+      "rejectionWilson95": [
+        0.1586568589669413,
+        0.24892892376778628
+      ],
+      "rejectionNormalRate": 0.2,
+      "rejectionNormalWilson95": [
+        0.1586568589669413,
+        0.24892892376778628
+      ],
+      "coverage": 0.87,
+      "coverageWilson95": [
+        0.8272195707065882,
+        0.9034246305872476
+      ],
+      "coverageNormal": 0.8666666666666667,
+      "bias": -0.04155723027800547,
+      "rmse": 0.07215130305443351,
+      "meanSe": 0.05914732390553982,
+      "meanCensorRate": 0.05052278645833335,
+      "meanSigmaHat": 0.5689001738817339
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.4,
+      "rejectionWilson95": [
+        0.3461651905860969,
+        0.4563634036588123
+      ],
+      "rejectionNormalRate": 0.4033333333333333,
+      "rejectionNormalWilson95": [
+        0.3493821700801514,
+        0.459728804356594
+      ],
+      "coverage": 0.66,
+      "coverageWilson95": [
+        0.604674453304638,
+        0.7112797959035073
+      ],
+      "coverageNormal": 0.6533333333333333,
+      "bias": -0.0982086588379421,
+      "rmse": 0.11801008385517828,
+      "meanSe": 0.0617007438825879,
+      "meanCensorRate": 0.05406966145833336,
+      "meanSigmaHat": 0.5706841373799124
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 290,
+      "failed": 10,
+      "rejectionRate": 0.15172413793103448,
+      "rejectionWilson95": [
+        0.11500608495490601,
+        0.19754837617965082
+      ],
+      "rejectionNormalRate": 0.15862068965517243,
+      "rejectionNormalWilson95": [
+        0.12107559833145703,
+        0.20509164575093036
+      ],
+      "coverage": 0.8482758620689655,
+      "coverageWilson95": [
+        0.8024516238203492,
+        0.8849939150450941
+      ],
+      "coverageNormal": 0.8413793103448276,
+      "bias": 0.007242120173565808,
+      "rmse": 0.059954161808514136,
+      "meanSe": 0.052793291968830335,
+      "meanCensorRate": 0.04832812500000005,
+      "meanSigmaHat": 0.5669842475331903
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 290,
+      "failed": 10,
+      "rejectionRate": 0.43103448275862066,
+      "rejectionWilson95": [
+        0.37530621262518793,
+        0.4885659578965065
+      ],
+      "rejectionNormalRate": 0.44482758620689655,
+      "rejectionNormalWilson95": [
+        0.38872427450812025,
+        0.5023734619092354
+      ],
+      "coverage": 0.8655172413793103,
+      "coverageWilson95": [
+        0.8214383487121443,
+        0.9000391475228752
+      ],
+      "coverageNormal": 0.8620689655172413,
+      "bias": -0.004229489594146144,
+      "rmse": 0.059316743565407774,
+      "meanSe": 0.05448487285931583,
+      "meanCensorRate": 0.05236002604166668,
+      "meanSigmaHat": 0.5673487239562586
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 296,
+      "failed": 4,
+      "rejectionRate": 0.9054054054054054,
+      "rejectionWilson95": [
+        0.866681697478746,
+        0.9337413025424771
+      ],
+      "rejectionNormalRate": 0.9121621621621622,
+      "rejectionNormalWilson95": [
+        0.8744104495835797,
+        0.9393529337713303
+      ],
+      "coverage": 0.8581081081081081,
+      "coverageWilson95": [
+        0.8137586744763253,
+        0.8932816422090885
+      ],
+      "coverageNormal": 0.847972972972973,
+      "bias": -0.0009950547112710644,
+      "rmse": 0.059853020806527206,
+      "meanSe": 0.05338341908828061,
+      "meanCensorRate": 0.0576171875,
+      "meanSigmaHat": 0.5678953949810487
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.09,
+      "rejectionWilson95": [
+        0.06259022560547936,
+        0.12777701079864834
+      ],
+      "rejectionNormalRate": 0.1,
+      "rejectionNormalWilson95": [
+        0.07094791459501532,
+        0.1391664623846215
+      ],
+      "coverage": 0.91,
+      "coverageWilson95": [
+        0.8722229892013517,
+        0.9374097743945206
+      ],
+      "coverageNormal": 0.9,
+      "bias": 0.0039050342064498836,
+      "rmse": 0.06928260503226795,
+      "meanSe": 0.060521203027623094,
+      "meanCensorRate": 0.04684309895833332,
+      "meanSigmaHat": 0.5675883194426938
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.12666666666666668,
+      "rejectionWilson95": [
+        0.09369224846506602,
+        0.16908117004926165
+      ],
+      "rejectionNormalRate": 0.13333333333333333,
+      "rejectionNormalWilson95": [
+        0.09946641683411198,
+        0.1764717620638884
+      ],
+      "coverage": 0.8833333333333333,
+      "coverageWilson95": [
+        0.8420668566758442,
+        0.9149068653853369
+      ],
+      "coverageNormal": 0.8833333333333333,
+      "bias": -0.0504565528144324,
+      "rmse": 0.07724815228634338,
+      "meanSe": 0.06154527291546496,
+      "meanCensorRate": 0.05186588541666666,
+      "meanSigmaHat": 0.5705072566039169
+    },
+    {
+      "nParticipants": 80,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.36333333333333334,
+      "rejectionWilson95": [
+        0.3109540370105783,
+        0.4191683751241309
+      ],
+      "rejectionNormalRate": 0.38333333333333336,
+      "rejectionNormalWilson95": [
+        0.330119832453064,
+        0.43949686083266337
+      ],
+      "coverage": 0.7133333333333334,
+      "coverageWilson95": [
+        0.6597183711272249,
+        0.7615539611503023
+      ],
+      "coverageNormal": 0.69,
+      "bias": -0.10070000041581464,
+      "rmse": 0.11981366042524783,
+      "meanSe": 0.0675258561473571,
+      "meanCensorRate": 0.056833984375000014,
+      "meanSigmaHat": 0.5713255639587995
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 294,
+      "failed": 6,
+      "rejectionRate": 0.11904761904761904,
+      "rejectionWilson95": [
+        0.08685592677859254,
+        0.16106610232061358
+      ],
+      "rejectionNormalRate": 0.12585034013605442,
+      "rejectionNormalWilson95": [
+        0.09269988427144846,
+        0.16865210859384325
+      ],
+      "coverage": 0.8809523809523809,
+      "coverageWilson95": [
+        0.8389338976793864,
+        0.9131440732214074
+      ],
+      "coverageNormal": 0.8741496598639455,
+      "bias": -0.0057725699342112725,
+      "rmse": 0.056739971852667416,
+      "meanSe": 0.04758403663593972,
+      "meanCensorRate": 0.048457031249999984,
+      "meanSigmaHat": 0.5663681824548707
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 294,
+      "failed": 6,
+      "rejectionRate": 0.5272108843537415,
+      "rejectionWilson95": [
+        0.47015905343500497,
+        0.5835608016293375
+      ],
+      "rejectionNormalRate": 0.5510204081632653,
+      "rejectionNormalWilson95": [
+        0.4938709918204659,
+        0.6068537364251761
+      ],
+      "coverage": 0.891156462585034,
+      "coverageWilson95": [
+        0.8503835724291501,
+        0.9218393441207723
+      ],
+      "coverageNormal": 0.8843537414965986,
+      "bias": 0.0009848623050667,
+      "rmse": 0.04941109784408376,
+      "meanSe": 0.04643121584306659,
+      "meanCensorRate": 0.050945963541666674,
+      "meanSigmaHat": 0.5646787472575071
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 294,
+      "failed": 6,
+      "rejectionRate": 0.9591836734693877,
+      "rejectionWilson95": [
+        0.930022885192292,
+        0.9764996690184862
+      ],
+      "rejectionNormalRate": 0.9659863945578231,
+      "rejectionNormalWilson95": [
+        0.9385310701817287,
+        0.9814214477951353
+      ],
+      "coverage": 0.8979591836734694,
+      "coverageWilson95": [
+        0.8580681543148753,
+        0.9275847260011326
+      ],
+      "coverageNormal": 0.8877551020408163,
+      "bias": 0.005107447155677251,
+      "rmse": 0.05018831875283402,
+      "meanSe": 0.046962139998545,
+      "meanCensorRate": 0.05646940104166671,
+      "meanSigmaHat": 0.5666062407684695
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.08,
+      "rejectionWilson95": [
+        0.054346855395144764,
+        0.11627324043347391
+      ],
+      "rejectionNormalRate": 0.1,
+      "rejectionNormalWilson95": [
+        0.07094791459501532,
+        0.1391664623846215
+      ],
+      "coverage": 0.92,
+      "coverageWilson95": [
+        0.8837267595665261,
+        0.9456531446048553
+      ],
+      "coverageNormal": 0.9,
+      "bias": 0.0011451151864011603,
+      "rmse": 0.06242683611207044,
+      "meanSe": 0.05623857130173942,
+      "meanCensorRate": 0.04842317708333333,
+      "meanSigmaHat": 0.5657210509463174
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.18333333333333332,
+      "rejectionWilson95": [
+        0.14364526409824455,
+        0.23102861767730118
+      ],
+      "rejectionNormalRate": 0.20666666666666667,
+      "rejectionNormalWilson95": [
+        0.16469552636242532,
+        0.2560550167559749
+      ],
+      "coverage": 0.8466666666666667,
+      "coverageWilson95": [
+        0.8015339429418983,
+        0.8830335970090831
+      ],
+      "coverageNormal": 0.83,
+      "bias": -0.04474060136451957,
+      "rmse": 0.07955369181335185,
+      "meanSe": 0.058592148470850036,
+      "meanCensorRate": 0.05059960937499997,
+      "meanSigmaHat": 0.5659785354505615
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.36,
+      "rejectionWilson95": [
+        0.30776933517318583,
+        0.4157706967696869
+      ],
+      "rejectionNormalRate": 0.39,
+      "rejectionNormalWilson95": [
+        0.3365300216309911,
+        0.446251432038409
+      ],
+      "coverage": 0.69,
+      "coverageWilson95": [
+        0.6355391960366674,
+        0.739656474898005
+      ],
+      "coverageNormal": 0.67,
+      "bias": -0.09370471426309876,
+      "rmse": 0.11940305006525899,
+      "meanSe": 0.0665117699019619,
+      "meanCensorRate": 0.054571614583333365,
+      "meanSigmaHat": 0.567012974140466
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 280,
+      "failed": 20,
+      "rejectionRate": 0.1357142857142857,
+      "rejectionWilson95": [
+        0.10049762791198734,
+        0.18079129708304265
+      ],
+      "rejectionNormalRate": 0.14285714285714285,
+      "rejectionNormalWilson95": [
+        0.1066959539161715,
+        0.18868534509856383
+      ],
+      "coverage": 0.8642857142857143,
+      "coverageWilson95": [
+        0.8192087029169574,
+        0.8995023720880128
+      ],
+      "coverageNormal": 0.8571428571428571,
+      "bias": 0.00147718561139085,
+      "rmse": 0.059300026003786296,
+      "meanSe": 0.05363908643368169,
+      "meanCensorRate": 0.04843880208333331,
+      "meanSigmaHat": 0.5662264514931645
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 282,
+      "failed": 18,
+      "rejectionRate": 0.45390070921985815,
+      "rejectionWilson95": [
+        0.3968001882971621,
+        0.5122402983163994
+      ],
+      "rejectionNormalRate": 0.48936170212765956,
+      "rejectionNormalWilson95": [
+        0.4315539985510224,
+        0.5474553445136455
+      ],
+      "coverage": 0.875886524822695,
+      "coverageWilson95": [
+        0.8322800878845454,
+        0.9093897904971827
+      ],
+      "coverageNormal": 0.8652482269503546,
+      "bias": 0.0004653391518679727,
+      "rmse": 0.05772586899737098,
+      "meanSe": 0.05304350757536533,
+      "meanCensorRate": 0.05301432291666669,
+      "meanSigmaHat": 0.5661891561896911
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 287,
+      "failed": 13,
+      "rejectionRate": 0.8815331010452961,
+      "rejectionWilson95": [
+        0.8390138106796764,
+        0.9139737478616766
+      ],
+      "rejectionNormalRate": 0.8815331010452961,
+      "rejectionNormalWilson95": [
+        0.8390138106796764,
+        0.9139737478616766
+      ],
+      "coverage": 0.8641114982578397,
+      "coverageWilson95": [
+        0.8196278682417802,
+        0.8989766967588718
+      ],
+      "coverageNormal": 0.8536585365853658,
+      "bias": -0.0017983922879465065,
+      "rmse": 0.062085603887310166,
+      "meanSe": 0.05305190522860757,
+      "meanCensorRate": 0.05719270833333336,
+      "meanSigmaHat": 0.5633015352185501
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.06333333333333334,
+      "rejectionWilson95": [
+        0.040916882383915276,
+        0.09679131248552161
+      ],
+      "rejectionNormalRate": 0.07,
+      "rejectionNormalWilson95": [
+        0.046236944827176336,
+        0.10463601042593323
+      ],
+      "coverage": 0.9366666666666666,
+      "coverageWilson95": [
+        0.9032086875144784,
+        0.9590831176160847
+      ],
+      "coverageNormal": 0.93,
+      "bias": -0.00570487539764792,
+      "rmse": 0.06177340110297135,
+      "meanSe": 0.05889704087793144,
+      "meanCensorRate": 0.04632747395833329,
+      "meanSigmaHat": 0.5647348334469546
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.17,
+      "rejectionWilson95": [
+        0.13173009843992434,
+        0.21661426256827604
+      ],
+      "rejectionNormalRate": 0.18666666666666668,
+      "rejectionNormalWilson95": [
+        0.1466374821326313,
+        0.23461877983475085
+      ],
+      "coverage": 0.7733333333333333,
+      "coverageWilson95": [
+        0.7226746795338672,
+        0.8170804961967142
+      ],
+      "coverageNormal": 0.7533333333333333,
+      "bias": -0.05642836162806239,
+      "rmse": 0.09108561074925939,
+      "meanSe": 0.06149164291642378,
+      "meanCensorRate": 0.05155729166666662,
+      "meanSigmaHat": 0.5657978774120538
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.2833333333333333,
+      "rejectionWilson95": [
+        0.2353308526310286,
+        0.33681443489960794
+      ],
+      "rejectionNormalRate": 0.2966666666666667,
+      "rejectionNormalWilson95": [
+        0.24781139053784687,
+        0.3506634177601352
+      ],
+      "coverage": 0.65,
+      "coverageWilson95": [
+        0.5944391111549903,
+        0.7017679974776458
+      ],
+      "coverageNormal": 0.6366666666666667,
+      "bias": -0.1092611626318226,
+      "rmse": 0.13700538048191466,
+      "meanSe": 0.0711265320418204,
+      "meanCensorRate": 0.057233072916666655,
+      "meanSigmaHat": 0.5667415885337793
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 299,
+      "failed": 1,
+      "rejectionRate": 0.10367892976588629,
+      "rejectionWilson95": [
+        0.07400659874452448,
+        0.14340570364329827
+      ],
+      "rejectionNormalRate": 0.11371237458193979,
+      "rejectionNormalWilson95": [
+        0.08252355594633345,
+        0.15470109321648112
+      ],
+      "coverage": 0.8963210702341137,
+      "coverageWilson95": [
+        0.8565942963567016,
+        0.9259934012554755
+      ],
+      "coverageNormal": 0.8862876254180602,
+      "bias": -0.0010772726537944342,
+      "rmse": 0.0368477192697311,
+      "meanSe": 0.03373875748197281,
+      "meanCensorRate": 0.0479694010416667,
+      "meanSigmaHat": 0.5684628601168283
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 298,
+      "failed": 2,
+      "rejectionRate": 0.7919463087248322,
+      "rejectionWilson95": [
+        0.7422878077813119,
+        0.8341737581010705
+      ],
+      "rejectionNormalRate": 0.8221476510067114,
+      "rejectionNormalWilson95": [
+        0.7747150375847409,
+        0.8613804833889225
+      ],
+      "coverage": 0.9093959731543624,
+      "coverageWilson95": [
+        0.8713868203014867,
+        0.9369845709358771
+      ],
+      "coverageNormal": 0.8959731543624161,
+      "bias": -0.00017208690569407687,
+      "rmse": 0.03503189027689372,
+      "meanSe": 0.032858267455047524,
+      "meanCensorRate": 0.051174804687500006,
+      "meanSigmaHat": 0.5686511106550903
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 298,
+      "failed": 2,
+      "rejectionRate": 1,
+      "rejectionWilson95": [
+        0.9872732565112067,
+        0.9999999999999999
+      ],
+      "rejectionNormalRate": 1,
+      "rejectionNormalWilson95": [
+        0.9872732565112067,
+        0.9999999999999999
+      ],
+      "coverage": 0.8456375838926175,
+      "coverageWilson95": [
+        0.8002432439661392,
+        0.8822342420785204
+      ],
+      "coverageNormal": 0.8456375838926175,
+      "bias": -0.0008707368867903159,
+      "rmse": 0.03921044886609754,
+      "meanSe": 0.032941535189146755,
+      "meanCensorRate": 0.054223958333333315,
+      "meanSigmaHat": 0.5683348008136618
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.06,
+      "rejectionWilson95": [
+        0.038286369524692054,
+        0.09283944515290843
+      ],
+      "rejectionNormalRate": 0.06666666666666667,
+      "rejectionNormalWilson95": [
+        0.043567515545158274,
+        0.10072305951611496
+      ],
+      "coverage": 0.94,
+      "coverageWilson95": [
+        0.9071605548470915,
+        0.9617136304753079
+      ],
+      "coverageNormal": 0.9333333333333333,
+      "bias": 0.0028123972778390334,
+      "rmse": 0.03857299597647194,
+      "meanSe": 0.0397952456803295,
+      "meanCensorRate": 0.04823860677083332,
+      "meanSigmaHat": 0.5682321779454268
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.20666666666666667,
+      "rejectionWilson95": [
+        0.16469552636242532,
+        0.2560550167559749
+      ],
+      "rejectionNormalRate": 0.21333333333333335,
+      "rejectionNormalWilson95": [
+        0.1707525956382275,
+        0.2631627078638455
+      ],
+      "coverage": 0.77,
+      "coverageWilson95": [
+        0.7191446136117753,
+        0.8140281819269698
+      ],
+      "coverageNormal": 0.76,
+      "bias": -0.04914297693331485,
+      "rmse": 0.0667840851792218,
+      "meanSe": 0.04305652077124338,
+      "meanCensorRate": 0.05087272135416665,
+      "meanSigmaHat": 0.5691380987158469
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.5833333333333334,
+      "rejectionWilson95": [
+        0.5268355964602695,
+        0.6377239083356395
+      ],
+      "rejectionNormalRate": 0.59,
+      "rejectionNormalWilson95": [
+        0.5335482149789318,
+        0.6441760502006498
+      ],
+      "coverage": 0.53,
+      "coverageWilson95": [
+        0.4735002333859323,
+        0.5857411883405951
+      ],
+      "coverageNormal": 0.52,
+      "bias": -0.0966812403105768,
+      "rmse": 0.10865420635585679,
+      "meanSe": 0.04827561868996563,
+      "meanCensorRate": 0.054132486979166665,
+      "meanSigmaHat": 0.5713231742626396
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 296,
+      "failed": 4,
+      "rejectionRate": 0.0945945945945946,
+      "rejectionWilson95": [
+        0.06625869745752298,
+        0.13331830252125398
+      ],
+      "rejectionNormalRate": 0.09797297297297297,
+      "rejectionNormalWilson95": [
+        0.06908321317406087,
+        0.13716397847155964
+      ],
+      "coverage": 0.9054054054054054,
+      "coverageWilson95": [
+        0.866681697478746,
+        0.9337413025424771
+      ],
+      "coverageNormal": 0.902027027027027,
+      "bias": 0.003060151785233155,
+      "rmse": 0.03696684889278752,
+      "meanSe": 0.03822286792668171,
+      "meanCensorRate": 0.047484375,
+      "meanSigmaHat": 0.5682166376503206
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 294,
+      "failed": 6,
+      "rejectionRate": 0.6802721088435374,
+      "rejectionWilson95": [
+        0.6249312378184705,
+        0.730962801982798
+      ],
+      "rejectionNormalRate": 0.6870748299319728,
+      "rejectionNormalWilson95": [
+        0.6319471260619919,
+        0.7373768775053623
+      ],
+      "coverage": 0.8809523809523809,
+      "coverageWilson95": [
+        0.8389338976793864,
+        0.9131440732214074
+      ],
+      "coverageNormal": 0.8741496598639455,
+      "bias": -0.0005951745505964488,
+      "rmse": 0.04044047299584764,
+      "meanSe": 0.03765120534307229,
+      "meanCensorRate": 0.05156119791666666,
+      "meanSigmaHat": 0.5683510278802063
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 292,
+      "failed": 8,
+      "rejectionRate": 0.9965753424657534,
+      "rejectionWilson95": [
+        0.9808595581993994,
+        0.9993952078365042
+      ],
+      "rejectionNormalRate": 0.9965753424657534,
+      "rejectionNormalWilson95": [
+        0.9808595581993994,
+        0.9993952078365042
+      ],
+      "coverage": 0.8732876712328768,
+      "coverageWilson95": [
+        0.8302260507356882,
+        0.9066551182154394
+      ],
+      "coverageNormal": 0.8698630136986302,
+      "bias": -0.0010082840738869347,
+      "rmse": 0.042204546355581775,
+      "meanSe": 0.03701223603352358,
+      "meanCensorRate": 0.057769531249999985,
+      "meanSigmaHat": 0.5680280992997013
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.06666666666666667,
+      "rejectionWilson95": [
+        0.043567515545158274,
+        0.10072305951611496
+      ],
+      "rejectionNormalRate": 0.07,
+      "rejectionNormalWilson95": [
+        0.046236944827176336,
+        0.10463601042593323
+      ],
+      "coverage": 0.9333333333333333,
+      "coverageWilson95": [
+        0.899276940483885,
+        0.9564324844548417
+      ],
+      "coverageNormal": 0.93,
+      "bias": -0.000578952545676604,
+      "rmse": 0.043932368000330665,
+      "meanSe": 0.042564922060922744,
+      "meanCensorRate": 0.04835253906249997,
+      "meanSigmaHat": 0.5699572281335245
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.18,
+      "rejectionWilson95": [
+        0.1406583026966649,
+        0.2274331988870445
+      ],
+      "rejectionNormalRate": 0.19333333333333333,
+      "rejectionNormalWilson95": [
+        0.15263726685545376,
+        0.2417837554956011
+      ],
+      "coverage": 0.7666666666666667,
+      "coverageWilson95": [
+        0.715618653578636,
+        0.8109717617682728
+      ],
+      "coverageNormal": 0.7566666666666667,
+      "bias": -0.055551331213574,
+      "rmse": 0.07289910895560808,
+      "meanSe": 0.04652584070431106,
+      "meanCensorRate": 0.05185774739583334,
+      "meanSigmaHat": 0.5704711324603595
+    },
+    {
+      "nParticipants": 160,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.4066666666666667,
+      "rejectionWilson95": [
+        0.3526017598634212,
+        0.46309159476516065
+      ],
+      "rejectionNormalRate": 0.43,
+      "rejectionNormalWilson95": [
+        0.3752111767337645,
+        0.48655883923767185
+      ],
+      "coverage": 0.4666666666666667,
+      "coverageWilson95": [
+        0.4109911056670424,
+        0.5231850924145939
+      ],
+      "coverageNormal": 0.45666666666666667,
+      "bias": -0.10991704817900903,
+      "rmse": 0.12404387082260068,
+      "meanSe": 0.053037157297449324,
+      "meanCensorRate": 0.05730175781249996,
+      "meanSigmaHat": 0.5715284193883828
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 294,
+      "failed": 6,
+      "rejectionRate": 0.09523809523809523,
+      "rejectionWilson95": [
+        0.06671518292904134,
+        0.13420197298886516
+      ],
+      "rejectionNormalRate": 0.10204081632653061,
+      "rejectionNormalWilson95": [
+        0.07241527399886741,
+        0.1419318456851247
+      ],
+      "coverage": 0.9047619047619048,
+      "coverageWilson95": [
+        0.865798027011135,
+        0.9332848170709587
+      ],
+      "coverageNormal": 0.8979591836734694,
+      "bias": 0.002956149002615048,
+      "rmse": 0.033979027451081174,
+      "meanSe": 0.03294754493020715,
+      "meanCensorRate": 0.04949869791666671,
+      "meanSigmaHat": 0.5660515733610976
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 297,
+      "failed": 3,
+      "rejectionRate": 0.7542087542087542,
+      "rejectionWilson95": [
+        0.7022017432941666,
+        0.7997237579047828
+      ],
+      "rejectionNormalRate": 0.7710437710437711,
+      "rejectionNormalWilson95": [
+        0.7199785401371334,
+        0.8151870604789652
+      ],
+      "coverage": 0.8888888888888888,
+      "coverageWilson95": [
+        0.8480651079557262,
+        0.9197811885804148
+      ],
+      "coverageNormal": 0.8855218855218855,
+      "bias": -0.0009671024590459833,
+      "rmse": 0.03581082770208894,
+      "meanSe": 0.03340244273224343,
+      "meanCensorRate": 0.051503906250000016,
+      "meanSigmaHat": 0.562554377277958
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 297,
+      "failed": 3,
+      "rejectionRate": 1,
+      "rejectionWilson95": [
+        0.9872309526893243,
+        0.9999999999999999
+      ],
+      "rejectionNormalRate": 1,
+      "rejectionNormalWilson95": [
+        0.9872309526893243,
+        0.9999999999999999
+      ],
+      "coverage": 0.8754208754208754,
+      "coverageWilson95": [
+        0.8330031552878001,
+        0.9082510617146218
+      ],
+      "coverageNormal": 0.8686868686868687,
+      "bias": 0.0002932884909299557,
+      "rmse": 0.036108715919724,
+      "meanSe": 0.033268527806565584,
+      "meanCensorRate": 0.05484407552083329,
+      "meanSigmaHat": 0.5635574963975574
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.06,
+      "rejectionWilson95": [
+        0.038286369524692054,
+        0.09283944515290843
+      ],
+      "rejectionNormalRate": 0.06666666666666667,
+      "rejectionNormalWilson95": [
+        0.043567515545158274,
+        0.10072305951611496
+      ],
+      "coverage": 0.94,
+      "coverageWilson95": [
+        0.9071605548470915,
+        0.9617136304753079
+      ],
+      "coverageNormal": 0.9333333333333333,
+      "bias": -0.0015070505317292006,
+      "rmse": 0.04255482817933822,
+      "meanSe": 0.039780220366102,
+      "meanCensorRate": 0.04825358072916665,
+      "meanSigmaHat": 0.5667693750081594
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.2833333333333333,
+      "rejectionWilson95": [
+        0.2353308526310286,
+        0.33681443489960794
+      ],
+      "rejectionNormalRate": 0.30333333333333334,
+      "rejectionNormalWilson95": [
+        0.2540711301237818,
+        0.3575684385578729
+      ],
+      "coverage": 0.81,
+      "coverageWilson95": [
+        0.7617962081751881,
+        0.8503651496655933
+      ],
+      "coverageNormal": 0.7933333333333333,
+      "bias": -0.045381339919195185,
+      "rmse": 0.0664653081112261,
+      "meanSe": 0.04365872587528995,
+      "meanCensorRate": 0.0504345703125,
+      "meanSigmaHat": 0.5651132125753884
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.5233333333333333,
+      "rejectionWilson95": [
+        0.466878323217167,
+        0.5791983381256874
+      ],
+      "rejectionNormalRate": 0.5466666666666666,
+      "rejectionNormalWilson95": [
+        0.49009847513929183,
+        0.6020548475464171
+      ],
+      "coverage": 0.6033333333333334,
+      "coverageWilson95": [
+        0.5470046178899679,
+        0.6570491680569592
+      ],
+      "coverageNormal": 0.5733333333333334,
+      "bias": -0.09080684990640732,
+      "rmse": 0.10771143950676049,
+      "meanSe": 0.05221049220128113,
+      "meanCensorRate": 0.05366210937499999,
+      "meanSigmaHat": 0.5667775154869739
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 284,
+      "failed": 16,
+      "rejectionRate": 0.15845070422535212,
+      "rejectionWilson95": [
+        0.12057836050244462,
+        0.20543950782399073
+      ],
+      "rejectionNormalRate": 0.1619718309859155,
+      "rejectionNormalWilson95": [
+        0.12368281028833164,
+        0.2092833274368003
+      ],
+      "coverage": 0.8415492957746479,
+      "coverageWilson95": [
+        0.7945604921760092,
+        0.8794216394975554
+      ],
+      "coverageNormal": 0.8380281690140845,
+      "bias": 0.0014241960976142396,
+      "rmse": 0.04384542639885849,
+      "meanSe": 0.036939560332660215,
+      "meanCensorRate": 0.047391276041666666,
+      "meanSigmaHat": 0.5661870227385266
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 287,
+      "failed": 13,
+      "rejectionRate": 0.6759581881533101,
+      "rejectionWilson95": [
+        0.6197965527243443,
+        0.7274716820367364
+      ],
+      "rejectionNormalRate": 0.7003484320557491,
+      "rejectionNormalWilson95": [
+        0.6449873387287757,
+        0.7504170869892866
+      ],
+      "coverage": 0.8536585365853658,
+      "coverageWilson95": [
+        0.8080991443770836,
+        0.8898756244991478
+      ],
+      "coverageNormal": 0.8432055749128919,
+      "bias": 0.00008865440391251567,
+      "rmse": 0.04187638139072888,
+      "meanSe": 0.036632410525135266,
+      "meanCensorRate": 0.05233886718749999,
+      "meanSigmaHat": 0.5635690206853908
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 290,
+      "failed": 10,
+      "rejectionRate": 0.9896551724137931,
+      "rejectionWilson95": [
+        0.9700318819925087,
+        0.9964757073034609
+      ],
+      "rejectionNormalRate": 0.993103448275862,
+      "rejectionNormalWilson95": [
+        0.9752073059031355,
+        0.9981066748667494
+      ],
+      "coverage": 0.8517241379310345,
+      "coverageWilson95": [
+        0.8062338643093815,
+        0.8880180660299771
+      ],
+      "coverageNormal": 0.8448275862068966,
+      "bias": -0.0005438271830497801,
+      "rmse": 0.04355077664288514,
+      "meanSe": 0.03794159504862383,
+      "meanCensorRate": 0.05698567708333331,
+      "meanSigmaHat": 0.564252135162252
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.10333333333333333,
+      "rejectionWilson95": [
+        0.07375658473854114,
+        0.142940172432932
+      ],
+      "rejectionNormalRate": 0.10666666666666667,
+      "rejectionNormalWilson95": [
+        0.07657584904594214,
+        0.14670328831736743
+      ],
+      "coverage": 0.8966666666666666,
+      "coverageWilson95": [
+        0.8570598275670679,
+        0.9262434152614588
+      ],
+      "coverageNormal": 0.8933333333333333,
+      "bias": -0.0003373835252695834,
+      "rmse": 0.04514630896964459,
+      "meanSe": 0.041687822136078044,
+      "meanCensorRate": 0.04768098958333333,
+      "meanSigmaHat": 0.5658430194465875
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 299,
+      "failed": 1,
+      "rejectionRate": 0.2408026755852843,
+      "rejectionWilson95": [
+        0.19582263295586863,
+        0.29235840869017576
+      ],
+      "rejectionNormalRate": 0.27424749163879597,
+      "rejectionNormalWilson95": [
+        0.22678303988735943,
+        0.32743915767532433
+      ],
+      "coverage": 0.7959866220735786,
+      "coverageWilson95": [
+        0.7466910104342226,
+        0.8377732194280363
+      ],
+      "coverageNormal": 0.7859531772575251,
+      "bias": -0.047802873555193144,
+      "rmse": 0.07471747797948479,
+      "meanSe": 0.04685808498219419,
+      "meanCensorRate": 0.05122428385416666,
+      "meanSigmaHat": 0.5666198910409423
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 32,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.35,
+      "rejectionWilson95": [
+        0.29823200252235404,
+        0.4055608888450096
+      ],
+      "rejectionNormalRate": 0.36333333333333334,
+      "rejectionNormalWilson95": [
+        0.3109540370105783,
+        0.4191683751241309
+      ],
+      "coverage": 0.57,
+      "coverageWilson95": [
+        0.513441160762328,
+        0.6247888232662354
+      ],
+      "coverageNormal": 0.5533333333333333,
+      "bias": -0.1091624386778012,
+      "rmse": 0.12555031874973513,
+      "meanSe": 0.05856461123367726,
+      "meanCensorRate": 0.057598958333333304,
+      "meanSigmaHat": 0.568044804308127
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.10666666666666667,
+      "rejectionWilson95": [
+        0.07657584904594214,
+        0.14670328831736743
+      ],
+      "rejectionNormalRate": 0.11333333333333333,
+      "rejectionNormalWilson95": [
+        0.082244501875291,
+        0.15419939587169124
+      ],
+      "coverage": 0.8933333333333333,
+      "coverageWilson95": [
+        0.8532967116826325,
+        0.9234241509540578
+      ],
+      "coverageNormal": 0.8866666666666667,
+      "bias": -0.0025702259628947754,
+      "rmse": 0.02663692534352673,
+      "meanSe": 0.02441574845512467,
+      "meanCensorRate": 0.04886995442708334,
+      "meanSigmaHat": 0.5697542165165128
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 299,
+      "failed": 1,
+      "rejectionRate": 0.9431438127090301,
+      "rejectionWilson95": [
+        0.9108431304095046,
+        0.9642021854859679
+      ],
+      "rejectionNormalRate": 0.9431438127090301,
+      "rejectionNormalWilson95": [
+        0.9108431304095046,
+        0.9642021854859679
+      ],
+      "coverage": 0.8996655518394648,
+      "coverageWilson95": [
+        0.8603801426487186,
+        0.9288116705551225
+      ],
+      "coverageNormal": 0.8896321070234113,
+      "bias": -0.0008041409542036321,
+      "rmse": 0.025909010797598192,
+      "meanSe": 0.023835080531449667,
+      "meanCensorRate": 0.05047493489583333,
+      "meanSigmaHat": 0.5677716630273754
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 299,
+      "failed": 1,
+      "rejectionRate": 1,
+      "rejectionWilson95": [
+        0.9873152809537594,
+        0.9999999999999999
+      ],
+      "rejectionNormalRate": 1,
+      "rejectionNormalWilson95": [
+        0.9873152809537594,
+        0.9999999999999999
+      ],
+      "coverage": 0.8862876254180602,
+      "coverageWilson95": [
+        0.8452989067835188,
+        0.9174764440536665
+      ],
+      "coverageNormal": 0.882943143812709,
+      "bias": 0.0003137189137859573,
+      "rmse": 0.026268628756306197,
+      "meanSe": 0.02484092965067045,
+      "meanCensorRate": 0.05495833333333338,
+      "meanSigmaHat": 0.5690777225973775
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.08333333333333333,
+      "rejectionWilson95": [
+        0.057080874056394275,
+        0.12012160196406074
+      ],
+      "rejectionNormalRate": 0.09,
+      "rejectionNormalWilson95": [
+        0.06259022560547936,
+        0.12777701079864834
+      ],
+      "coverage": 0.9166666666666666,
+      "coverageWilson95": [
+        0.8798783980359391,
+        0.9429191259436057
+      ],
+      "coverageNormal": 0.91,
+      "bias": 0.0005282285676659384,
+      "rmse": 0.03048658368535555,
+      "meanSe": 0.028620973243585913,
+      "meanCensorRate": 0.047990234374999996,
+      "meanSigmaHat": 0.5699810698406319
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.37333333333333335,
+      "rejectionWilson95": [
+        0.32052468559554903,
+        0.42934486711466924
+      ],
+      "rejectionNormalRate": 0.37333333333333335,
+      "rejectionNormalWilson95": [
+        0.32052468559554903,
+        0.42934486711466924
+      ],
+      "coverage": 0.6866666666666666,
+      "coverageWilson95": [
+        0.6320976883026915,
+        0.7365156024401446
+      ],
+      "coverageNormal": 0.6766666666666666,
+      "bias": -0.04949290099711641,
+      "rmse": 0.060571427456538596,
+      "meanSe": 0.03244457960353749,
+      "meanCensorRate": 0.05148942057291664,
+      "meanSigmaHat": 0.570926127595235
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "balanced",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.7666666666666667,
+      "rejectionWilson95": [
+        0.715618653578636,
+        0.8109717617682728
+      ],
+      "rejectionNormalRate": 0.7733333333333333,
+      "rejectionNormalWilson95": [
+        0.7226746795338672,
+        0.8170804961967142
+      ],
+      "coverage": 0.30666666666666664,
+      "coverageWilson95": [
+        0.2572057600770161,
+        0.3610161887964749
+      ],
+      "coverageNormal": 0.29333333333333333,
+      "bias": -0.09325701837302047,
+      "rmse": 0.10080225100838398,
+      "meanSe": 0.038179685969746066,
+      "meanCensorRate": 0.054840494791666666,
+      "meanSigmaHat": 0.5722442389399506
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0,
+      "replications": 300,
+      "valid": 294,
+      "failed": 6,
+      "rejectionRate": 0.11904761904761904,
+      "rejectionWilson95": [
+        0.08685592677859254,
+        0.16106610232061358
+      ],
+      "rejectionNormalRate": 0.12244897959183673,
+      "rejectionNormalWilson95": [
+        0.08977341781669253,
+        0.16486359316555638
+      ],
+      "coverage": 0.8809523809523809,
+      "coverageWilson95": [
+        0.8389338976793864,
+        0.9131440732214074
+      ],
+      "coverageNormal": 0.8775510204081632,
+      "bias": 0.002864349498555208,
+      "rmse": 0.029267268643923115,
+      "meanSe": 0.027620712969444593,
+      "meanCensorRate": 0.047513183593749994,
+      "meanSigmaHat": 0.568250260407012
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 297,
+      "failed": 3,
+      "rejectionRate": 0.8585858585858586,
+      "rejectionWilson95": [
+        0.8143669984991653,
+        0.8936471190861077
+      ],
+      "rejectionNormalRate": 0.8754208754208754,
+      "rejectionNormalWilson95": [
+        0.8330031552878001,
+        0.9082510617146218
+      ],
+      "coverage": 0.8653198653198653,
+      "coverageWilson95": [
+        0.821797867844066,
+        0.8995122895080665
+      ],
+      "coverageNormal": 0.8585858585858586,
+      "bias": -0.0006748262865635276,
+      "rmse": 0.031771386534936906,
+      "meanSe": 0.027658795613456428,
+      "meanCensorRate": 0.05176757812499997,
+      "meanSigmaHat": 0.5689669136284031
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 295,
+      "failed": 5,
+      "rejectionRate": 1,
+      "rejectionWilson95": [
+        0.9871454956890737,
+        1
+      ],
+      "rejectionNormalRate": 1,
+      "rejectionNormalWilson95": [
+        0.9871454956890737,
+        1
+      ],
+      "coverage": 0.8677966101694915,
+      "coverageWilson95": [
+        0.8243764692644361,
+        0.9017610648526114
+      ],
+      "coverageNormal": 0.864406779661017,
+      "bias": 0.0006155832299219959,
+      "rmse": 0.028512690198937523,
+      "meanSe": 0.026870796101910482,
+      "meanCensorRate": 0.0575263671875,
+      "meanSigmaHat": 0.5693205092160074
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.08,
+      "rejectionWilson95": [
+        0.054346855395144764,
+        0.11627324043347391
+      ],
+      "rejectionNormalRate": 0.08333333333333333,
+      "rejectionNormalWilson95": [
+        0.057080874056394275,
+        0.12012160196406074
+      ],
+      "coverage": 0.92,
+      "coverageWilson95": [
+        0.8837267595665261,
+        0.9456531446048553
+      ],
+      "coverageNormal": 0.9166666666666666,
+      "bias": 0.0021459449306192157,
+      "rmse": 0.03227641174295087,
+      "meanSe": 0.03012520873947823,
+      "meanCensorRate": 0.04756184895833336,
+      "meanSigmaHat": 0.5689729900209698
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.1,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.25333333333333335,
+      "rejectionWilson95": [
+        0.20744975020452644,
+        0.30545411559958296
+      ],
+      "rejectionNormalRate": 0.27,
+      "rejectionNormalWilson95": [
+        0.22290402938898543,
+        0.32291173737430573
+      ],
+      "coverage": 0.68,
+      "coverageWilson95": [
+        0.6252238889196531,
+        0.7302246414395104
+      ],
+      "coverageNormal": 0.6766666666666666,
+      "bias": -0.054571946057893554,
+      "rmse": 0.064398577913172,
+      "meanSe": 0.035030592744971244,
+      "meanCensorRate": 0.051694824218750025,
+      "meanSigmaHat": 0.570851654542214
+    },
+    {
+      "nParticipants": 320,
+      "nItems": 64,
+      "mix": "aligned",
+      "codingError": 0.1,
+      "tau": 0.2,
+      "replications": 300,
+      "valid": 300,
+      "failed": 0,
+      "rejectionRate": 0.51,
+      "rejectionWilson95": [
+        0.45366418945602693,
+        0.5660829511194823
+      ],
+      "rejectionNormalRate": 0.5133333333333333,
+      "rejectionNormalWilson95": [
+        0.4569640167618392,
+        0.5693655040055061
+      ],
+      "coverage": 0.2633333333333333,
+      "coverageWilson95": [
+        0.21671150294236005,
+        0.3159395034372583
+      ],
+      "coverageNormal": 0.25333333333333335,
+      "bias": -0.11325238613034737,
+      "rmse": 0.12165771779667019,
+      "meanSe": 0.043992360542319954,
+      "meanCensorRate": 0.05680289713541661,
+      "meanSigmaHat": 0.572122141483495
+    }
+  ]
+}
