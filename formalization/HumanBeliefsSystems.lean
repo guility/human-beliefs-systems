@@ -3,3 +3,4 @@ import HumanBeliefsSystems.ContinuousDynamics
 import HumanBeliefsSystems.AffectiveDynamics
 import HumanBeliefsSystems.DecisionDynamics
 import HumanBeliefsSystems.SocialAggregation
+import HumanBeliefsSystems.SocialDynamics
