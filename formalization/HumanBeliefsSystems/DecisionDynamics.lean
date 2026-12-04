@@ -30,6 +30,41 @@ def candidateActionInput {ι : Type*} (beliefs : Finset ι) (action : Nat)
     (mapsTo : ι → Nat) (endorsement activation : ι → ℝ) (baseline : ℝ) : ℝ :=
   baseline + beliefSupportForAction beliefs action mapsTo endorsement activation
 
+/-!
+## Consequence of the v2 singleton action mapping
+
+In the current fictional-task draft, each position maps to exactly one of two
+actions. This small model makes explicit that the mapping itself changes the
+accumulator inputs, even when both belief supports and both baselines are equal.
+-/
+
+/-- Input to one of two actions from two belief positions with singleton routes. -/
+def twoPositionActionInput (baseline support₀ support₁ : ℝ)
+    (route : Fin 2 → Fin 2) (action : Fin 2) : ℝ :=
+  baseline
+    + (if route 0 = action then support₀ else 0)
+    + (if route 1 = action then support₁ else 0)
+
+/-- The two positions support different alternatives. -/
+def splitRoute (position : Fin 2) : Fin 2 := position
+
+/-- Both positions support the first alternative. -/
+def commonFirstRoute (_position : Fin 2) : Fin 2 := 0
+
+/-- With equal baselines and supports, split routes give equal alternative inputs. -/
+theorem split_routes_equal_inputs (baseline support : ℝ) :
+    twoPositionActionInput baseline support support splitRoute 0 =
+      twoPositionActionInput baseline support support splitRoute 1 := by
+  simp [twoPositionActionInput, splitRoute]
+
+/-- With equal baselines and supports, a shared route creates a `2 * support` input margin. -/
+theorem common_route_input_margin (baseline support : ℝ) :
+    twoPositionActionInput baseline support support commonFirstRoute 0 -
+      twoPositionActionInput baseline support support commonFirstRoute 1 =
+        2 * support := by
+  simp [twoPositionActionInput, commonFirstRoute]
+  ring
+
 theorem belief_support_for_action_nonneg {ι : Type*} (beliefs : Finset ι)
     (action : Nat) (mapsTo : ι → Nat) (endorsement activation : ι → ℝ)
     (hEndorsement : ∀ i ∈ beliefs, 0 ≤ endorsement i)
