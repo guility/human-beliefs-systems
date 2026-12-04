@@ -1,3 +1,4 @@
 import HumanBeliefsSystems.Model
 import HumanBeliefsSystems.ContinuousDynamics
+import HumanBeliefsSystems.AffectiveDynamics
 import HumanBeliefsSystems.DecisionDynamics
