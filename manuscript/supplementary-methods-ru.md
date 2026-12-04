@@ -135,3 +135,11 @@ def graphAt (g : TemporalGraph) : Nat → BeliefGraph
 ### S2.3. Границы социальных входов
 
 Модуль `SocialSignals.lean` формализует две функции агрегации воспринятых сообщений из раздела 4.5. Экспозиция считает невырожденные сообщения и после ограничения лежит в \([0,1]\). Взвешенный по контакту и доверию средний знак сообщения лежит в \([-1,1]\); при нулевой суммарной массе доверия он задан равным нулю. Эти границы проверяются для уже воспринятых сигналов; вероятность отправки, ошибки распознавания, доверие и их психологические связи не оценены и не доказаны.
+
+## Литература к дополнительным материалам
+
+Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2011). Robust Inference With Multiway Clustering. *Journal of Business & Economic Statistics, 29*(2), 238–249. [https://doi.org/10.1198/jbes.2010.07136](https://doi.org/10.1198/jbes.2010.07136)
+
+Menzel, K. (2021). Bootstrap With Cluster-Dependence in Two or More Dimensions. *Econometrica, 89*(5), 2143–2188. [https://doi.org/10.3982/ECTA15383](https://doi.org/10.3982/ECTA15383)
+
+The mathlib Community. (2020). The Lean Mathematical Library. In *Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP '20)*. ACM. [https://doi.org/10.1145/3372885.3373824](https://doi.org/10.1145/3372885.3373824)

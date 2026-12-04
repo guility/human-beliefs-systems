@@ -538,7 +538,7 @@ L^{\mathrm{share}}_{i,t+\Delta}
 
 ## 5. Проверяемая спецификация на Lean 4
 
-Lean здесь используется как проверяемый язык спецификации: он удостоверяет следствия выбранных определений и явных предпосылок, но не психологическую истинность модели. Формальная реализация разделяет конечную типизированную модель, непрерывный логистический оператор и отдельные модули для выбора, аффекта и групповой динамики. Основные доказанные свойства сведены ниже; полные определения и ограничения приведены в [дополнительной спецификации](supplementary-methods-ru.md) и [репозитории Lean](../formalization/README.md).
+Lean здесь используется как проверяемый язык спецификации: он удостоверяет следствия выбранных определений и явных предпосылок, но не психологическую истинность модели. Формальная реализация на Lean 4.36.0 и Mathlib v4.36.0 [The mathlib Community, 2020] разделяет конечную типизированную модель, непрерывный логистический оператор и отдельные модули для выбора, аффекта и групповой динамики. Основные доказанные свойства сведены ниже; полные определения и ограничения приведены в [дополнительной спецификации](supplementary-methods-ru.md) и [репозитории Lean](../formalization/README.md).
 
 | Модуль | Что проверяется | Что не устанавливается |
 |---|---|---|
@@ -710,8 +710,6 @@ Busemeyer, J. R., & Townsend, J. T. (1993). Decision Field Theory: A Dynamic-Cog
 
 Buttlar, B., Pauer, S., & van Harreveld, F. (2025). The Model of Ambivalent Choice and Dissonant Commitment: An Integration of Dissonance and Ambivalence Frameworks. *European Review of Social Psychology, 36*(1), 195–237. [https://doi.org/10.1080/10463283.2024.2373547](https://doi.org/10.1080/10463283.2024.2373547)
 
-Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2011). Robust Inference With Multiway Clustering. *Journal of Business & Economic Statistics, 29*(2), 238–249. [https://doi.org/10.1198/jbes.2010.07136](https://doi.org/10.1198/jbes.2010.07136)
-
 Chandramouli, S., Shi, D., Putkonen, A., De Peuter, S., Zhang, S., Jokinen, J. P. P., Howes, A., & Oulasvirta, A. (2024). A Workflow for Building Computationally Rational Models of Human Behavior. *Computational Brain & Behavior, 7*(3), 399–419. [https://doi.org/10.1007/s42113-024-00208-6](https://doi.org/10.1007/s42113-024-00208-6)
 
 Clemm von Hohenberg, B., & Guess, A. M. (2023). When Do Sources Persuade? The Effect of Source Credibility on Opinion Change. *Journal of Experimental Political Science, 10*(3), 328–342. [https://doi.org/10.1017/XPS.2022.2](https://doi.org/10.1017/XPS.2022.2)
@@ -797,8 +795,6 @@ Maia, T. V., & McClelland, J. L. (2004). A Reexamination of the Evidence for the
 Mellers, B., Ungar, L., Baron, J., Ramos, J., Gurcay, B., Fincher, K., Scott, S. E., Moore, D., Atanasov, P., Swift, S. A., Murray, T., Stone, E., & Tetlock, P. E. (2014). Psychological Strategies for Winning a Geopolitical Forecasting Tournament. *Psychological Science, 25*(5), 1106–1115. [https://doi.org/10.1177/0956797614524255](https://doi.org/10.1177/0956797614524255)
 
 Mellers, B., Stone, E., Murray, T., Minster, A., Rohrbaugh, N., Bishop, M., Chen, E., Baker, J., Hou, Y., Horowitz, M., Ungar, L., & Tetlock, P. E. (2015). Identifying and Cultivating Superforecasters as a Method of Improving Probabilistic Predictions. *Perspectives on Psychological Science, 10*(3), 267–281. [https://doi.org/10.1177/1745691615577794](https://doi.org/10.1177/1745691615577794)
-
-Menzel, K. (2021). Bootstrap With Cluster-Dependence in Two or More Dimensions. *Econometrica, 89*(5), 2143–2188. [https://doi.org/10.3982/ECTA15383](https://doi.org/10.3982/ECTA15383); см. также [онлайн-дополнение, §§C.1–C.2](https://www.econometricsociety.org/publications/econometrica/browse/2021/09/01/bootstrap-cluster-dependence-two-or-more-dimensions/supp/ecta200308-sup-0001-onlineappendix.pdf).
 
 Millgram, E., & Thagard, P. (1996). Deliberative Coherence. *Synthese, 108*(1), 63–88. [https://doi.org/10.1007/BF00414005](https://doi.org/10.1007/BF00414005)
 
