@@ -58,6 +58,7 @@ Thresholding also discards activation magnitude and makes the result depend on t
 3. Change the primary randomized factorial claim from `K×A×D` to `K×Z×D` if the manipulated factor is cue assignment. Keep any `K×A_obs×D` or `K×M×D` result secondary and associational unless a causal mediation/IV estimand is preregistered with assumptions.
 4. Describe the manipulation check as an effect of randomized cue assignment on measured activation, not proof that every `Z=1` trial attained coactivation or every `Z=0` trial did not.
 5. Keep all randomized trials in the primary analysis, including trials with low measured activation. Handle timeouts under the prespecified censored-outcome estimand rather than dropping trials based on post-assignment activation or response completion.
+6. Use the [visual cue-presentation prototype](h2b-cue-presentation-prototype.md) as a feasibility candidate: both contents remain visible while two neutral markers are distributed across both positions or concentrated on one. Describe the randomized contrast as a cue-package ITT, since spatial attention can affect latency through paths other than belief activation.
 
 ## Primary methodological sources
 
