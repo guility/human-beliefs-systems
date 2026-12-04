@@ -144,4 +144,27 @@ theorem samCumulativeProbability_bounded (parameters : SamMeasurementParameters)
   · exact Real.sigmoid_nonneg _
   · exact Real.sigmoid_le_one _
 
+theorem samCumulativeProbability_strictMono_cutpoints
+    (parameters : SamMeasurementParameters) (state : AffectState)
+    (dimension : AffectDimension) {lower upper : Fin 8}
+    (h : lower.val < upper.val) :
+    samCumulativeProbability parameters state dimension lower <
+      samCumulativeProbability parameters state dimension upper := by
+  have hThresholds := parameters.thresholds_ordered lower upper h
+  unfold samCumulativeProbability
+  apply Real.sigmoid_strictMono
+  linarith
+
+theorem samCumulativeProbability_antitone_in_latent
+    (parameters : SamMeasurementParameters) (lowerState upperState : AffectState)
+    (dimension : AffectDimension) (cutpoint : Fin 8)
+    (h : lowerState.component dimension ≤ upperState.component dimension) :
+    samCumulativeProbability parameters upperState dimension cutpoint ≤
+      samCumulativeProbability parameters lowerState dimension cutpoint := by
+  have hLoading : 0 ≤ parameters.loading := le_of_lt parameters.loading_pos
+  have hProduct := mul_le_mul_of_nonneg_left h hLoading
+  unfold samCumulativeProbability
+  apply Real.sigmoid_monotone
+  linarith
+
 end HumanBeliefsSystems
