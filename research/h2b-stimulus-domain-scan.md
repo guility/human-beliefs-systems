@@ -38,3 +38,7 @@
 - Vlasceanu, M., & Coman, A. (2022). “The Impact of Social Norms on Health-related Belief Update.” *Applied Psychology: Health and Well-Being, 14*(2), 453–464. [DOI](https://doi.org/10.1111/aphw.12313); [materials/data OSF](https://osf.io/7nvcf/).
 - Nagler, R. H., et al. (2022). “Effects of Prior Exposure to Conflicting Health Information on Responses to Subsequent Unrelated Health Messages.” *Annals of Behavioral Medicine, 56*(5), 498–511. [DOI](https://doi.org/10.1093/abm/kaab069).
 - Barnes, R. M., et al. (2016). “Replication Rate, Framing, and Format Affect Attitudes and Decisions about Science Claims.” *Frontiers in Psychology, 7*, 1826. [DOI and supplementary stimuli](https://doi.org/10.3389/fpsyg.2016.01826).
+
+## Решение автора по домену — 2026-12-04
+
+После завершения аудита автор выбрал вымышленную техническую систему для чернового первого пилота. Это обновляет приведённую выше рекомендацию и снимает вопрос о выборе широкой предметной области; точные сценарии, action mapping и способ их предъявления остаются непроверенными. Подготовлен [черновой банк из 12 кандидатных пар](h2b-stimulus-bank-prototype.md), по три на каждую страту `K×D`. Он требует независимого кодирования и пилота и не является подтверждающим набором.
