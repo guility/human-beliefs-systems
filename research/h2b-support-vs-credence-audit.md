@@ -24,4 +24,5 @@
 ## Связанные материалы
 
 - [Рабочая схема измерения H2b](h2b-measurement-operationalization.md)
+- [Первично-источниковый аудит порядковой шкалы и входа LCA](h2b-endorsement-scale-primary-audit.md)
 - [Рукопись](../manuscript/dynamic-belief-graph-ru.md)

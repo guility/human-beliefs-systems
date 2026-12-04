@@ -62,7 +62,7 @@ structure Belief where
       the current task context is supplied separately. -/
   proposition : Nat
   stance : Stance
-  credence : Score
+  endorsement : Score
   reportConfidence : Score
   accessibility : Score
   activation : Score
@@ -186,8 +186,8 @@ theorem action_set_conflict_requires_nonempty_disjoint_lists
   exact ⟨hLeft, hRight, hDisjoint⟩
 
 /-! The threshold is applied to representation activation, not directly to
-credence. In the manuscript's candidate transition, credence may affect
-activation indirectly; the decision input also uses credence times activation.
+endorsement. In the manuscript's candidate transition, endorsement may affect
+activation indirectly; the decision input also uses endorsement times activation.
 This predicate therefore formalizes a coactivation gate, not a minimum-belief
 strength rule. -/
 def conflictPotential (g : BeliefGraph) (x y : Belief) (threshold : Score)
@@ -196,10 +196,10 @@ def conflictPotential (g : BeliefGraph) (x y : Belief) (threshold : Score)
     activeAt threshold x && activeAt threshold y &&
     actionSetsConflict leftActions rightActions
 
-theorem conflict_potential_unchanged_when_credence_field_changes
+theorem conflict_potential_unchanged_when_endorsement_field_changes
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
-    (leftActions rightActions : List Nat) (newCredence : Score) :
-    conflictPotential g { x with credence := newCredence } y threshold
+    (leftActions rightActions : List Nat) (newEndorsement : Score) :
+    conflictPotential g { x with endorsement := newEndorsement } y threshold
       leftActions rightActions =
     conflictPotential g x y threshold leftActions rightActions := by
   simp [conflictPotential, incompatible, activeAt, actionSetsConflict,
@@ -209,14 +209,14 @@ def conflictGate (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (leftActions rightActions : List Nat) (decisionRequired : Bool) : Bool :=
   conflictPotential g x y threshold leftActions rightActions && decisionRequired
 
-theorem conflict_gate_unchanged_when_credence_field_changes
+theorem conflict_gate_unchanged_when_endorsement_field_changes
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (leftActions rightActions : List Nat) (decisionRequired : Bool)
-    (newCredence : Score) :
-    conflictGate g { x with credence := newCredence } y threshold
+    (newEndorsement : Score) :
+    conflictGate g { x with endorsement := newEndorsement } y threshold
       leftActions rightActions decisionRequired =
     conflictGate g x y threshold leftActions rightActions decisionRequired := by
-  simp [conflictGate, conflict_potential_unchanged_when_credence_field_changes]
+  simp [conflictGate, conflict_potential_unchanged_when_endorsement_field_changes]
 
 theorem conflict_gate_is_potential_and_required
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
@@ -299,7 +299,7 @@ def exampleBelief (id p : Nat) (stance : Stance) : Belief :=
   { id := id
     proposition := p
     stance := stance
-    credence := scoreOf 50
+    endorsement := scoreOf 50
     reportConfidence := scoreOf 50
     accessibility := scoreOf 50
     activation := scoreOf 50 }
@@ -359,7 +359,7 @@ structure NodeInput where
   retrieval : Nat
   deriving Repr
 
-def updateCredence (p : Score) : Option EvidenceEffect → Score
+def updateEndorsement (p : Score) : Option EvidenceEffect → Score
   | none => p
   | some (.supports amount) => reinforceScore p amount
   | some (.challenges amount) => decayScore p amount
@@ -369,8 +369,8 @@ def updateAccessibility (m : Score) (loss exposure retrieval : Nat) : Score :=
 
 def updateBelief (b : Belief) (input : NodeInput) : Belief :=
   { b with
-    credence := updateCredence
-      (passiveEndorsementStep b.credence input.endorsementRate input.elapsed)
+    endorsement := updateEndorsement
+      (passiveEndorsementStep b.endorsement input.endorsementRate input.elapsed)
       input.evidence
     accessibility := updateAccessibility b.accessibility input.accessibilityLoss
       input.exposure input.retrieval }
@@ -388,7 +388,7 @@ def setInputSignals (g : BeliefGraph) (signals : Nat → Score) : BeliefGraph :=
 /-
   A finite synchronous transition. Activation at t+1 reads the old node
   activities, the current exogenous input signals, and baselines computed from
-  the old beliefs. Credence and accessibility then receive their interval
+  the old beliefs. Endorsement and accessibility then receive their interval
   updates. This is an executable discrete specification, not the manuscript's
   continuous-time or logistic transition.
 -/
@@ -427,8 +427,8 @@ theorem graphAt_is_generated_by_step (g : TemporalGraph) (t : Nat) :
     graphAt g (t + 1) = advanceGraph (graphAt g t) (g.stepInputAt t) := by
   rfl
 
-theorem temporal_example_updates_accessibility_and_holds_credence :
-    Option.map (fun b => b.credence.val)
+theorem temporal_example_updates_accessibility_and_holds_endorsement :
+    Option.map (fun b => b.endorsement.val)
         (graphAt exampleTemporalGraph 1 |>.beliefs.head?) = some 50 ∧
       Option.map (fun b => b.accessibility.val)
         (graphAt exampleTemporalGraph 1 |>.beliefs.head?) = some 40 := by
@@ -476,12 +476,12 @@ theorem graphAt_incompatibility_is_time_invariant
   rw [graphAt_incompatibility_matches_initial,
     graphAt_incompatibility_matches_initial]
 
-theorem credence_stable_without_evidence_at_zero_rate
+theorem endorsement_stable_without_evidence_at_zero_rate
     (b : Belief) (input : NodeInput)
     (hRate : input.endorsementRate = 0)
     (hEvidence : input.evidence = none) :
-    (updateBelief b input).credence = b.credence := by
-  simp [updateBelief, updateCredence, hRate, hEvidence,
+    (updateBelief b input).endorsement = b.endorsement := by
+  simp [updateBelief, updateEndorsement, hRate, hEvidence,
     zero_passive_rate_is_stable]
 
 theorem accessibility_nonincreasing_without_reinforcement
@@ -597,9 +597,9 @@ theorem reducedBelief_activation_antitone
   exact passive_accessibility_trajectory_antitone
     b.accessibility loss earlier later hTime
 
-theorem reducedBelief_credence_is_invariant
+theorem reducedBelief_endorsement_is_invariant
     (b : Belief) (baseline gain : Score) (loss steps : Nat) :
-    (reducedBeliefAt b baseline gain loss steps).credence = b.credence := by
+    (reducedBeliefAt b baseline gain loss steps).endorsement = b.endorsement := by
   rfl
 
 theorem reducedBelief_activation_at_zero_accessibility
