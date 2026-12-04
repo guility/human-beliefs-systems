@@ -41,3 +41,7 @@ SCImago указывает для *Journal of Cognition* SJR 2025 Q1 в кате
 5. European Society for Cognitive Psychology. [Journal of Cognition — scope and editorial context](https://www.escop.eu/about-us/journal).
 6. Ubiquity Press. [Journal of Cognition — submission requirements](https://journalofcognition.org/en/about/submissions).
 7. SCImago. [Journal of Cognition — journal profile, source ID 21101044921](https://www.scimagojr.com/journalsearch.php?clean=0&q=21101044921&tip=sid).
+
+## Редакционное обновление — 2026-12-04
+
+Подсчёт 18 839 в разделе выше относится к версии до редакционного переноса. В [коммите ab08bce](https://github.com/guility/human-beliefs-systems/commit/ab08bce) подробные Lean-доказательства и синтетические recovery-проверки H2b перенесены в отдельные дополнительные материалы. Текущий локальный прокси основного файла — 16 296 word-like токенов в разделах 1–9 и 16 528 до списка литературы, по правилу из [аудита объёма](journal-length-supplement-audit-2026-12-04.md). Это ниже численного предела Extended Article в таком прокси, но не издательский word count. Требования к человеческой поведенческой проверке, междисциплинарному вкладу и избранному критерию Q1 остаются нерешёнными; текущая версия не рекомендуется к немедленной подаче.
