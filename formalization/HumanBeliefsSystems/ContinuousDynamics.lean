@@ -21,6 +21,43 @@ namespace HumanBeliefsSystems
 open Filter
 open scoped Topology
 
+/-! ### Passive endorsement relaxation
+
+This sampled no-input recurrence isolates the candidate relaxation of a latent
+endorsement state toward a fixed baseline. Positive exponential decay over a
+positive sampling interval gives a retention factor in `(0, 1)`; the theorem
+also includes the degenerate immediate-reset boundary `retention = 0`. -/
+
+def endorsementRelaxationTrajectory
+    (baseline initial retention : ℝ) : ℕ → ℝ
+  | 0 => initial
+  | step + 1 => baseline + retention *
+      (endorsementRelaxationTrajectory baseline initial retention step - baseline)
+
+theorem endorsementRelaxationTrajectory_closed_form
+    (baseline initial retention : ℝ) (step : ℕ) :
+    endorsementRelaxationTrajectory baseline initial retention step =
+      baseline + retention ^ step * (initial - baseline) := by
+  induction step with
+  | zero => simp [endorsementRelaxationTrajectory]
+  | succ step ih =>
+      simp [endorsementRelaxationTrajectory, ih, pow_succ]
+      ring
+
+theorem endorsementRelaxationTrajectory_converges_to_baseline
+    (baseline initial retention : ℝ)
+    (hRetentionNonneg : 0 ≤ retention) (hRetentionLtOne : retention < 1) :
+    Tendsto (fun step => endorsementRelaxationTrajectory baseline initial retention step)
+      atTop (𝓝 baseline) := by
+  have hPower : Tendsto (fun step : ℕ => retention ^ step) atTop (𝓝 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one hRetentionNonneg hRetentionLtOne
+  have hDeviation : Tendsto
+      (fun step : ℕ => retention ^ step * (initial - baseline)) atTop (𝓝 0) := by
+    simpa using hPower.mul_const (initial - baseline)
+  have hBase : Tendsto (fun _ : ℕ => baseline) atTop (𝓝 baseline) := tendsto_const_nhds
+  have hSum := hBase.add hDeviation
+  simpa only [endorsementRelaxationTrajectory_closed_form, add_zero] using hSum
+
 theorem sigmoid_lipschitz_quarter :
     LipschitzWith (1 / 4 : NNReal) Real.sigmoid := by
   apply lipschitzWith_of_nnNorm_deriv_le differentiable_sigmoid
