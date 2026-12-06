@@ -733,9 +733,9 @@ Baayen, R. H., Davidson, D. J., & Bates, D. M. (2008). Mixed-Effects Modeling wi
 
 Banisch, S., & Shamon, H. (2024). Validating Argument-Based Opinion Dynamics with Survey Experiments. *Journal of Artificial Societies and Social Simulation, 27*(1), 17. [https://doi.org/10.18564/jasss.5305](https://doi.org/10.18564/jasss.5305)
 
-Basehore, Z., & Anderson, R. B. (2016). The Simple Life: New experimental tests of the recognition heuristic. *Judgment and Decision Making, 11*(3), 301–309. [https://www.cambridge.org/core/journals/judgment-and-decision-making/article/simple-life-new-experimental-tests-of-the-recognition-heuristic/8FB1A7DD4D464B1DBB2028EB70843C5B](https://www.cambridge.org/core/journals/judgment-and-decision-making/article/simple-life-new-experimental-tests-of-the-recognition-heuristic/8FB1A7DD4D464B1DBB2028EB70843C5B)
-
 Barrett, L. F., & Simmons, W. K. (2015). Interoceptive Predictions in the Brain. *Nature Reviews Neuroscience, 16*, 419–429. [https://doi.org/10.1038/nrn3950](https://doi.org/10.1038/nrn3950)
+
+Basehore, Z., & Anderson, R. B. (2016). The Simple Life: New experimental tests of the recognition heuristic. *Judgment and Decision Making, 11*(3), 301–309. [https://www.cambridge.org/core/journals/judgment-and-decision-making/article/simple-life-new-experimental-tests-of-the-recognition-heuristic/8FB1A7DD4D464B1DBB2028EB70843C5B](https://www.cambridge.org/core/journals/judgment-and-decision-making/article/simple-life-new-experimental-tests-of-the-recognition-heuristic/8FB1A7DD4D464B1DBB2028EB70843C5B)
 
 Bechara, A., Damasio, H., Tranel, D., & Damasio, A. R. (1997). Deciding Advantageously Before Knowing the Advantageous Strategy. *Science, 275*(5304), 1293–1295. [https://doi.org/10.1126/science.275.5304.1293](https://doi.org/10.1126/science.275.5304.1293)
 
@@ -763,17 +763,17 @@ Dawson, J. F., & Richter, A. W. (2006). Probing Three-Way Interactions in Modera
 
 De, A., Valera, I., Ganguly, N., Bhattacharya, S., & Gomez-Rodriguez, M. (2016). Learning and Forecasting Opinion Dynamics in Social Networks. *Advances in Neural Information Processing Systems, 29*. [NeurIPS paper](https://papers.neurips.cc/paper_files/paper/2016/hash/f340f1b1f65b6df5b5e3f94d95b11daf-Abstract.html)
 
-Dhar, R. (1997). Consumer Preference for a No-Choice Option. *Journal of Consumer Research, 24*(2), 215–231. [https://doi.org/10.1086/209506](https://doi.org/10.1086/209506)
-
-Dhar, R., & Nowlis, S. M. (1999). The Effect of Time Pressure on Consumer Choice Deferral. *Journal of Consumer Research, 25*(4), 369–384. [https://doi.org/10.1086/209545](https://doi.org/10.1086/209545)
-
-Dolan, C. V., van der Maas, H. L. J., & Molenaar, P. C. M. (2002). A Framework for ML Estimation of Parameters of (Mixtures of) Common Reaction Time Distributions Given Optional Truncation or Censoring. *Behavior Research Methods, Instruments, & Computers, 34*, 304–323. [https://doi.org/10.3758/BF03195458](https://doi.org/10.3758/BF03195458)
-
 Desmedt, O., Luminet, O., & Corneille, O. (2018). The Heartbeat Counting Task Largely Involves Non-Interoceptive Processes: Evidence from Both the Original and an Adapted Counting Task. *Biological Psychology, 138*, 185–188. [https://doi.org/10.1016/j.biopsycho.2018.09.004](https://doi.org/10.1016/j.biopsycho.2018.09.004)
 
 Desmedt, O., Luminet, O., Maurage, P., & Corneille, O. (2025). Discrepancies in the Definition and Measurement of Human Interoception: A Comprehensive Discussion and Suggested Ways Forward. *Perspectives on Psychological Science, 20*(1), 76–98. [https://doi.org/10.1177/17456916231191537](https://doi.org/10.1177/17456916231191537)
 
 Devine, D., & Valgarðsson, V. O. (2024). Stability and Change in Political Trust: Evidence and Implications from Six Panel Studies. *European Journal of Political Research, 63*(2), 478–497. [https://doi.org/10.1111/1475-6765.12606](https://doi.org/10.1111/1475-6765.12606)
+
+Dhar, R. (1997). Consumer Preference for a No-Choice Option. *Journal of Consumer Research, 24*(2), 215–231. [https://doi.org/10.1086/209506](https://doi.org/10.1086/209506)
+
+Dhar, R., & Nowlis, S. M. (1999). The Effect of Time Pressure on Consumer Choice Deferral. *Journal of Consumer Research, 25*(4), 369–384. [https://doi.org/10.1086/209545](https://doi.org/10.1086/209545)
+
+Dolan, C. V., van der Maas, H. L. J., & Molenaar, P. C. M. (2002). A Framework for ML Estimation of Parameters of (Mixtures of) Common Reaction Time Distributions Given Optional Truncation or Censoring. *Behavior Research Methods, Instruments, & Computers, 34*, 304–323. [https://doi.org/10.3758/BF03195458](https://doi.org/10.3758/BF03195458)
 
 Ecker, U. K. H., Lewandowsky, S., & Tang, K. R. T. (2010). Explicit Warnings Reduce but Do Not Eliminate the Continued Influence of Misinformation. *Memory & Cognition, 38*, 1087–1100. [https://doi.org/10.3758/MC.38.8.1087](https://doi.org/10.3758/MC.38.8.1087)
 
@@ -791,13 +791,13 @@ Festinger, L. (1957). *A Theory of Cognitive Dissonance*. Stanford University Pr
 
 Festinger, L., & Carlsmith, J. M. (1959). Cognitive Consequences of Forced Compliance. *Journal of Abnormal and Social Psychology, 58*(2), 203–210. [https://doi.org/10.1037/h0041593](https://doi.org/10.1037/h0041593)
 
-Galesic, M., Olsson, H., Dalege, J., van der Does, T., & Stein, D. L. (2021). Integrating Social and Cognitive Aspects of Belief Dynamics: Towards a Unifying Framework. *Journal of the Royal Society Interface, 18*(176), 20200857. [https://doi.org/10.1098/rsif.2020.0857](https://doi.org/10.1098/rsif.2020.0857)
-
-Gawronski, B., & Strack, F. (2004). On the Propositional Nature of Cognitive Consistency: Dissonance Changes Explicit, but Not Implicit Attitudes. *Journal of Experimental Social Psychology, 40*(4), 535–542. [https://doi.org/10.1016/j.jesp.2003.10.005](https://doi.org/10.1016/j.jesp.2003.10.005)
-
 Fitzgerald, J., Gottschalk, P., & Moffitt, R. (1998). An Analysis of Sample Attrition in Panel Data: The Michigan Panel Study of Income Dynamics. *NBER Technical Working Paper 0220*. [https://doi.org/10.3386/t0220](https://doi.org/10.3386/t0220)
 
 Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., & Pezzulo, G. (2017). Active Inference: A Process Theory. *Neural Computation, 29*(1), 1–49. [https://doi.org/10.1162/NECO_a_00912](https://doi.org/10.1162/NECO_a_00912)
+
+Galesic, M., Olsson, H., Dalege, J., van der Does, T., & Stein, D. L. (2021). Integrating Social and Cognitive Aspects of Belief Dynamics: Towards a Unifying Framework. *Journal of the Royal Society Interface, 18*(176), 20200857. [https://doi.org/10.1098/rsif.2020.0857](https://doi.org/10.1098/rsif.2020.0857)
+
+Gawronski, B., & Strack, F. (2004). On the Propositional Nature of Cognitive Consistency: Dissonance Changes Explicit, but Not Implicit Attitudes. *Journal of Experimental Social Psychology, 40*(4), 535–542. [https://doi.org/10.1016/j.jesp.2003.10.005](https://doi.org/10.1016/j.jesp.2003.10.005)
 
 Gneiting, T., Balabdaoui, F., & Raftery, A. E. (2007). Probabilistic Forecasts, Calibration and Sharpness. *Journal of the Royal Statistical Society: Series B, 69*(2), 243–268. [https://doi.org/10.1111/j.1467-9868.2007.00587.x](https://doi.org/10.1111/j.1467-9868.2007.00587.x)
 
@@ -811,17 +811,17 @@ Han, Q., Quadflieg, S., & Ludwig, C. J. H. (2023). Decision Avoidance and Post-D
 
 Hemmerich, J. A., Van Voorhis, K., & Wiley, J. (2016). Anomalous Evidence, Confidence Change, and Theory Change. *Cognitive Science, 40*(6), 1534–1560. [https://doi.org/10.1111/cogs.12289](https://doi.org/10.1111/cogs.12289)
 
-Imai, K., Keele, L., & Tingley, D. (2010). A General Approach to Causal Mediation Analysis. *Psychological Methods, 15*(4), 309–334. [https://doi.org/10.1037/a0020761](https://doi.org/10.1037/a0020761).
-
 Hickman, L., Seyedsalehi, A., Cook, J. L., Bird, G., & Murphy, J. (2020). The Relationship Between Heartbeat Counting and Heartbeat Discrimination: A Meta-Analysis. *Biological Psychology, 156*, 107949. [https://doi.org/10.1016/j.biopsycho.2020.107949](https://doi.org/10.1016/j.biopsycho.2020.107949)
 
 Holyoak, K. J., & Simon, D. (1999). Bidirectional Reasoning in Decision Making by Constraint Satisfaction. *Journal of Experimental Psychology: General, 128*(1), 3–31. [https://doi.org/10.1037/0096-3445.128.1.3](https://doi.org/10.1037/0096-3445.128.1.3)
 
 Homer-Dixon, T., Milkoreit, M., Mock, S. J., Schröder, T., & Thagard, P. (2014). The Conceptual Structure of Social Disputes: Cognitive-Affective Maps as a Tool for Conflict Analysis and Resolution. *SAGE Open, 4*(1). [https://doi.org/10.1177/2158244014526210](https://doi.org/10.1177/2158244014526210)
 
-Joffily, M., & Coricelli, G. (2013). Emotional Valence and the Free-Energy Principle. *PLOS Computational Biology, 9*(6), e1003094. [https://doi.org/10.1371/journal.pcbi.1003094](https://doi.org/10.1371/journal.pcbi.1003094)
+Imai, K., Keele, L., & Tingley, D. (2010). A General Approach to Causal Mediation Analysis. *Psychological Methods, 15*(4), 309–334. [https://doi.org/10.1037/a0020761](https://doi.org/10.1037/a0020761).
 
 Itkes, O., Kimchi, R., Haj-Ali, H., Shapiro, A., & Kron, A. (2017). Dissociating Affective and Semantic Valence. *Journal of Experimental Psychology: General, 146*(7), 924–942. [https://doi.org/10.1037/xge0000291](https://doi.org/10.1037/xge0000291)
+
+Joffily, M., & Coricelli, G. (2013). Emotional Valence and the Free-Energy Principle. *PLOS Computational Biology, 9*(6), e1003094. [https://doi.org/10.1371/journal.pcbi.1003094](https://doi.org/10.1371/journal.pcbi.1003094)
 
 Judd, C. M., Westfall, J., & Kenny, D. A. (2012). Treating Stimuli as a Random Factor in Social Psychology. *Journal of Personality and Social Psychology, 103*(1), 54–69. [https://doi.org/10.1037/a0028347](https://doi.org/10.1037/a0028347)
 
@@ -834,6 +834,8 @@ Kahan, D. M., & Peters, E. (2017). Rumors of the 'Nonreplication' of the 'Motiva
 Krishnan, H. S., & Smith, R. E. (1998). The relative endurance of attitudes, confidence, and attitude-behavior consistency: The role of information source and delay. *Journal of Consumer Psychology, 7*(3), 273–298. [https://doi.org/10.1207/s15327663jcp0703_03](https://doi.org/10.1207/s15327663jcp0703_03)
 
 Lean 4 contributors. *Theorem Proving in Lean 4*, раздел “Propositions and Proofs”. [Официальное руководство](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+
+Liddell, T. M., & Kruschke, J. K. (2018). Analyzing Ordinal Data with Metric Models: What Could Possibly Go Wrong? *Journal of Experimental Social Psychology, 79*, 328–348. [https://doi.org/10.1016/j.jesp.2018.08.009](https://doi.org/10.1016/j.jesp.2018.08.009)
 
 Maia, T. V., & McClelland, J. L. (2004). A Reexamination of the Evidence for the Somatic Marker Hypothesis: What Participants Really Know in the Iowa Gambling Task. *Proceedings of the National Academy of Sciences, 101*(45), 16075–16080. [https://doi.org/10.1073/pnas.0406666101](https://doi.org/10.1073/pnas.0406666101)
 
@@ -849,13 +851,13 @@ Montgomery, J. M., Nyhan, B., & Torres, M. (2018). How Conditioning on Posttreat
 
 Moussaïd, M., Kämmer, J. E., Analytis, P. P., & Neth, H. (2013). Social Influence and the Collective Dynamics of Opinion Formation. *PLOS ONE, 8*(11), e78433. [https://doi.org/10.1371/journal.pone.0078433](https://doi.org/10.1371/journal.pone.0078433)
 
-Nurse, M. S., & Grant, W. J. (2020). I'll See It When I Believe It: Motivated Numeracy in Perceptions of Climate Change Risk. *Environmental Communication, 14*(2), 184–201. [https://doi.org/10.1080/17524032.2019.1618364](https://doi.org/10.1080/17524032.2019.1618364)
-
 Newby-Clark, I. R., McGregor, I., & Zanna, M. P. (2002). Thinking and Caring About Cognitive Inconsistency: When and for Whom Does Attitudinal Ambivalence Feel Uncomfortable? *Journal of Personality and Social Psychology, 82*(2), 157–166. [https://doi.org/10.1037/0022-3514.82.2.157](https://doi.org/10.1037/0022-3514.82.2.157)
 
-Ozubko, J. D., & Fugelsang, J. A. (2011). Remembering Makes Evidence Compelling: Retrieval from Memory Can Give Rise to the Illusion of Truth. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 37*(1), 270–276. [https://doi.org/10.1037/a0021323](https://doi.org/10.1037/a0021323)
+Nurse, M. S., & Grant, W. J. (2020). I'll See It When I Believe It: Motivated Numeracy in Perceptions of Climate Change Risk. *Environmental Communication, 14*(2), 184–201. [https://doi.org/10.1080/17524032.2019.1618364](https://doi.org/10.1080/17524032.2019.1618364)
 
 Öztekin, I., & McElree, B. (2010). Relationship between measures of working memory capacity and the timecourse of short-term memory retrieval and interference resolution. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 36*(2), 383–397. [https://doi.org/10.1037/a0018029](https://doi.org/10.1037/a0018029)
+
+Ozubko, J. D., & Fugelsang, J. A. (2011). Remembering Makes Evidence Compelling: Retrieval from Memory Can Give Rise to the Illusion of Truth. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 37*(1), 270–276. [https://doi.org/10.1037/a0021323](https://doi.org/10.1037/a0021323)
 
 Pannico, R., Tomic, D., Gutiérrez Zárate, L., Comellas Bonsfills, J. M., Hernández, E., Galais, C., Rico, G., Marinova, D., Muñoz, J., Hierro, M. J., Barbet, B., & Anduiza, E. (2024). *POLAT Panel. Spanish Political Attitudes Dataset (12 waves)* (Version 4.1) [Data set]. CORA. [https://doi.org/10.34810/DATA1486](https://doi.org/10.34810/DATA1486)
 
@@ -863,13 +865,19 @@ Pannico, R., Galais, C., Hernández, E., Rico, G., & Anduiza, E. (2025). The Spa
 
 Persson, E., Andersson, D., Koppel, L., Västfjäll, D., & Tinghög, G. (2021). A Preregistered Replication of Motivated Numeracy. *Cognition, 214*, 104768. [https://doi.org/10.1016/j.cognition.2021.104768](https://doi.org/10.1016/j.cognition.2021.104768)
 
-Reitter, D., & Grossklags, J. (2019). The Positive Impact of Task Familiarity, Risk Propensity, and Need For Cognition on Observed Timing Decisions in a Security Game. *Games, 10*(4), 49. [https://doi.org/10.3390/g10040049](https://doi.org/10.3390/g10040049)
-
-Roe, R. M., Busemeyer, J. R., & Townsend, J. T. (2001). Multialternative Decision Field Theory: A Dynamic Connectionist Model of Decision Making. *Psychological Review, 108*(2), 370–392. [https://doi.org/10.1037/0033-295X.108.2.370](https://doi.org/10.1037/0033-295X.108.2.370)
+Pham, L. B., Le, Q. A., Holyoak, K. J., & Simon, D. (2001). The Emergence of Coherence Over the Course of Decision Making. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 27*(5), 1250–1260. [https://doi.org/10.1037/0278-7393.27.5.1250](https://doi.org/10.1037/0278-7393.27.5.1250)
 
 Rao, R. P. N., & Ballard, D. H. (1999). Predictive Coding in the Visual Cortex: A Functional Interpretation of Some Extra-Classical Receptive-Field Effects. *Nature Neuroscience, 2*, 79–87. [https://doi.org/10.1038/4580](https://doi.org/10.1038/4580)
 
+Reitter, D., & Grossklags, J. (2019). The Positive Impact of Task Familiarity, Risk Propensity, and Need For Cognition on Observed Timing Decisions in a Security Game. *Games, 10*(4), 49. [https://doi.org/10.3390/g10040049](https://doi.org/10.3390/g10040049)
+
+Rhemtulla, M., Brosseau-Liard, P. É., & Savalei, V. (2012). When Can Categorical Variables Be Treated as Continuous? A Comparison of Robust Continuous and Categorical SEM Estimation Methods Under Suboptimal Conditions. *Psychological Methods, 17*(3), 354–373. [https://doi.org/10.1037/a0029315](https://doi.org/10.1037/a0029315)
+
+Roe, R. M., Busemeyer, J. R., & Townsend, J. T. (2001). Multialternative Decision Field Theory: A Dynamic Connectionist Model of Decision Making. *Psychological Review, 108*(2), 370–392. [https://doi.org/10.1037/0033-295X.108.2.370](https://doi.org/10.1037/0033-295X.108.2.370)
+
 Rydell, R. J., & McConnell, A. R. (2006). Understanding Implicit and Explicit Attitude Change: A Systems of Reasoning Analysis. *Journal of Personality and Social Psychology, 91*(6), 995–1008. [https://doi.org/10.1037/0022-3514.91.6.995](https://doi.org/10.1037/0022-3514.91.6.995)
+
+Samejima, F. (1969). Estimation of Latent Ability Using a Response Pattern of Graded Scores. *Psychometrika, 34*(S1), 1–97. [https://doi.org/10.1007/BF03372160](https://doi.org/10.1007/BF03372160)
 
 Scheuerer, M., & Hamill, T. M. (2015). Variogram-Based Proper Scoring Rules for Probabilistic Forecasts of Multivariate Quantities. *Monthly Weather Review, 143*(4), 1321–1334. [https://doi.org/10.1175/MWR-D-14-00269.1](https://doi.org/10.1175/MWR-D-14-00269.1)
 
@@ -881,27 +889,25 @@ Seth, A. K., & Critchley, H. D. (2013). Extending Predictive Processing to the B
 
 Shultz, T. R., & Lepper, M. R. (1996). Cognitive Dissonance Reduction as Constraint Satisfaction. *Psychological Review, 103*(2), 219–240. [https://doi.org/10.1037/0033-295X.103.2.219](https://doi.org/10.1037/0033-295X.103.2.219)
 
-Pham, L. B., Le, Q. A., Holyoak, K. J., & Simon, D. (2001). The Emergence of Coherence Over the Course of Decision Making. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 27*(5), 1250–1260. [https://doi.org/10.1037/0278-7393.27.5.1250](https://doi.org/10.1037/0278-7393.27.5.1250)
-
 Simonovic, B., Stupple, E., Gale, M., & Sheffield, D. (2019). Sweating the Small Stuff: A Meta-Analysis of Skin Conductance on the Iowa Gambling Task. *Cognitive, Affective, & Behavioral Neuroscience, 19*(5), 1097–1112. [https://doi.org/10.3758/s13415-019-00744-w](https://doi.org/10.3758/s13415-019-00744-w)
 
 Stagnaro, M. N., Tappin, B. M., & Rand, D. G. (2023). No Association Between Numerical Ability and Politically Motivated Reasoning in a Large US Probability Sample. *Proceedings of the National Academy of Sciences, 120*(32), e2301491120. [https://doi.org/10.1073/pnas.2301491120](https://doi.org/10.1073/pnas.2301491120)
+
+Stan Development Team. (n.d.). *Stan User’s Guide: Survival Models*. [Официальное руководство](https://mc-stan.org/docs/stan-users-guide/survival.html).
 
 Stanovich, K. E. (1993). Dysrationalia: A New Specific Learning Disability. *Journal of Learning Disabilities, 26*(8), 501–515. [https://doi.org/10.1177/002221949302600803](https://doi.org/10.1177/002221949302600803)
 
 Stanovich, K. E., & West, R. F. (2000). Individual Differences in Reasoning: Implications for the Rationality Debate? *Behavioral and Brain Sciences, 23*(5), 645–665. [https://doi.org/10.1017/S0140525X00003435](https://doi.org/10.1017/S0140525X00003435)
 
-Stan Development Team. (n.d.). *Stan User’s Guide: Survival Models*. [Официальное руководство](https://mc-stan.org/docs/stan-users-guide/survival.html).
-
 Swire-Thompson, B., Dobbs, M., Thomas, A., & DeGutis, J. (2023). Memory Failure Predicts Belief Regression after the Correction of Misinformation. *Cognition, 230*, 105276. [https://doi.org/10.1016/j.cognition.2022.105276](https://doi.org/10.1016/j.cognition.2022.105276)
+
+Tenenbaum, J. B., Griffiths, T. L., & Kemp, C. (2006). Theory-Based Bayesian Models of Inductive Learning and Reasoning. *Trends in Cognitive Sciences, 10*(7), 309–318. [https://doi.org/10.1016/j.tics.2006.05.009](https://doi.org/10.1016/j.tics.2006.05.009)
 
 Thagard, P. (1989). Explanatory Coherence. *Behavioral and Brain Sciences, 12*(3), 435–502. [https://doi.org/10.1017/S0140525X00057046](https://doi.org/10.1017/S0140525X00057046)
 
 Thagard, P., & Millgram, E. (1995). Inference to the Best Plan: A Coherence Theory of Decision. In A. Ram & D. B. Leake (Eds.), *Goal-Driven Learning* (pp. 439–454). MIT Press. [https://doi.org/10.7551/mitpress/3314.003.0025](https://doi.org/10.7551/mitpress/3314.003.0025)
 
 The mathlib Community. (2020). The Lean Mathematical Library. In *Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP '20)*. ACM. [https://doi.org/10.1145/3372885.3373824](https://doi.org/10.1145/3372885.3373824)
-
-Tenenbaum, J. B., Griffiths, T. L., & Kemp, C. (2006). Theory-Based Bayesian Models of Inductive Learning and Reasoning. *Trends in Cognitive Sciences, 10*(7), 309–318. [https://doi.org/10.1016/j.tics.2006.05.009](https://doi.org/10.1016/j.tics.2006.05.009)
 
 Trippas, D., Thompson, V. A., & Handley, S. J. (2017). When Fast Logic Meets Slow Belief: Evidence for a Parallel-Processing Model of Belief Bias. *Memory & Cognition, 45*, 539–552. [https://doi.org/10.3758/s13421-016-0680-1](https://doi.org/10.3758/s13421-016-0680-1)
 
@@ -913,13 +919,15 @@ Usher, M., & McClelland, J. L. (2001). The Time Course of Perceptual Choice: The
 
 Usher, M., & McClelland, J. L. (2004). Loss Aversion and Inhibition in Dynamical Models of Multialternative Choice. *Psychological Review, 111*(3), 757–769. [https://doi.org/10.1037/0033-295X.111.3.757](https://doi.org/10.1037/0033-295X.111.3.757)
 
+van Harreveld, F., Rutjens, B. T., Rotteveel, M., Nordgren, L. F., & van der Pligt, J. (2009a). Ambivalence and Decisional Conflict as a Cause of Psychological Discomfort: Feeling Tense Before Jumping off the Fence. *Journal of Experimental Social Psychology, 45*(1), 167–173. [https://doi.org/10.1016/j.jesp.2008.08.015](https://doi.org/10.1016/j.jesp.2008.08.015)
+
+van Harreveld, F., van der Pligt, J., & de Liver, Y. N. (2009b). The Agony of Ambivalence and Ways to Resolve It: Introducing the MAID Model. *Personality and Social Psychology Review, 13*(1), 45–61. [https://doi.org/10.1177/1088868308324518](https://doi.org/10.1177/1088868308324518)
+
 Vande Kerckhove, C., Martin, S., Gend, P., Rentfrow, P. J., Hendrickx, J. M., & Blondel, V. D. (2016). Modelling Influence and Opinion Evolution in Online Collective Behaviour. *PLOS ONE, 11*(6), e0157685. [https://doi.org/10.1371/journal.pone.0157685](https://doi.org/10.1371/journal.pone.0157685)
 
 Vlasceanu, M., & Coman, A. (2018). Mnemonic accessibility affects statement believability: The effect of listening to others selectively practicing beliefs. *Cognition, 180*, 238–245. [https://doi.org/10.1016/j.cognition.2018.07.015](https://doi.org/10.1016/j.cognition.2018.07.015)
 
-van Harreveld, F., Rutjens, B. T., Rotteveel, M., Nordgren, L. F., & van der Pligt, J. (2009a). Ambivalence and Decisional Conflict as a Cause of Psychological Discomfort: Feeling Tense Before Jumping off the Fence. *Journal of Experimental Social Psychology, 45*(1), 167–173. [https://doi.org/10.1016/j.jesp.2008.08.015](https://doi.org/10.1016/j.jesp.2008.08.015)
-
-van Harreveld, F., van der Pligt, J., & de Liver, Y. N. (2009b). The Agony of Ambivalence and Ways to Resolve It: Introducing the MAID Model. *Personality and Social Psychology Review, 13*(1), 45–61. [https://doi.org/10.1177/1088868308324518](https://doi.org/10.1177/1088868308324518)
+Werner, N. S., Schweitzer, N., Meindl, T., Duschek, S., Kambeitz, J., & Schandry, R. (2013). Interoceptive Awareness Moderates Neural Activity During Decision-Making. *Biological Psychology, 94*(3), 498–506. [https://doi.org/10.1016/j.biopsycho.2013.09.002](https://doi.org/10.1016/j.biopsycho.2013.09.002)
 
 West, R. F., Meserve, R. J., & Stanovich, K. E. (2012). Cognitive Sophistication Does Not Attenuate the Bias Blind Spot. *Journal of Personality and Social Psychology, 103*(3), 506–519. [https://doi.org/10.1037/a0028857](https://doi.org/10.1037/a0028857)
 
@@ -927,17 +935,8 @@ Westfall, J., Kenny, D. A., & Judd, C. M. (2014). Statistical Power and Optimal 
 
 Whitehead, P. S., Brewer, G. A., & Blais, C. (2020). Reliability and Convergence of Conflict Effects. *Experimental Psychology, 67*(5), 303–313. [https://doi.org/10.1027/1618-3169/a000497](https://doi.org/10.1027/1618-3169/a000497)
 
-Werner, N. S., Schweitzer, N., Meindl, T., Duschek, S., Kambeitz, J., & Schandry, R. (2013). Interoceptive Awareness Moderates Neural Activity During Decision-Making. *Biological Psychology, 94*(3), 498–506. [https://doi.org/10.1016/j.biopsycho.2013.09.002](https://doi.org/10.1016/j.biopsycho.2013.09.002)
+Wilson, T. D., Lindsey, S., & Schooler, T. Y. (2000). A Model of Dual Attitudes. *Psychological Review, 107*(1), 101–126. [https://doi.org/10.1037/0033-295X.107.1.101](https://doi.org/10.1037/0033-295X.107.1.101)
 
 Wilson, R. C., & Collins, A. G. E. (2019). Ten Simple Rules for the Computational Modeling of Behavioral Data. *eLife, 8*, e49547. [https://doi.org/10.7554/eLife.49547](https://doi.org/10.7554/eLife.49547)
 
-Wilson, T. D., Lindsey, S., & Schooler, T. Y. (2000). A Model of Dual Attitudes. *Psychological Review, 107*(1), 101–126. [https://doi.org/10.1037/0033-295X.107.1.101](https://doi.org/10.1037/0033-295X.107.1.101)
-
 Woensdregt, M., Fusaroli, R., Rich, P., Modrák, M., Kolokolova, A., Wright, C., & Warlaumont, A. S. (2024). Lessons for Theory from Scientific Domains Where Evidence is Sparse or Indirect. *Computational Brain & Behavior, 7*, 588–607. [https://doi.org/10.1007/s42113-024-00214-8](https://doi.org/10.1007/s42113-024-00214-8)
-
-
-Liddell, T. M., & Kruschke, J. K. (2018). Analyzing Ordinal Data with Metric Models: What Could Possibly Go Wrong? *Journal of Experimental Social Psychology, 79*, 328–348. [https://doi.org/10.1016/j.jesp.2018.08.009](https://doi.org/10.1016/j.jesp.2018.08.009)
-
-Rhemtulla, M., Brosseau-Liard, P. É., & Savalei, V. (2012). When Can Categorical Variables Be Treated as Continuous? A Comparison of Robust Continuous and Categorical SEM Estimation Methods Under Suboptimal Conditions. *Psychological Methods, 17*(3), 354–373. [https://doi.org/10.1037/a0029315](https://doi.org/10.1037/a0029315)
-
-Samejima, F. (1969). Estimation of Latent Ability Using a Response Pattern of Graded Scores. *Psychometrika, 34*(S1), 1–97. [https://doi.org/10.1007/BF03372160](https://doi.org/10.1007/BF03372160)
