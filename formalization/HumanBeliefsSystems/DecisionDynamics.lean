@@ -147,6 +147,56 @@ noncomputable def softmaxDeferralProbability
   Real.sigmoid
     ((base + betaCost * cost + betaPressure * pressure) / temperature - logActionMass)
 
+/--
+An exact threshold condition for a deferral probability under the binary
+softmax parameterization. This is an algebraic property of the model, not an
+empirical claim about how often people defer.
+-/
+theorem softmax_deferral_above_threshold_iff
+    (base betaCost betaPressure cost pressure temperature logActionMass rho : ℝ)
+    (hTemperature : 0 < temperature)
+    (hRhoPos : 0 < rho)
+    (hRhoLtOne : rho < 1) :
+    softmaxDeferralProbability base betaCost betaPressure cost pressure temperature
+        logActionMass > rho ↔
+      base + betaCost * cost + betaPressure * pressure - temperature * logActionMass >
+        temperature * Real.log (rho / (1 - rho)) := by
+  have hRatio : 0 < rho / (1 - rho) :=
+    div_pos hRhoPos (sub_pos.mpr hRhoLtOne)
+  have hSigmoid : Real.sigmoid (Real.log (rho / (1 - rho))) = rho := by
+    rw [Real.sigmoid_def, Real.exp_neg, Real.exp_log hRatio]
+    field_simp
+    ring
+  have hScale :
+      temperature * ((base + betaCost * cost + betaPressure * pressure) / temperature -
+          logActionMass) =
+        base + betaCost * cost + betaPressure * pressure - temperature * logActionMass := by
+    field_simp [ne_of_gt hTemperature]
+  unfold softmaxDeferralProbability
+  constructor
+  · intro h
+    have hSigmoidLt :
+        Real.sigmoid (Real.log (rho / (1 - rho))) <
+          Real.sigmoid ((base + betaCost * cost + betaPressure * pressure) / temperature -
+            logActionMass) := by
+      rw [hSigmoid]
+      exact h
+    have hLogitLt := Real.sigmoid_lt_iff.mp hSigmoidLt
+    have hScaled := mul_lt_mul_of_pos_left hLogitLt hTemperature
+    rw [hScale] at hScaled
+    exact hScaled
+  · intro h
+    have hScaled :
+        temperature * Real.log (rho / (1 - rho)) <
+          temperature * ((base + betaCost * cost + betaPressure * pressure) / temperature -
+            logActionMass) := by
+      rw [hScale]
+      exact h
+    have hLogitLt := (mul_lt_mul_iff_of_pos_left hTemperature).mp hScaled
+    have hSigmoidLt := Real.sigmoid_lt_iff.mpr hLogitLt
+    rw [hSigmoid] at hSigmoidLt
+    exact hSigmoidLt
+
 theorem softmax_deferral_nonincreasing_in_cost
     (base betaCost betaPressure cost₁ cost₂ pressure temperature logActionMass : ℝ)
     (hTemperature : 0 < temperature)
