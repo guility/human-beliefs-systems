@@ -1,16 +1,19 @@
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
-  Continuous mathematical companion to the finite executable specification.
-  It formalizes a single-node exponential accessibility threshold time and a
-  sufficient contraction condition for fixed-offset logistic graph activation.
-  These are conditional properties of the equations, not validation of the
-  psychological interpretation or fitted parameters.
+  Continuous and discrete mathematical companions to the finite executable
+  specification. The module formalizes a single-node exponential accessibility
+  threshold time, a sufficient contraction condition for fixed-offset logistic
+  graph activation, and convergence of a sampled graph with geometrically
+  decaying memory input under that contraction condition. These are conditional
+  properties of the equations, not validation of their psychological
+  interpretation or fitted parameters.
 -/
 
 namespace HumanBeliefsSystems
@@ -37,6 +40,24 @@ noncomputable def continuousActivationOperator {n : ℕ}
     (Fin n → ℝ) → (Fin n → ℝ) :=
   fun activation i => Real.sigmoid
     (offset i + ∑ j, weight j i * activation j)
+
+noncomputable def decayingMemoryActivationStep {n : ℕ}
+    (offset : Fin n → ℝ) (weight : Fin n → Fin n → ℝ)
+    (memoryGain : ℝ) (initialMemory decayFactor : Fin n → ℝ)
+    (step : ℕ) (activation : Fin n → ℝ) : Fin n → ℝ :=
+  fun i => Real.sigmoid
+    (offset i + ∑ j, weight j i * activation j +
+      2 * memoryGain * initialMemory i * decayFactor i ^ step)
+
+noncomputable def decayingMemoryActivationTrajectory {n : ℕ}
+    (offset : Fin n → ℝ) (weight : Fin n → Fin n → ℝ)
+    (memoryGain : ℝ) (initialMemory decayFactor : Fin n → ℝ)
+    (initialActivation : Fin n → ℝ) : ℕ → Fin n → ℝ
+  | 0 => initialActivation
+  | k + 1 => decayingMemoryActivationStep offset weight memoryGain
+      initialMemory decayFactor k
+      (decayingMemoryActivationTrajectory offset weight memoryGain
+        initialMemory decayFactor initialActivation k)
 
 theorem continuousActivationOperator_lipschitz
     {n : ℕ} (offset : Fin n → ℝ) (weight : Fin n → Fin n → ℝ)
@@ -104,6 +125,63 @@ theorem continuousActivationOperator_lipschitz
       _ = (rowBound / 4) * dist a b := by ring
   simpa only [dist_eq_norm, Pi.sub_apply] using hComponent
 
+theorem decayingMemoryActivationStep_error_bound
+    {n : ℕ} (offset : Fin n → ℝ) (weight : Fin n → Fin n → ℝ)
+    (memoryGain maximumMemory sharedDecay : ℝ)
+    (initialMemory decayFactor : Fin n → ℝ) (step : ℕ)
+    (activation : Fin n → ℝ)
+    (hGain : 0 ≤ memoryGain) (hMaximumMemory : 0 ≤ maximumMemory)
+    (hInitialMemory : ∀ i, 0 ≤ initialMemory i ∧ initialMemory i ≤ maximumMemory)
+    (hSharedDecay : 0 ≤ sharedDecay)
+    (hDecayFactor : ∀ i, 0 ≤ decayFactor i ∧ decayFactor i ≤ sharedDecay) :
+    dist (decayingMemoryActivationStep offset weight memoryGain initialMemory
+        decayFactor step activation)
+      (continuousActivationOperator offset weight activation) ≤
+        (memoryGain * maximumMemory / 2) * sharedDecay ^ step := by
+  have hUpperNonneg : 0 ≤ (memoryGain * maximumMemory / 2) * sharedDecay ^ step := by
+    positivity
+  rw [dist_eq_norm, pi_norm_le_iff_of_nonneg hUpperNonneg]
+  intro i
+  let base := offset i + ∑ j, weight j i * activation j
+  let memory := 2 * memoryGain * initialMemory i * decayFactor i ^ step
+  have hMemoryNonneg : 0 ≤ memory := by
+    dsimp [memory]
+    have hDecay : 0 ≤ decayFactor i := (hDecayFactor i).1
+    have hInitial : 0 ≤ initialMemory i := (hInitialMemory i).1
+    positivity
+  have hMemoryBound : memory ≤ 2 * memoryGain * maximumMemory * sharedDecay ^ step := by
+    dsimp [memory]
+    have hPow := pow_le_pow_left₀ (hDecayFactor i).1 (hDecayFactor i).2 step
+    have hInitial := hInitialMemory i
+    calc
+      2 * memoryGain * initialMemory i * decayFactor i ^ step =
+          2 * memoryGain * (initialMemory i * decayFactor i ^ step) := by ring
+      _ ≤ 2 * memoryGain * (maximumMemory * decayFactor i ^ step) := by
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right hInitial.2 (pow_nonneg (hDecayFactor i).1 step))
+          (by positivity)
+      _ = 2 * memoryGain * maximumMemory * decayFactor i ^ step := by ring
+      _ ≤ 2 * memoryGain * maximumMemory * sharedDecay ^ step :=
+        mul_le_mul_of_nonneg_left hPow (by positivity)
+  have hSigmoid := sigmoid_lipschitz_quarter.dist_le_mul
+    (base + memory) base
+  have hOutputBound :
+      dist (Real.sigmoid (base + memory)) (Real.sigmoid base) ≤
+        (memoryGain * maximumMemory / 2) * sharedDecay ^ step := by
+    calc
+      dist (Real.sigmoid (base + memory)) (Real.sigmoid base) ≤
+          (1 / 4 : ℝ) * dist (base + memory) base := hSigmoid
+      _ = (1 / 4 : ℝ) * memory := by
+        rw [dist_eq_norm, Real.norm_eq_abs]
+        rw [show base + memory - base = memory by ring]
+        rw [abs_of_nonneg hMemoryNonneg]
+      _ ≤ (1 / 4 : ℝ) * (2 * memoryGain * maximumMemory * sharedDecay ^ step) :=
+        mul_le_mul_of_nonneg_left hMemoryBound (by norm_num)
+      _ = (memoryGain * maximumMemory / 2) * sharedDecay ^ step := by ring
+  simpa [base, decayingMemoryActivationStep, continuousActivationOperator, memory,
+    dist_eq_norm, Real.norm_eq_abs, Pi.sub_apply] using
+    hOutputBound
+
 theorem continuousActivationOperator_has_unique_attractor
     {n : ℕ} (offset : Fin n → ℝ) (weight : Fin n → Fin n → ℝ)
     (rowBound : ℝ) (hBoundNonneg : 0 ≤ rowBound)
@@ -133,6 +211,206 @@ theorem continuousActivationOperator_has_unique_attractor
   · exact hContracting.tendsto_iterate_fixedPoint initial
   · intro other hOther
     exact hContracting.fixedPoint_unique hOther
+
+/- A contracting scalar recurrence with geometrically vanishing forcing
+converges to zero. The explicit envelope is `rho^k * delta 0 +
+(c / q) * k * q^k`, where `q = max rho r`. -/
+theorem tending_zero_of_contracting_geometric_forcing
+    (rho c r : ℝ) (hRhoNonneg : 0 ≤ rho) (hRhoLtOne : rho < 1)
+    (hCNonneg : 0 ≤ c) (hRPos : 0 < r) (hRLtOne : r < 1)
+    (delta : ℕ → ℝ) (hDeltaNonneg : ∀ k, 0 ≤ delta k)
+    (hRecurrence : ∀ k, delta (k + 1) ≤ rho * delta k + c * r ^ k) :
+    Tendsto delta atTop (𝓝 0) := by
+  let q := max rho r
+  have hQPos : 0 < q := lt_of_lt_of_le hRPos (le_max_right rho r)
+  have hQNonneg : 0 ≤ q := hQPos.le
+  have hQLtOne : q < 1 := max_lt hRhoLtOne hRLtOne
+  have hRhoLeQ : rho ≤ q := le_max_left rho r
+  have hRLeQ : r ≤ q := le_max_right rho r
+  let C := c / q
+  have hCNonneg' : 0 ≤ C := div_nonneg hCNonneg hQNonneg
+  have hCmulQ : C * q = c := by
+    dsimp [C]
+    field_simp
+  have hEnvelope : ∀ k, delta k ≤ rho ^ k * delta 0 + C * (k : ℝ) * q ^ k := by
+    intro k
+    induction k with
+    | zero => simp [C]
+    | succ k ih =>
+        have hLinear : rho * (C * (k : ℝ) * q ^ k) ≤
+            C * (k : ℝ) * q ^ (k + 1) := by
+          have hMul := mul_le_mul_of_nonneg_right hRhoLeQ
+            (mul_nonneg hCNonneg' (mul_nonneg (Nat.cast_nonneg k) (pow_nonneg hQNonneg k)))
+          calc
+            rho * (C * (k : ℝ) * q ^ k) ≤ q * (C * (k : ℝ) * q ^ k) := by
+              simpa [mul_assoc] using hMul
+            _ = C * (k : ℝ) * q ^ (k + 1) := by rw [pow_succ]; ring
+        have hForcing : c * r ^ k ≤ C * q ^ (k + 1) := by
+          calc
+            c * r ^ k = C * q * r ^ k := by rw [hCmulQ]
+            _ ≤ C * q * q ^ k := by gcongr
+            _ = C * q ^ (k + 1) := by rw [pow_succ]; ring
+        calc
+          delta (k + 1) ≤ rho * delta k + c * r ^ k := hRecurrence k
+          _ ≤ rho * (rho ^ k * delta 0 + C * (k : ℝ) * q ^ k) + c * r ^ k := by
+            exact add_le_add (mul_le_mul_of_nonneg_left ih hRhoNonneg) le_rfl
+          _ ≤ rho ^ (k + 1) * delta 0 +
+              (C * (k : ℝ) * q ^ (k + 1) + C * q ^ (k + 1)) := by
+            calc
+              rho * (rho ^ k * delta 0 + C * (k : ℝ) * q ^ k) + c * r ^ k =
+                  rho ^ (k + 1) * delta 0 +
+                    (rho * (C * (k : ℝ) * q ^ k) + c * r ^ k) := by
+                      rw [pow_succ]
+                      ring
+              _ ≤ rho ^ (k + 1) * delta 0 +
+                  (C * (k : ℝ) * q ^ (k + 1) + C * q ^ (k + 1)) := by
+                    exact add_le_add_right (add_le_add hLinear hForcing) _
+          _ = rho ^ (k + 1) * delta 0 + C * ((k + 1 : ℕ) : ℝ) * q ^ (k + 1) := by
+            push_cast
+            ring
+  have hRhoPow : Tendsto (fun k : ℕ => rho ^ k) atTop (𝓝 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one hRhoNonneg hRhoLtOne
+  have hRhoTerm : Tendsto (fun k : ℕ => rho ^ k * delta 0) atTop (𝓝 0) :=
+    by simpa using hRhoPow.mul_const (delta 0)
+  have hQLinear : Tendsto (fun k : ℕ => (k : ℝ) * q ^ k) atTop (𝓝 0) :=
+    tendsto_self_mul_const_pow_of_lt_one hQNonneg hQLtOne
+  have hQTerm : Tendsto (fun k : ℕ => C * (k : ℝ) * q ^ k) atTop (𝓝 0) := by
+    simpa [← mul_assoc] using hQLinear.const_mul C
+  have hUpper : Tendsto (fun k : ℕ => rho ^ k * delta 0 + C * (k : ℝ) * q ^ k)
+      atTop (𝓝 0) := by simpa using hRhoTerm.add hQTerm
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hUpper
+    hDeltaNonneg hEnvelope
+
+/-- A trajectory that follows a contraction up to geometrically decaying
+one-step errors converges to that contraction's fixed point. -/
+theorem tending_trajectory_to_fixed_point_of_geometric_error
+    {α : Type*} [PseudoMetricSpace α] (operator : α → α)
+    (rho c r : ℝ) (hRhoNonneg : 0 ≤ rho) (hRhoLtOne : rho < 1)
+    (hCNonneg : 0 ≤ c) (hRPos : 0 < r) (hRLtOne : r < 1)
+    (hLipschitz : ∀ x y, dist (operator x) (operator y) ≤ rho * dist x y)
+    (fixedPoint : α) (hFixedPoint : operator fixedPoint = fixedPoint)
+    (trajectory : ℕ → α)
+    (hStepError : ∀ k, dist (trajectory (k + 1)) (operator (trajectory k)) ≤ c * r ^ k) :
+    Tendsto trajectory atTop (𝓝 fixedPoint) := by
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  apply tending_zero_of_contracting_geometric_forcing rho c r
+    hRhoNonneg hRhoLtOne hCNonneg hRPos hRLtOne
+    (fun k => dist (trajectory k) fixedPoint)
+    (fun _ => dist_nonneg)
+  intro k
+  have hLip := hLipschitz (trajectory k) fixedPoint
+  rw [hFixedPoint] at hLip
+  calc
+    dist (trajectory (k + 1)) fixedPoint ≤
+        dist (trajectory (k + 1)) (operator (trajectory k)) +
+          dist (operator (trajectory k)) fixedPoint := dist_triangle _ _ _
+    _ ≤ c * r ^ k + rho * dist (trajectory k) fixedPoint :=
+      add_le_add (hStepError k) hLip
+    _ = rho * dist (trajectory k) fixedPoint + c * r ^ k := by ring
+
+/-- The fixed point of the signed logistic graph remains the limit of a
+trajectory whose one-step perturbation decays geometrically. -/
+theorem continuousActivationOperator_perturbed_trajectory_converges
+    {n : ℕ} (offset : Fin n → ℝ) (weight : Fin n → Fin n → ℝ)
+    (rowBound : ℝ) (hBoundNonneg : 0 ≤ rowBound)
+    (hRows : ∀ i, ∑ j, |weight j i| ≤ rowBound)
+    (hContractive : rowBound < 4)
+    (forcingMagnitude decayRatio : ℝ)
+    (hForcingNonneg : 0 ≤ forcingMagnitude)
+    (hDecayPos : 0 < decayRatio) (hDecayLtOne : decayRatio < 1)
+    (trajectory : ℕ → Fin n → ℝ)
+    (hStepError : ∀ k, dist (trajectory (k + 1))
+      (continuousActivationOperator offset weight (trajectory k)) ≤
+        forcingMagnitude * decayRatio ^ k) :
+    ∃ fixedPoint,
+      Function.IsFixedPt (continuousActivationOperator offset weight) fixedPoint ∧
+      Tendsto trajectory atTop (𝓝 fixedPoint) := by
+  obtain ⟨fixedPoint, hFixedPoint, _, _⟩ :=
+    continuousActivationOperator_has_unique_attractor offset weight rowBound
+      hBoundNonneg hRows hContractive (trajectory 0)
+  have hRhoNonneg : 0 ≤ rowBound / 4 := by positivity
+  have hRhoLtOne : rowBound / 4 < 1 := by
+    apply (div_lt_iff₀ (by norm_num : 0 < (4 : ℝ))).2
+    simpa using hContractive
+  have hCoefficient :
+      ((Real.toNNReal (rowBound / 4) : NNReal) : ℝ) = rowBound / 4 :=
+    Real.coe_toNNReal _ hRhoNonneg
+  have hMapLipschitz := continuousActivationOperator_lipschitz
+    offset weight rowBound hBoundNonneg hRows
+  have hMapLipschitzReal : ∀ x y,
+      dist (continuousActivationOperator offset weight x)
+        (continuousActivationOperator offset weight y) ≤
+          (rowBound / 4) * dist x y := by
+    intro x y
+    have h := hMapLipschitz.dist_le_mul x y
+    rw [hCoefficient] at h
+    exact h
+  refine ⟨fixedPoint, hFixedPoint, ?_⟩
+  exact tending_trajectory_to_fixed_point_of_geometric_error
+    (continuousActivationOperator offset weight) (rowBound / 4)
+    forcingMagnitude decayRatio hRhoNonneg hRhoLtOne
+    hForcingNonneg hDecayPos hDecayLtOne hMapLipschitzReal
+    fixedPoint hFixedPoint trajectory hStepError
+
+/-- In a finite signed logistic graph, geometric decay of each memory input
+leaves convergence to the no-memory graph's fixed point when the graph map is
+contractive. -/
+theorem decayingMemoryActivationTrajectory_converges
+    {n : ℕ} (offset : Fin n → ℝ) (weight : Fin n → Fin n → ℝ)
+    (rowBound : ℝ) (hBoundNonneg : 0 ≤ rowBound)
+    (hRows : ∀ i, ∑ j, |weight j i| ≤ rowBound)
+    (hContractive : rowBound < 4)
+    (memoryGain maximumMemory sharedDecay : ℝ)
+    (initialMemory decayFactor initialActivation : Fin n → ℝ)
+    (hGain : 0 ≤ memoryGain) (hMaximumMemory : 0 ≤ maximumMemory)
+    (hInitialMemory : ∀ i, 0 ≤ initialMemory i ∧ initialMemory i ≤ maximumMemory)
+    (hSharedDecayPos : 0 < sharedDecay) (hSharedDecayLtOne : sharedDecay < 1)
+    (hDecayFactor : ∀ i, 0 ≤ decayFactor i ∧ decayFactor i ≤ sharedDecay) :
+    ∃ fixedPoint,
+      Function.IsFixedPt (continuousActivationOperator offset weight) fixedPoint ∧
+      Tendsto (decayingMemoryActivationTrajectory offset weight memoryGain
+        initialMemory decayFactor initialActivation) atTop (𝓝 fixedPoint) := by
+  have hForcingNonneg : 0 ≤ memoryGain * maximumMemory / 2 := by positivity
+  have hStepError : ∀ k, dist
+      (decayingMemoryActivationTrajectory offset weight memoryGain
+        initialMemory decayFactor initialActivation (k + 1))
+      (continuousActivationOperator offset weight
+        (decayingMemoryActivationTrajectory offset weight memoryGain
+          initialMemory decayFactor initialActivation k)) ≤
+        (memoryGain * maximumMemory / 2) * sharedDecay ^ k := by
+    intro k
+    change dist (decayingMemoryActivationStep offset weight memoryGain
+        initialMemory decayFactor k
+        (decayingMemoryActivationTrajectory offset weight memoryGain
+          initialMemory decayFactor initialActivation k))
+      (continuousActivationOperator offset weight
+        (decayingMemoryActivationTrajectory offset weight memoryGain
+          initialMemory decayFactor initialActivation k)) ≤ _
+    exact decayingMemoryActivationStep_error_bound offset weight memoryGain
+      maximumMemory sharedDecay initialMemory decayFactor k
+      (decayingMemoryActivationTrajectory offset weight memoryGain
+        initialMemory decayFactor initialActivation k)
+      hGain hMaximumMemory hInitialMemory hSharedDecayPos.le hDecayFactor
+  exact continuousActivationOperator_perturbed_trajectory_converges
+    offset weight rowBound hBoundNonneg hRows hContractive
+    (memoryGain * maximumMemory / 2) sharedDecay hForcingNonneg
+    hSharedDecayPos hSharedDecayLtOne
+    (decayingMemoryActivationTrajectory offset weight memoryGain
+      initialMemory decayFactor initialActivation) hStepError
+
+theorem eventually_not_coactive_of_limit_below_threshold
+    {n : ℕ} (trajectory : ℕ → Fin n → ℝ) (fixedPoint : Fin n → ℝ)
+    (hConverges : Tendsto trajectory atTop (𝓝 fixedPoint))
+    (threshold : ℝ) (i j : Fin n) (hBelow : fixedPoint i < threshold) :
+    ∀ᶠ k in atTop,
+      ¬ (threshold ≤ trajectory k i ∧ threshold ≤ trajectory k j) := by
+  have hCoordinate : Tendsto (fun k => trajectory k i) atTop (𝓝 (fixedPoint i)) :=
+    (continuous_apply i).continuousAt.tendsto.comp hConverges
+  have hEventuallyBelow : ∀ᶠ k in atTop, trajectory k i < threshold :=
+    hCoordinate.eventually (Iio_mem_nhds hBelow)
+  filter_upwards [hEventuallyBelow] with k hk
+  intro hCoactive
+  exact (not_lt_of_ge hCoactive.1) hk
 
 noncomputable def thresholdLogit (threshold : ℝ) : ℝ :=
   Real.log (threshold / (1 - threshold))
