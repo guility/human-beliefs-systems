@@ -147,6 +147,41 @@ noncomputable def softmaxDeferralProbability
   Real.sigmoid
     ((base + betaCost * cost + betaPressure * pressure) / temperature - logActionMass)
 
+/-- Normalize time remaining to a deadline so that shorter reserves mean higher pressure. -/
+noncomputable def normalizedDeadlinePressure (minimum maximum remainingTime : ℝ) : ℝ :=
+  (maximum - remainingTime) / (maximum - minimum)
+
+theorem normalized_deadline_pressure_bounds
+    (minimum maximum remainingTime : ℝ)
+    (hBounds : minimum < maximum)
+    (hRemainingLower : minimum ≤ remainingTime)
+    (hRemainingUpper : remainingTime ≤ maximum) :
+    0 ≤ normalizedDeadlinePressure minimum maximum remainingTime ∧
+      normalizedDeadlinePressure minimum maximum remainingTime ≤ 1 := by
+  have hDenominator : 0 < maximum - minimum := sub_pos.mpr hBounds
+  have hNumeratorLower : 0 ≤ maximum - remainingTime := by linarith
+  have hNumeratorUpper : maximum - remainingTime ≤ maximum - minimum := by linarith
+  constructor
+  · unfold normalizedDeadlinePressure
+    exact div_nonneg hNumeratorLower (le_of_lt hDenominator)
+  · unfold normalizedDeadlinePressure
+    have h := div_le_div_of_nonneg_right hNumeratorUpper (le_of_lt hDenominator)
+    have hOne : (maximum - minimum) / (maximum - minimum) = 1 :=
+      div_self (ne_of_gt hDenominator)
+    rw [hOne] at h
+    exact h
+
+theorem normalized_deadline_pressure_antitone
+    (minimum maximum remaining₁ remaining₂ : ℝ)
+    (hBounds : minimum < maximum)
+    (hRemaining : remaining₁ ≤ remaining₂) :
+    normalizedDeadlinePressure minimum maximum remaining₂ ≤
+      normalizedDeadlinePressure minimum maximum remaining₁ := by
+  unfold normalizedDeadlinePressure
+  have hNumerator : maximum - remaining₂ ≤ maximum - remaining₁ := by linarith
+  exact div_le_div_of_nonneg_right hNumerator
+    (le_of_lt (sub_pos.mpr hBounds))
+
 /--
 An exact threshold condition for a deferral probability under the binary
 softmax parameterization. This is an algebraic property of the model, not an
@@ -242,5 +277,27 @@ theorem softmax_deferral_nonincreasing_in_pressure
       ((base + betaCost * cost + betaPressure * pressure₁) / temperature - logActionMass)
   rw [Real.sigmoid_le_iff]
   linarith
+
+/--
+If pressure is coded as the inverse of time remaining, a nonpositive pressure
+coefficient makes deferral probability nondecreasing in the available reserve.
+-/
+theorem softmax_deferral_nondecreasing_in_time_reserve
+    (base betaCost betaPressure cost minimum maximum remaining₁ remaining₂ temperature
+      logActionMass : ℝ)
+    (hBounds : minimum < maximum)
+    (hTemperature : 0 < temperature)
+    (hBeta : betaPressure ≤ 0)
+    (hRemaining : remaining₁ ≤ remaining₂) :
+    softmaxDeferralProbability base betaCost betaPressure cost
+        (normalizedDeadlinePressure minimum maximum remaining₁) temperature logActionMass ≤
+      softmaxDeferralProbability base betaCost betaPressure cost
+        (normalizedDeadlinePressure minimum maximum remaining₂) temperature logActionMass := by
+  exact softmax_deferral_nonincreasing_in_pressure base betaCost betaPressure cost
+    (normalizedDeadlinePressure minimum maximum remaining₂)
+    (normalizedDeadlinePressure minimum maximum remaining₁) temperature logActionMass
+    hTemperature hBeta
+    (normalized_deadline_pressure_antitone minimum maximum remaining₁ remaining₂
+      hBounds hRemaining)
 
 end HumanBeliefsSystems
