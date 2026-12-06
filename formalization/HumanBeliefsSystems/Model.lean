@@ -196,6 +196,24 @@ def conflictPotential (g : BeliefGraph) (x y : Belief) (threshold : Score)
     activeAt threshold x && activeAt threshold y &&
     actionSetsConflict leftActions rightActions
 
+/-! A generalized variant allows each representation to have its own
+calibrated activation threshold. The preceding definition is its equal-
+threshold special case. -/
+def conflictPotentialWithThresholds (g : BeliefGraph) (x y : Belief)
+    (thresholdX thresholdY : Score)
+    (leftActions rightActions : List Nat) : Bool :=
+  incompatible g x y &&
+    activeAt thresholdX x && activeAt thresholdY y &&
+    actionSetsConflict leftActions rightActions
+
+theorem conflict_potential_shared_threshold_is_special_case
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) :
+    conflictPotentialWithThresholds g x y threshold threshold
+      leftActions rightActions =
+    conflictPotential g x y threshold leftActions rightActions := by
+  rfl
+
 theorem conflict_potential_unchanged_when_endorsement_field_changes
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (leftActions rightActions : List Nat) (newEndorsement : Score) :
@@ -208,6 +226,42 @@ theorem conflict_potential_unchanged_when_endorsement_field_changes
 def conflictGate (g : BeliefGraph) (x y : Belief) (threshold : Score)
     (leftActions rightActions : List Nat) (decisionRequired : Bool) : Bool :=
   conflictPotential g x y threshold leftActions rightActions && decisionRequired
+
+def conflictGateWithThresholds (g : BeliefGraph) (x y : Belief)
+    (thresholdX thresholdY : Score) (leftActions rightActions : List Nat)
+    (decisionRequired : Bool) : Bool :=
+  conflictPotentialWithThresholds g x y thresholdX thresholdY
+    leftActions rightActions && decisionRequired
+
+theorem conflict_gate_shared_threshold_is_special_case
+    (g : BeliefGraph) (x y : Belief) (threshold : Score)
+    (leftActions rightActions : List Nat) (decisionRequired : Bool) :
+    conflictGateWithThresholds g x y threshold threshold leftActions
+      rightActions decisionRequired =
+    conflictGate g x y threshold leftActions rightActions decisionRequired := by
+  rfl
+
+theorem conflict_gate_with_thresholds_true_requires_all_conditions
+    (g : BeliefGraph) (x y : Belief) (thresholdX thresholdY : Score)
+    (leftActions rightActions : List Nat) (decisionRequired : Bool)
+    (h : conflictGateWithThresholds g x y thresholdX thresholdY
+      leftActions rightActions decisionRequired = true) :
+    incompatible g x y = true ∧
+      activeAt thresholdX x = true ∧
+      activeAt thresholdY y = true ∧
+      actionSetsConflict leftActions rightActions = true ∧
+      decisionRequired = true := by
+  simp [conflictGateWithThresholds, conflictPotentialWithThresholds] at h
+  rcases h with ⟨⟨⟨⟨hIncompatible, hXActive⟩, hYActive⟩, hActions⟩,
+    hRequired⟩
+  exact ⟨hIncompatible, hXActive, hYActive, hActions, hRequired⟩
+
+theorem no_conflict_with_thresholds_without_required_choice
+    (g : BeliefGraph) (x y : Belief) (thresholdX thresholdY : Score)
+    (leftActions rightActions : List Nat) :
+    conflictGateWithThresholds g x y thresholdX thresholdY leftActions
+      rightActions false = false := by
+  simp [conflictGateWithThresholds]
 
 theorem conflict_gate_unchanged_when_endorsement_field_changes
     (g : BeliefGraph) (x y : Belief) (threshold : Score)
